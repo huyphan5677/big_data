@@ -105,13 +105,13 @@ Giám sát:  Prometheus ◄─ node, pod, Airflow, Kafka, Spark, MinIO, MongoDB,
 | Lưu trữ phân tán | MinIO (S3) | Chưa; hiện là Parquet trên đĩa |
 | Message queue | Kafka | Chưa |
 | NoSQL | MongoDB | Chưa |
-| K8s | k3s | Chưa; hiện chạy venv + systemd |
+| K8s | Kubernetes chuẩn (kubeadm) | Chưa; hiện chạy venv + systemd |
 
 ## 2.2 Danh sách tool
 
 | Tool | Vai trò | Cách dựng |
 |---|---|---|
-| **k3s** | Cụm K8s | 1 node; có sẵn Traefik (ingress) và local-path (volume) |
+| **Kubernetes (kubeadm)** | Cụm K8s | 1 control plane + 2 worker (Ubuntu 22.04/24.04, containerd); CNI Calico, Traefik (Ingress), MetalLB, local-path-provisioner (volume), metrics-server |
 | **Docker** + registry | Image chứa gói `aiswatch` | `python:3.12-slim` + `openjdk-17-jre-headless` + `requirements.txt` + `great_expectations` + thư mục `aiswatch/` |
 | **Airflow** (+ Postgres) | Điều phối batch | Helm chart `apache-airflow/airflow`, `KubernetesExecutor`; Postgres kèm theo làm metadata DB (mục 2.3) |
 | **Great Expectations** | Kiểm chất lượng | Task trong DAG; Data Docs lưu lên MinIO, xem qua nginx (mục 2.4) |
@@ -196,7 +196,7 @@ Cài bằng `kube-prometheus-stack`. Grafana Loki là tuỳ chọn, nếu muốn
 ## 2.6 Thứ tự triển khai
 
 1. Docker image → `docker run` chế độ demo.
-2. k3s: ConfigMap + PVC + Job demo + 2 Deployment + Ingress.
+2. Cụm kubeadm (containerd, Calico, Traefik, MetalLB, local-path) → ConfigMap + PVC + Job demo + 2 Deployment + Ingress.
 3. `kube-prometheus-stack` → dashboard hạ tầng.
 4. Airflow + `aiswatch.step` → DAG backfill khoảng 1 tháng; `statsd-exporter` → dashboard pipeline.
 5. GX checkpoint (bronze/silver trước, rồi feature/predict), Data Docs, Pushgateway → dashboard dữ liệu.
@@ -312,4 +312,4 @@ Thư mục `research/`. Code đọc dữ liệu ở `research/data/` (silver 61 
 - aisstream: https://aisstream.io/documentation · GUR: https://source.coop/cholmes/gur-shadow-fleet/vessels
 - Airflow Helm chart: https://airflow.apache.org/docs/helm-chart/stable/ · Great Expectations: https://docs.greatexpectations.io
 - kube-prometheus-stack: https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack
-- Spark on K8s: https://spark.apache.org/docs/3.5.1/running-on-kubernetes.html · k3s: https://docs.k3s.io
+- Spark on K8s: https://spark.apache.org/docs/3.5.1/running-on-kubernetes.html · kubeadm: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ · Calico: https://docs.tigera.io/calico/latest/getting-started/kubernetes/ · Traefik: https://doc.traefik.io/traefik/
