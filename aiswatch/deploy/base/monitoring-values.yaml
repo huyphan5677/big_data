@@ -1,0 +1,36 @@
+grafana:
+  nodeSelector:
+    aiswatch/role: storage
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  persistence:
+    enabled: true
+    size: 2Gi
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hosts: [grafana.aiswatch.lab]
+alertmanager:
+  alertmanagerSpec:
+    nodeSelector:
+      aiswatch/role: storage
+prometheus:
+  prometheusSpec:
+    nodeSelector:
+      aiswatch/role: storage
+    retention: 3d
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests: {cpu: 200m, memory: 512Mi}
+      limits: {memory: 1500Mi}
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests:
+              storage: 5Gi

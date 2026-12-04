@@ -1,0 +1,5 @@
+boto3==1.42.0
+pymongo==4.20.1
+confluent-kafka==2.16.2
+great_expectations==1.25.0
+prometheus-client==0.23.1

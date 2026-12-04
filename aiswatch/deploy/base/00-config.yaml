@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aiswatch
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aiswatch-config
+  namespace: aiswatch
+data:
+  AISWATCH_DATA: /data
+  AISWATCH_MODE: demo
+  S3_ENDPOINT: http://seaweedfs:8333
+  S3_BUCKET: aiswatch
+  SPARK_CORES: "2"
+  SPARK_MEM: 3g
+  WATCH_K: "30"
+  BIND: 0.0.0.0
+  PORT_VIZ: "8501"
+  PORT_APP: "8502"
+  MONGO_DB: aiswatch
+  KAFKA_BOOTSTRAP: kafka:9092
+  PUSHGATEWAY_URL: http://pushgateway:9091
