@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: toolbox
+  namespace: aiswatch
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: toolbox}
+  template:
+    metadata:
+      labels: {app: toolbox}
+    spec:
+      nodeSelector:
+        aiswatch/role: compute
+      containers:
+        - name: toolbox
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: ["sleep", "infinity"]
+          envFrom:
+            - configMapRef: {name: aiswatch-config}
+            - secretRef: {name: aiswatch-secrets}
+          resources:
+            requests: {cpu: 250m, memory: 1Gi}
+            limits: {memory: 5Gi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          emptyDir:
+            sizeLimit: 12Gi

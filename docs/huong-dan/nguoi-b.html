@@ -1,0 +1,1249 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Người B: Lớp batch · aiswatch</title><style>:root{--bg:#f7f8fa;--panel:#fff;--text:#1d2433;--muted:#5d687a;--line:#dfe3ea;--accent:#1f5fbf;--code:#111827;--codetext:#e5e7eb;--why:#eaf2ff;--ok:#e8f6ee;--warn:#fff4dc;--err:#fdeaea}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--panel:#171d28;--text:#e4e8ef;--muted:#9aa5b5;--line:#2b3442;--accent:#7fb0ff;--code:#0b0f16;--why:#17263c;--ok:#142b20;--warn:#332711;--err:#351b1d}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100vh}nav{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:20px 16px}
+nav h2{font-size:18px;margin:0}nav .sub{color:var(--muted);font-size:13px;margin-bottom:12px}.people{display:flex;gap:4px;margin-bottom:14px}.people a{flex:1;text-align:center;padding:5px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--text);font-size:13px}.people a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent)}.count{font-size:13px;color:var(--muted);margin:5px 0 12px}
+nav ol{list-style:none;margin:0;padding:0}nav li a{display:flex;gap:7px;padding:5px 6px;border-radius:5px;text-decoration:none;color:var(--text);font-size:14px;line-height:1.35}nav li a:hover{background:var(--bg)}nav li.done a{color:var(--muted);text-decoration:line-through}
+main{max-width:1000px;width:100%;padding:34px 42px 90px;margin:0 auto}h1{font-size:32px;line-height:1.2;margin:0 0 8px}.lead{font-size:18px;color:var(--muted)}section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 24px 20px;margin:22px 0}section.intro{background:none;border:0;padding:0}
+section>h2{display:flex;align-items:center;gap:10px;font-size:23px;line-height:1.3}section>h2 input{width:20px;height:20px;flex:none}h3{font-size:17px;margin:22px 0 6px}a{color:var(--accent)}code{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:color-mix(in srgb,var(--line) 55%,transparent);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.cb{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code);color:var(--codetext)}.cbh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 8px 5px 12px;background:#263041;color:#cbd5e1;font-size:12.5px}.cbh button{font:inherit;color:#fff;background:#3b4a61;border:0;border-radius:4px;padding:3px 10px;cursor:pointer}pre{margin:0;padding:12px;overflow:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}pre code{background:none;padding:0;overflow-wrap:normal}
+details.file{margin:12px 0}details.file>summary{cursor:pointer;padding:7px 10px;border:1px solid var(--line);border-radius:6px;font-weight:600}details.file[open]>summary{border-radius:6px 6px 0 0}details.file .cb{margin-top:0;border-radius:0 0 8px 8px;max-height:560px;display:flex;flex-direction:column}details.file pre{overflow:auto}
+.note{border-radius:7px;padding:9px 14px;margin:13px 0}.note b.t{display:block}.note p{margin:4px 0}.done{background:var(--ok);border:2px solid #2f9e62;padding:12px 16px;margin-top:20px}.done>b.t{font-size:17px}.why{background:var(--why)}.ok{background:var(--ok)}.warn{background:var(--warn)}.err{background:var(--err)}
+.tw{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bg)}
+@media(max-width:900px){.layout{display:block}nav{position:static;height:auto;max-height:45vh}main{padding:20px 14px}section{padding:4px 14px 16px}}@media print{nav,.cbh button{display:none}.layout{display:block}details.file .cb{max-height:none}}details.explain{margin:-4px 0 14px;border:1px solid var(--line);border-radius:0 0 8px 8px;background:var(--panel);color:var(--text);font-size:14.5px}details.explain>summary{cursor:pointer;padding:7px 12px;font-weight:600;color:var(--accent)}.xl{margin:0;padding:2px 14px 10px 38px}.xl>li{padding:8px 0;border-top:1px solid var(--line)}.xs{margin:5px 0;padding-left:18px}.xs>li{padding:4px 0}.xc{font-weight:600;line-height:1.7}.xm{margin:2px 0}.explain dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:3px 10px;margin:5px 0}.explain dd{margin:0;color:var(--muted)}.explain dt{min-width:0}.xin{font-weight:600;font-size:13px;margin-top:5px}.xop{font-size:13px;color:var(--muted);margin-top:4px}.filehow{padding:9px 12px;font-size:14px;border:1px solid var(--line);border-top:0}details.file .cb{margin-bottom:0}.tools{display:flex;gap:6px;margin:0 0 12px}.tools button{flex:1;font:inherit;font-size:12.5px;padding:5px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;cursor:pointer}@media(max-width:620px){.explain dl{grid-template-columns:1fr}.explain dd{margin-bottom:5px}}@media print{.tools{display:none}}.chk{margin:12px 0 16px;padding-left:12px;border-left:3px solid var(--accent)}.chk .cb{margin-bottom:6px}</style></head><body data-person="b"><div class="layout"><nav><h2>Người B</h2><div class="sub">Lớp batch</div><div class="people"><a class="" href="nguoi-a.html">Người A</a><a class="on" href="nguoi-b.html">Người B</a><a class="" href="nguoi-c.html">Người C</a></div><div class="bar"><i></i></div><div class="count"></div><div class="tools"><button id="x-open" type="button">Mở giải thích</button><button id="x-close" type="button">Thu gọn</button></div><ol><li data-id="s1"><a href="#s1"><span>1.</span><span>Nhận bàn giao từ A</span></a></li><li data-id="s2"><a href="#s2"><span>2.</span><span>Viết step, serving, quality và build image 0.2.0</span></a></li><li data-id="s3"><a href="#s3"><span>3.</span><span>Dựng MongoDB và Pushgateway</span></a></li><li data-id="s4"><a href="#s4"><span>4.</span><span>Nạp watchlist demo vào MongoDB</span></a></li><li data-id="s5"><a href="#s5"><span>5.</span><span>Chạy tay một ngày thật trước khi đưa vào Airflow</span></a></li><li data-id="s6"><a href="#s6"><span>6.</span><span>Tạo baseline PSI</span></a></li><li data-id="s7"><a href="#s7"><span>7.</span><span>Cài Postgres và Airflow</span></a></li><li data-id="s8"><a href="#s8"><span>8.</span><span>Cấp quyền cho Airflow và chạy thử một lượt</span></a></li><li data-id="s9"><a href="#s9"><span>9.</span><span>Xem Data Docs của Great Expectations</span></a></li><li data-id="s10"><a href="#s10"><span>10.</span><span>Làm dashboard và cảnh báo cho batch</span></a></li><li data-id="s11"><a href="#s11"><span>11.</span><span>Sửa lỗi nhãn và thêm test</span></a></li><li data-id="s12"><a href="#s12"><span>12.</span><span>Bàn giao cho người C</span></a></li></ol></nav><main><h1>Người B: xây lớp batch</h1><p class="lead">Kết quả cuối cùng: Airflow tự chạy pipeline theo ngày, Great Expectations kiểm chất lượng, watchlist nằm trong MongoDB.</p><section class="intro"><h3>Bạn sẽ học được gì</h3><p>Cách biến một script chạy liền mạch thành các task độc lập có retry, cách kiểm tra chất lượng dữ liệu theo tầng, và cách theo dõi pipeline bằng metric.</p><div class="cb"><div class="cbh"><span>Luồng DAG aiswatch_daily</span><button type="button">Chép</button></div><pre><code>refresh_labels → download → bronze → gx_bronze → silver → gx_silver → features_day → gx_features_day
+                                                                                     ├→ tracks ───────────────┐
+                                                                                     └→ rolling → gx_features → predict → gx_predict → publish → cleanup</code></pre></div><div class="note warn"><b class="t">Mức độ đã kiểm chứng</b><p><code>step.py</code> (giao diện lệnh), <code>serving.py</code>, GX, PSI và 5 test đã chạy trong container. <strong>Chưa chạy</strong> một ngày AIS thật qua <code>step.py</code>, chưa parse DAG trong Airflow và chưa cài Helm chart trên cụm. Bước 5 và bước 8 là nơi kiểm tra các phần này.</p></div><div class="note why"><b class="t">Hai bucket tách biệt</b><p>Dữ liệu demo nằm ở bucket <code>aiswatch</code>. Pipeline thật ghi vào <code>aiswatch-live</code> và database <code>aiswatch_live</code>, vì bước <code>publish</code> dựng lại toàn bộ kết quả và sẽ ghi đè bản demo nếu dùng chung.</p></div><h3>Cấu hình đã chốt</h3><p>Toàn bộ cụm chạy trên laptop <code>hoangnv-ROG</code>. Mọi lệnh đều gõ ở terminal của laptop, trừ khối có nhãn <strong>Trong toolbox</strong>.</p><div class="tw"><table><thead><tr><th>VM</th><th>IP</th><th>vCPU</th><th>RAM</th><th>Đĩa tối đa</th><th>Vai trò</th></tr></thead><tbody><tr><td><code>cp-1</code></td><td><code>10.10.0.10</code></td><td>2</td><td>3 GB</td><td>25 GB</td><td>Control plane</td></tr><tr><td><code>worker-1</code></td><td><code>10.10.0.11</code></td><td>6</td><td>11 GB</td><td>50 GB</td><td>Spark, Airflow, giao diện</td></tr><tr><td><code>worker-2</code></td><td><code>10.10.0.12</code></td><td>4</td><td>8 GB</td><td>50 GB</td><td>Lưu trữ, Kafka, giám sát</td></tr></tbody></table></div><h3>Mở lại cụm sau khi tắt laptop</h3><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code># Bật lại 3 VM (VM đang chạy rồi thì bỏ qua lỗi)
+for h in cp-1 worker-1 worker-2; do
+  virsh -c qemu:///system start &quot;$h&quot; 2&gt;/dev/null || true
+done
+
+# Chờ tới khi API server của cụm trả lời
+until kubectl get nodes &gt;/dev/null 2&gt;&amp;1; do
+  sleep 5
+done
+
+# Chờ cả 3 node chuyển sang Ready
+kubectl wait --for=condition=Ready node --all --timeout=300s
+
+# Mở lại tunnel tới registry nếu chưa mở
+curl -fs http://localhost:5000/v2/ &gt;/dev/null || ssh -fNL 5000:10.10.0.10:30500 cp-1
+
+# Xem RAM và đĩa còn trống
+free -g
+df -h /</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (12)</summary><ol class="xl"><li><code class="xc">for h in cp-1 worker-1 worker-2</code><div class="xm">Lặp biến <code>h</code> lần lượt qua: cp-1, worker-1, worker-2</div></li><li><code class="xc">virsh -c qemu:///system start &quot;$h&quot; 2&gt;/dev/null</code><div class="xm">Bật VM</div><dl><dt><code>-c qemu:///system</code></dt><dd>Kết nối libvirt; <code>qemu:///system</code> là VM cấp hệ thống</dd><dt><code>2&gt;/dev/null</code></dt><dd>Bỏ thông báo lỗi</dd></dl><div class="xop"><code>||</code> Chỉ chạy lệnh sau nếu lệnh này thất bại</div></li><li><code class="xc">true</code><div class="xm">Luôn thành công; dùng để không dừng khi lệnh trước lỗi</div></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li><li><code class="xc">until kubectl get nodes &gt;/dev/null 2&gt;&amp;1</code><div class="xm">Xem thông tin node</div><dl><dt><code>until</code></dt><dd>Lặp lại tới khi lệnh này thành công</dd><dt><code>&gt;/dev/null</code></dt><dd>Bỏ output bình thường</dd><dt><code>2&gt;&amp;1</code></dt><dd>Gộp lỗi vào output bình thường</dd></dl></li><li><code class="xc">sleep 5</code><div class="xm">Chờ một khoảng thời gian (giây)</div></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li><li><code class="xc">kubectl wait --for=condition=Ready node --all --timeout=300s</code><div class="xm">Chờ tới khi tài nguyên đạt điều kiện</div><dl><dt><code>--for=condition=Ready</code></dt><dd>Điều kiện cần chờ</dd><dt><code>--all</code></dt><dd>Áp dụng cho tất cả</dd><dt><code>--timeout=300s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">curl -fs http://localhost:5000/v2/ &gt;/dev/null</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-f</code></dt><dd>Báo lỗi khi HTTP trả mã 4xx/5xx</dd><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>&gt;/dev/null</code></dt><dd>Bỏ output bình thường</dd></dl><div class="xop"><code>||</code> Chỉ chạy lệnh sau nếu lệnh này thất bại</div></li><li><code class="xc">ssh -fNL 5000:10.10.0.10:30500 cp-1</code><div class="xm">Mở tunnel SSH qua <code>cp-1</code></div><dl><dt><code>-f</code></dt><dd>Chạy nền sau khi kết nối</dd><dt><code>-N</code></dt><dd>Không chạy lệnh từ xa, chỉ giữ kết nối</dd><dt><code>-L 5000:10.10.0.10:30500</code></dt><dd>Chuyển tiếp cổng: <code>cổng-máy-này:đích:cổng-đích</code></dd></dl></li><li><code class="xc">free -g</code><div class="xm">Xem RAM và swap</div><dl><dt><code>-g</code></dt><dd>Hiện theo GB</dd></dl></li><li><code class="xc">df -h /</code><div class="xm">Xem dung lượng đĩa</div><dl><dt><code>-h</code></dt><dd>Hiện dung lượng dễ đọc (G, M)</dd></dl></li></ol></details><p>Khối này dùng được <strong>sau khi cụm đã dựng xong</strong> (từ bước 7 của người A). Trước khi chạy tác vụ nặng, đóng Chrome và VS Code; giữ ổ đĩa trống <strong>trên 10 GB</strong>.</p><div class="note why"><b class="t">Cách dùng phần "Định nghĩa hoàn thành"</b><p>Cuối mỗi bước có một khung xanh. Chạy lệnh kiểm tra và so với <strong>Kết quả đúng</strong>. Chỉ tích ô hoàn thành khi đạt điều kiện. Các phần <code>...</code> hoặc <code>x</code> là giá trị thay đổi theo máy.</p></div><h3>Cách đọc một dòng lệnh</h3><p>Dưới mỗi khối lệnh có mục <strong>Giải thích từng lệnh</strong>. Mục của lệnh kiểm tra và script được thu gọn, bấm vào để mở. Bảng dưới là các ký hiệu shell gặp nhiều nhất.</p><div class="tw"><table><thead><tr><th>Cú pháp</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td><code>lệnh -a --tuy-chon gia-tri</code></td><td>Cấu trúc chung: tên lệnh, tuỳ chọn ngắn hoặc dài, rồi giá trị</td></tr><tr><td><code>-fsSL</code></td><td>Nhiều tuỳ chọn ngắn viết gộp, bằng -f -s -S -L</td></tr><tr><td><code>$BIEN, &quot;$BIEN&quot;</code></td><td>Lấy giá trị biến; nên đặt trong nháy kép để an toàn khi có khoảng trắng</td></tr><tr><td><code>$(lenh)</code></td><td>Chạy lệnh bên trong rồi thay bằng kết quả của nó</td></tr><tr><td><code>&#x27;...&#x27; và &quot;...&quot;</code></td><td>Nháy đơn giữ nguyên chữ; nháy kép vẫn thay biến và $(...)</td></tr><tr><td><code>a | b</code></td><td>Output của a thành input của b</td></tr><tr><td><code>a &amp;&amp; b</code></td><td>Chỉ chạy b nếu a thành công</td></tr><tr><td><code>a || b</code></td><td>Chỉ chạy b nếu a thất bại</td></tr><tr><td><code>a ; b</code></td><td>Chạy a rồi chạy b</td></tr><tr><td><code>&gt; file, &gt;&gt; file</code></td><td>Ghi đè file, hoặc ghi nối vào cuối file</td></tr><tr><td><code>2&gt;/dev/null</code></td><td>Bỏ thông báo lỗi</td></tr><tr><td><code>&lt;&lt;&#x27;EOF&#x27;</code></td><td>Heredoc: các dòng sau là nội dung đầu vào, tới dòng EOF</td></tr><tr><td><code>\ cuối dòng</code></td><td>Viết tiếp lệnh ở dòng sau</td></tr><tr><td><code># ghi chú</code></td><td>Phần sau dấu # không được chạy</td></tr><tr><td><code>~</code></td><td>Thư mục home của bạn</td></tr><tr><td><code>.  và  ..</code></td><td>Thư mục hiện tại và thư mục cha</td></tr><tr><td><code>for x in a b; do ...; done</code></td><td>Lặp qua từng giá trị</td></tr><tr><td><code>sudo lenh</code></td><td>Chạy với quyền quản trị</td></tr><tr><td><code>Ctrl+C</code></td><td>Dừng lệnh đang chạy trong terminal</td></tr></tbody></table></div></section><section id="s1"><h2><input type="checkbox" data-id="s1" aria-label="Đánh dấu xong bước 1">Bước 1. Nhận bàn giao từ A</h2><p>Trước khi làm gì, B phải chắc nền tảng của A <strong>đang chạy đúng</strong>. Script <code>deploy/cluster/check-handoff-a.sh</code> (A đã commit kèm bàn giao) gom toàn bộ mục "Kết quả đúng" từ bước 3 đến 12 của A thành 22 mục kiểm tra tự động.</p><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code># Tạo nhánh batch-layer bắt đầu từ đúng chỗ A bàn giao
+cd ~/Documents/big_data
+git switch -c batch-layer handoff-A
+cd aiswatch
+
+# Kiểm tra toàn bộ nền tảng của A (script chỉ đọc trạng thái, không sửa gì)
+bash deploy/cluster/check-handoff-a.sh</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (4)</summary><ol class="xl"><li><code class="xc">cd ~/Documents/big_data</code><div class="xm">Vào thư mục gốc của repo</div></li><li><code class="xc">git switch -c batch-layer handoff-A</code><div class="xm">Tạo nhánh mới <code>batch-layer</code> từ commit có tag <code>handoff-A</code> và chuyển sang nhánh đó</div><dl><dt><code>-c</code></dt><dd>Tạo nhánh mới (create)</dd></dl></li><li><code class="xc">cd aiswatch</code><div class="xm">Vào thư mục aiswatch/, nơi chứa deploy/ và code</div></li><li><code class="xc">bash deploy/cluster/check-handoff-a.sh</code><div class="xm">Chạy script kiểm tra bàn giao: 9 nhóm, 22 mục, mỗi mục in [ĐẠT] hoặc [LỖI] kèm gợi ý sửa. Script tự mở lại tunnel registry nếu đang đóng</div></li></ol></details><details class="file"><summary>Xem nội dung <code>deploy/cluster/check-handoff-a.sh</code> (201 dòng, đã có sẵn trong repo)</summary><div class="cb"><div class="cbh"><span>Chỉ để đọc, không cần tạo lại</span><button type="button">Chép</button></div><pre><code>#!/usr/bin/env bash
+# Kiểm tra nền tảng của người A trước khi người B nhận bàn giao.
+# Mỗi mục in [ĐẠT] hoặc [LỖI] kèm gợi ý; cuối cùng in tổng số lỗi.
+# Cách chạy (trong thư mục aiswatch/):  bash deploy/cluster/check-handoff-a.sh
+# Script chỉ ĐỌC trạng thái, không sửa gì trên cụm (trừ việc mở lại tunnel registry nếu đang đóng).
+
+# Không dùng &quot;set -e&quot;: một mục lỗi thì vẫn kiểm tra tiếp các mục sau.
+# -u: báo lỗi khi dùng biến chưa gán.
+set -u
+
+LOI=0   # đếm số mục bị lỗi
+
+# Hàm so sánh giá trị thực tế với giá trị mong đợi rồi in kết quả.
+#   $1: tên mục kiểm tra
+#   $2: giá trị thực tế
+#   $3: giá trị mong đợi
+#   $4: gợi ý cách sửa khi lỗi
+check() {
+  if [ &quot;$2&quot; = &quot;$3&quot; ]; then
+    echo &quot;  [ĐẠT] $1&quot;
+  else
+    echo &quot;  [LỖI] $1: được &#x27;$2&#x27;, mong đợi &#x27;$3&#x27;&quot;
+    echo &quot;        -&gt; $4&quot;
+    LOI=$((LOI + 1))   # tăng biến đếm lỗi thêm 1
+  fi
+}
+
+# ---------------------------------------------------------------------------
+echo &quot;1. Git&quot;
+# ---------------------------------------------------------------------------
+# A đã gắn tag bàn giao chưa
+TAG=$(git tag -l handoff-A)
+check &quot;Có tag handoff-A&quot; &quot;$TAG&quot; &quot;handoff-A&quot; \
+  &quot;A chưa làm bước 14 (commit + git tag handoff-A)&quot;
+
+# Không có file bí mật nào bị đưa vào git
+# grep -c đếm số dòng khớp; -E cho phép dùng biểu thức (a|b)
+BI_MAT=$(git ls-files | grep -cE &#x27;(^|/)(aiswatch-secrets\.env|config\.env|admin\.conf)$&#x27;)
+check &quot;Không có file bí mật trong git&quot; &quot;$BI_MAT&quot; &quot;0&quot; \
+  &quot;Gỡ file khỏi git (git rm --cached &lt;file&gt;) và đổi mật khẩu&quot;
+
+# ---------------------------------------------------------------------------
+echo &quot;2. Node (bước 3-5 của A)&quot;
+# ---------------------------------------------------------------------------
+# Không vào được cụm thì các mục sau đều vô nghĩa: dừng luôn
+if ! kubectl get nodes &gt;/dev/null 2&gt;&amp;1; then
+  echo &quot;  [LỖI] kubectl không kết nối được cụm&quot;
+  echo &quot;        -&gt; Bật 3 VM (virsh -c qemu:///system start cp-1 ...) và kiểm tra ~/.kube/config&quot;
+  exit 1
+fi
+
+# Đếm node có cột STATUS (cột 2) đúng bằng &quot;Ready&quot;
+READY=$(kubectl get nodes --no-headers 2&gt;/dev/null | awk &#x27;$2 == &quot;Ready&quot;&#x27; | wc -l)
+check &quot;3 node Ready&quot; &quot;$READY&quot; &quot;3&quot; \
+  &quot;Bật VM: virsh -c qemu:///system start &lt;tên&gt;; xem journalctl -u kubelet trên node lỗi&quot;
+
+# Nhãn vai trò: -L thêm cột nhãn; awk &#x27;{print $NF}&#x27; lấy cột cuối cùng
+ROLE_W1=$(kubectl get node worker-1 -L aiswatch/role --no-headers 2&gt;/dev/null | awk &#x27;{print $NF}&#x27;)
+check &quot;worker-1 có nhãn compute&quot; &quot;$ROLE_W1&quot; &quot;compute&quot; \
+  &quot;kubectl label node worker-1 aiswatch/role=compute --overwrite&quot;
+
+ROLE_W2=$(kubectl get node worker-2 -L aiswatch/role --no-headers 2&gt;/dev/null | awk &#x27;{print $NF}&#x27;)
+check &quot;worker-2 có nhãn storage&quot; &quot;$ROLE_W2&quot; &quot;storage&quot; \
+  &quot;kubectl label node worker-2 aiswatch/role=storage --overwrite&quot;
+
+# Calico báo Available=True
+CALICO=$(kubectl get tigerastatus calico \
+  -o jsonpath=&#x27;{.status.conditions[?(@.type==&quot;Available&quot;)].status}&#x27; 2&gt;/dev/null)
+check &quot;Mạng pod Calico sẵn sàng&quot; &quot;$CALICO&quot; &quot;True&quot; \
+  &quot;kubectl describe tigerastatus calico&quot;
+
+# ---------------------------------------------------------------------------
+echo &quot;3. Pod và volume&quot;
+# ---------------------------------------------------------------------------
+# Số pod KHÔNG ở trạng thái Running hoặc Completed (-E: dùng dấu |, -v: lấy dòng không khớp)
+POD_XAU=$(kubectl get pods -A --no-headers 2&gt;/dev/null | grep -Ev &#x27;Running|Completed&#x27; | wc -l)
+check &quot;Mọi pod Running/Completed&quot; &quot;$POD_XAU&quot; &quot;0&quot; \
+  &quot;kubectl get pods -A | grep -Ev &#x27;Running|Completed&#x27; rồi kubectl describe pod &lt;tên&gt;&quot;
+
+# Số PVC chưa Bound (-c đếm, -v lấy dòng không chứa &quot;Bound&quot;)
+PVC_XAU=$(kubectl get pvc -A --no-headers 2&gt;/dev/null | grep -vc Bound)
+check &quot;Mọi PVC đã Bound&quot; &quot;$PVC_XAU&quot; &quot;0&quot; \
+  &quot;kubectl get pvc -A; PVC Pending thường do thiếu StorageClass local-path&quot;
+
+# ---------------------------------------------------------------------------
+echo &quot;4. Dịch vụ nền (bước 6 của A)&quot;
+# ---------------------------------------------------------------------------
+# StorageClass local-path là mặc định (dấu \. trong jsonpath là dấu chấm thật trong tên annotation)
+SC=$(kubectl get sc local-path \
+  -o jsonpath=&#x27;{.metadata.annotations.storageclass\.kubernetes\.io/is-default-class}&#x27; 2&gt;/dev/null)
+check &quot;StorageClass local-path mặc định&quot; &quot;$SC&quot; &quot;true&quot; \
+  &quot;Chạy lại lệnh kubectl patch storageclass local-path ở bước 6&quot;
+
+# metrics-server trả số liệu cho cả 3 node
+TOP=$(kubectl top nodes --no-headers 2&gt;/dev/null | wc -l)
+check &quot;kubectl top thấy 3 node&quot; &quot;$TOP&quot; &quot;3&quot; \
+  &quot;kubectl -n kube-system logs deploy/metrics-server&quot;
+
+# Traefik nhận IP 10.10.0.200 từ MetalLB
+LB=$(kubectl -n traefik get svc traefik -o jsonpath=&#x27;{.status.loadBalancer.ingress[0].ip}&#x27; 2&gt;/dev/null)
+check &quot;Traefik có IP 10.10.0.200&quot; &quot;$LB&quot; &quot;10.10.0.200&quot; \
+  &quot;kubectl -n metallb-system get ipaddresspool; thiếu thì apply deploy/cluster/metallb-pool.yaml&quot;
+
+# /etc/hosts của laptop đã trỏ các tên *.aiswatch.lab
+HOSTS=$(grep -c &#x27;monitor.aiswatch.lab&#x27; /etc/hosts)
+check &quot;/etc/hosts có monitor.aiswatch.lab&quot; &quot;$HOSTS&quot; &quot;1&quot; \
+  &quot;Chạy lại phần thêm /etc/hosts ở bước 11&quot;
+
+# ---------------------------------------------------------------------------
+echo &quot;5. Registry và image (bước 7-8 của A)&quot;
+# ---------------------------------------------------------------------------
+# Tunnel tới registry chưa mở thì mở lại
+if ! curl -fs http://localhost:5000/v2/ &gt;/dev/null; then
+  ssh -fNL 5000:10.10.0.10:30500 cp-1
+  sleep 2
+fi
+
+# Registry có image aiswatch tag 0.1.0
+TAGS=$(curl -s http://localhost:5000/v2/aiswatch/tags/list)
+CO_TAG=$(echo &quot;$TAGS&quot; | grep -c &#x27;&quot;0.1.0&quot;&#x27;)
+check &quot;Registry có aiswatch:0.1.0&quot; &quot;$CO_TAG&quot; &quot;1&quot; \
+  &quot;Build và push lại image ở bước 8&quot;
+
+# ---------------------------------------------------------------------------
+echo &quot;6. Cấu hình và bí mật (bước 9 của A)&quot;
+# ---------------------------------------------------------------------------
+# Đếm số tài nguyên tồn tại; thiếu cái nào thì số nhỏ hơn 4
+CFG=$(kubectl -n aiswatch get \
+  configmap/aiswatch-config \
+  secret/aiswatch-secrets \
+  secret/seaweedfs-s3 \
+  secret/web-basic-auth \
+  -o name 2&gt;/dev/null | wc -l)
+check &quot;ConfigMap + 3 Secret trong aiswatch&quot; &quot;$CFG&quot; &quot;4&quot; \
+  &quot;Chạy lại lệnh tạo Secret còn thiếu ở bước 9&quot;
+
+GRAF=$(kubectl -n monitoring get secret grafana-admin -o name 2&gt;/dev/null | wc -l)
+check &quot;Secret grafana-admin&quot; &quot;$GRAF&quot; &quot;1&quot; \
+  &quot;Chạy lại lệnh tạo grafana-admin ở bước 9&quot;
+
+# Quyền file mật khẩu phải là 600 (chỉ chủ sở hữu đọc/ghi)
+PERM=$(stat -c &#x27;%a&#x27; ~/aiswatch-secrets.env 2&gt;/dev/null)
+check &quot;~/aiswatch-secrets.env quyền 600&quot; &quot;$PERM&quot; &quot;600&quot; \
+  &quot;chmod 600 ~/aiswatch-secrets.env&quot;
+
+# ---------------------------------------------------------------------------
+echo &quot;7. Kho S3 và dữ liệu demo (bước 10 của A)&quot;
+# ---------------------------------------------------------------------------
+# Đếm file trong bucket aiswatch từ bên trong pod toolbox
+SO_FILE=$(kubectl -n aiswatch exec -i deploy/toolbox -- python - 2&gt;/dev/null &lt;&lt;&#x27;EOF&#x27;
+from aiswatch import storage as s
+web = sum(1 for _ in s.objects(&#x27;web/&#x27;))            # số file dưới web/
+data = sum(1 for _ in s.objects(&#x27;data/&#x27;))          # số file dưới data/
+day = sum(1 for _ in s.objects(&#x27;web/data/day/&#x27;))   # số file JSON theo ngày
+print(web + data, day)
+EOF
+)
+check &quot;Bucket có 191 file, 182 file ngày&quot; &quot;$SO_FILE&quot; &quot;191 182&quot; \
+  &quot;Pod seaweedfs-0 có chạy không; thiếu file thì push lại dữ liệu demo&quot;
+
+# ---------------------------------------------------------------------------
+echo &quot;8. Giao diện và đăng nhập (bước 11 của A)&quot;
+# ---------------------------------------------------------------------------
+# Đọc WEB_PASSWORD từ file bí mật (2&gt;/dev/null: thiếu file thì bỏ qua, mục dưới sẽ báo lỗi)
+source ~/aiswatch-secrets.env 2&gt;/dev/null
+WEB_PASSWORD=${WEB_PASSWORD:-}   # chưa có biến thì gán rỗng, tránh lỗi do set -u
+
+for u in monitor results; do
+  # -w &#x27;%{http_code}&#x27; chỉ in mã HTTP; -o /dev/null bỏ nội dung trang
+  KHONG_MK=$(curl -s -o /dev/null -w &#x27;%{http_code}&#x27; &quot;http://$u.aiswatch.lab/&quot;)
+  CO_MK=$(curl -s -o /dev/null -w &#x27;%{http_code}&#x27; -u &quot;admin:$WEB_PASSWORD&quot; &quot;http://$u.aiswatch.lab/&quot;)
+  check &quot;$u.aiswatch.lab: 401 khi không mật khẩu, 200 khi có&quot; &quot;$KHONG_MK $CO_MK&quot; &quot;401 200&quot; \
+    &quot;404: kubectl -n aiswatch get ingress; 502/503: xem pod viz hoặc results&quot;
+done
+
+# ---------------------------------------------------------------------------
+echo &quot;9. Giám sát (bước 12 của A)&quot;
+# ---------------------------------------------------------------------------
+# awk: ở dòng bắt đầu bằng &quot;STATUS:&quot; thì in cột thứ 2
+HELM=$(helm -n monitoring status monitoring 2&gt;/dev/null | awk &#x27;/^STATUS:/ {print $2}&#x27;)
+check &quot;Helm release monitoring đã deployed&quot; &quot;$HELM&quot; &quot;deployed&quot; \
+  &quot;helm -n monitoring list; cài lại theo bước 12&quot;
+
+RULE=$(kubectl -n aiswatch get prometheusrule aiswatch-infra -o name 2&gt;/dev/null)
+check &quot;Có rule cảnh báo aiswatch-infra&quot; &quot;$RULE&quot; &quot;prometheusrule.monitoring.coreos.com/aiswatch-infra&quot; \
+  &quot;kubectl apply -f deploy/base/50-alerts.yaml&quot;
+
+GRAFANA=$(curl -s -o /dev/null -w &#x27;%{http_code}&#x27; http://grafana.aiswatch.lab/login)
+check &quot;Grafana mở được&quot; &quot;$GRAFANA&quot; &quot;200&quot; \
+  &quot;kubectl -n monitoring get pods; xem pod grafana&quot;
+
+# ---------------------------------------------------------------------------
+echo
+if [ &quot;$LOI&quot; -eq 0 ]; then
+  echo &quot;KẾT QUẢ: 0 lỗi. Nền tảng của A sẵn sàng, B nhận bàn giao được.&quot;
+else
+  echo &quot;KẾT QUẢ: $LOI lỗi. Báo lại A sửa các mục [LỖI], chưa nhận bàn giao.&quot;
+fi
+
+# Mã thoát của script = số lỗi (0 = thành công)
+exit &quot;$LOI&quot;</code></pre></div></details><div class="cb"><div class="cbh"><span>Kết quả đúng</span><button type="button">Chép</button></div><pre><code>1. Git
+  [ĐẠT] Có tag handoff-A
+  [ĐẠT] Không có file bí mật trong git
+2. Node (bước 3-5 của A)
+  [ĐẠT] 3 node Ready
+  [ĐẠT] worker-1 có nhãn compute
+  [ĐẠT] worker-2 có nhãn storage
+  [ĐẠT] Mạng pod Calico sẵn sàng
+3. Pod và volume
+  [ĐẠT] Mọi pod Running/Completed
+  [ĐẠT] Mọi PVC đã Bound
+4. Dịch vụ nền (bước 6 của A)
+  [ĐẠT] StorageClass local-path mặc định
+  [ĐẠT] kubectl top thấy 3 node
+  [ĐẠT] Traefik có IP 10.10.0.200
+  [ĐẠT] /etc/hosts có monitor.aiswatch.lab
+5. Registry và image (bước 7-8 của A)
+  [ĐẠT] Registry có aiswatch:0.1.0
+6. Cấu hình và bí mật (bước 9 của A)
+  [ĐẠT] ConfigMap + 3 Secret trong aiswatch
+  [ĐẠT] Secret grafana-admin
+  [ĐẠT] ~/aiswatch-secrets.env quyền 600
+7. Kho S3 và dữ liệu demo (bước 10 của A)
+  [ĐẠT] Bucket có 191 file, 182 file ngày
+8. Giao diện và đăng nhập (bước 11 của A)
+  [ĐẠT] monitor.aiswatch.lab: 401 khi không mật khẩu, 200 khi có
+  [ĐẠT] results.aiswatch.lab: 401 khi không mật khẩu, 200 khi có
+9. Giám sát (bước 12 của A)
+  [ĐẠT] Helm release monitoring đã deployed
+  [ĐẠT] Có rule cảnh báo aiswatch-infra
+  [ĐẠT] Grafana mở được
+
+KẾT QUẢ: 0 lỗi. Nền tảng của A sẵn sàng, B nhận bàn giao được.</code></pre></div><div class="note warn"><b class="t">Khi có dòng [LỖI]</b><p>Dòng <code>-&gt;</code> ngay dưới là gợi ý cách sửa và bước tương ứng trong hướng dẫn A. <strong>Không nhận bàn giao</strong> khi còn lỗi: báo A sửa, rồi chạy lại script tới khi <code>0 lỗi</code>. Riêng mục 7 (191 file) chỉ đúng lúc vừa bàn giao; sau khi B bắt đầu chạy batch, số file sẽ tăng.</p></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 1</b><p><strong>Đầu ra:</strong> B có quyền vào cụm, đang ở nhánh <code>batch-layer</code>, và script kiểm tra bàn giao báo <strong>0 lỗi</strong>.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/2</span><button type="button">Chép</button></div><pre><code>git branch --show-current</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">git branch --show-current</code><div class="xm">In tên nhánh đang đứng</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/2</span><button type="button">Chép</button></div><pre><code>batch-layer</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/2</span><button type="button">Chép</button></div><pre><code>bash deploy/cluster/check-handoff-a.sh | tail -1</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">bash deploy/cluster/check-handoff-a.sh | tail -1</code><div class="xm">Chạy lại script kiểm tra, chỉ in dòng KẾT QUẢ cuối cùng</div><dl><dt><code>tail -1</code></dt><dd>Lấy dòng cuối của output</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/2</span><button type="button">Chép</button></div><pre><code>KẾT QUẢ: 0 lỗi. Nền tảng của A sẵn sàng, B nhận bàn giao được.</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng cả 2 dòng.</p><p><strong>Nếu chưa đạt:</strong> Báo lại A, chưa nhận bàn giao khi còn dòng sai.</p></div></section><section id="s2"><h2><input type="checkbox" data-id="s2" aria-label="Đánh dấu xong bước 2">Bước 2. Viết step, serving, quality và build image 0.2.0</h2><div class="note why"><b class="t">step.py làm gì</b><p>Mỗi bước là một pod riêng: tải đầu vào từ S3, chạy đúng một hàm có sẵn, đẩy đầu ra lên S3. Mã thoát <code>99</code> báo chưa đủ 30 ngày dữ liệu để Airflow đánh dấu <code>skipped</code> thay vì <code>failed</code>.</p></div><details class="file"><summary>Tạo file <code>aiswatch/step.py</code> (150 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p aiswatch
+cat &gt; aiswatch/step.py &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+&quot;&quot;&quot;Chạy MỘT bước của pipeline cho MỘT ngày, để Airflow điều phối từng pod.
+
+    python -m aiswatch.step &lt;bước&gt; --day YYYY-MM-DD
+Mã thoát 99 = chưa đủ dữ liệu, Airflow đánh dấu task là skipped.
+&quot;&quot;&quot;
+import argparse, json, os, shutil, sys
+import pandas as pd
+from .config import DATA, SPARK_CORES, SPARK_MEM, WINDOW_DAYS, VOYAGE_DAYS, log
+from . import storage
+
+SKIP = 99
+SHARED = (&#x27;data/features_day/&#x27;, &#x27;data/vessel_day/&#x27;, &#x27;data/identity/&#x27;, &#x27;data/labels/&#x27;)
+D = lambda p: DATA/&#x27;data&#x27;/p
+
+
+def spark():
+    os.environ[&#x27;PYSPARK_PYTHON&#x27;] = sys.executable
+    from .silver import session
+    s = session(DATA, app_name=&#x27;aiswatch-step&#x27;, cores=SPARK_CORES, driver_memory=SPARK_MEM)
+    s.conf.set(&#x27;spark.sql.shuffle.partitions&#x27;, &#x27;64&#x27;)
+    return s
+
+
+def have_day(day):
+    return storage.exists(f&#x27;data/features_day/date={day}/_meta.json&#x27;)
+
+
+def labels_step(day):
+    from . import labels
+    storage.pull(&#x27;data/labels/&#x27;)
+    labels.refresh(fetch=True)
+    storage.push(&#x27;data/labels/&#x27;)
+
+
+def download_step(day):
+    from .pipeline import download
+    if have_day(day) or storage.exists(f&#x27;data/silver/date={day}/_verification.json&#x27;): return log(day, &#x27;đã có, bỏ qua tải&#x27;)
+    download(day)
+    storage.push(f&#x27;data/tmp/{day}.zip&#x27;)
+
+
+def bronze_step(day):
+    from . import bronze
+    if have_day(day) or storage.exists(f&#x27;data/silver/date={day}/_verification.json&#x27;): return log(day, &#x27;đã có, bỏ qua bronze&#x27;)
+    storage.pull(f&#x27;data/tmp/{day}.zip&#x27;)
+    s = spark()
+    try: bronze.build(s, D(&#x27;tmp&#x27;)/f&#x27;{day}.zip&#x27;, day)
+    finally: s.stop()
+    storage.push(f&#x27;data/bronze/date={day}/&#x27;, f&#x27;data/vessel_day/date={day}.parquet&#x27;)
+
+
+def silver_step(day):
+    from . import silver
+    if have_day(day) or storage.exists(f&#x27;data/silver/date={day}/_verification.json&#x27;): return log(day, &#x27;đã có, bỏ qua silver&#x27;)
+    storage.pull(f&#x27;data/bronze/date={day}/&#x27;)
+    info = json.loads((D(&#x27;bronze&#x27;)/f&#x27;date={day}&#x27;/&#x27;_verification.json&#x27;).read_text())
+    s = spark()
+    try: silver.build(s, day, info)
+    finally: s.stop()
+    storage.push(f&#x27;data/silver/date={day}/&#x27;)
+
+
+def features_day_step(day):
+    from . import features_day
+    if have_day(day): return log(day, &#x27;đã có tầng ngày&#x27;)
+    storage.pull(f&#x27;data/silver/date={day}/&#x27;)
+    s = spark()
+    try:
+        high, ports, _ = features_day.maps(s)
+        features_day.build(s, day, high, ports)
+    finally: s.stop()
+    storage.push(f&#x27;data/features_day/date={day}/&#x27;)
+
+
+def tracks_step(day):
+    from . import identity, labels, tracks
+    if storage.exists(f&#x27;data/app/tracks/date={day}.parquet&#x27;): return log(day, &#x27;đã có quỹ đạo&#x27;)
+    storage.pull(f&#x27;data/silver/date={day}/&#x27;, &#x27;data/vessel_day/&#x27;, &#x27;data/identity/&#x27;, &#x27;data/labels/&#x27;)
+    m = identity.month_map(day[:4]+day[5:7], labels.load())
+    s = spark()
+    try: tracks.extract(s, day, set(m.loc[m.is_tanker, &#x27;MMSI&#x27;]))
+    finally: s.stop()
+    storage.push(f&#x27;data/app/tracks/date={day}.parquet&#x27;, &#x27;data/identity/&#x27;)
+
+
+def rolling_step(day):
+    from . import labels, rolling
+    storage.pull(*SHARED)
+    L = labels.load()
+    have = sorted(p.name[5:] for p in D(&#x27;features_day&#x27;).glob(&#x27;date=*&#x27;) if (p/&#x27;_meta.json&#x27;).exists())
+    need = [str(x.date()) for x in pd.date_range(pd.Timestamp(day)-pd.Timedelta(days=WINDOW_DAYS-1), day)]
+    miss = sorted(set(need)-set(have))
+    if miss:
+        log(day, &#x27;thiếu&#x27;, len(miss), &#x27;ngày trong cửa sổ 30 ngày, bỏ qua&#x27;)
+        raise SystemExit(SKIP)
+    first = have[0]
+    start = max(first, str((pd.Timestamp(day)-pd.Timedelta(days=VOYAGE_DAYS-1)).date()))
+    V, N = rolling.load_daily(start, day, L)
+    rolling.build(day, L, V, N, first)
+    storage.push(f&#x27;data/features_rolling/date={day}/&#x27;, &#x27;data/identity/&#x27;)
+
+
+def predict_step(day):
+    from . import predict
+    if not storage.exists(f&#x27;data/features_rolling/date={day}/features.parquet&#x27;): raise SystemExit(SKIP)
+    storage.pull(f&#x27;data/features_rolling/date={day}/&#x27;)
+    s = spark()
+    try:
+        r = predict.score_day(s, day)
+        log(day, &#x27;chấm&#x27;, len(r), &#x27;tàu&#x27;)
+    finally:
+        s.stop()
+    storage.push(f&#x27;data/predict/date={day}/&#x27;)
+
+
+def publish_step(day):
+    from . import labels, predict, publish, serving
+    storage.pull(&#x27;data/predict/&#x27;, &#x27;data/app/&#x27;, &#x27;web/&#x27;, *SHARED)
+    if not (D(&#x27;predict&#x27;)/f&#x27;date={day}&#x27;).exists(): raise SystemExit(SKIP)
+    P = predict.compact()
+    L = labels.load()
+    V = publish.app_tables(P, L, sorted(P.date.astype(str).unique()))
+    publish.web(P, V, os.environ.get(&#x27;AISWATCH_MODE&#x27;, &#x27;live&#x27;))
+    storage.push(&#x27;data/predict_all.parquet&#x27;, &#x27;data/app/&#x27;, &#x27;web/&#x27;, &#x27;data/identity/&#x27;)
+    if os.environ.get(&#x27;MONGO_URI&#x27;): log(&#x27;MongoDB watchlist:&#x27;, serving.load_web_day(day))
+
+
+def cleanup_step(day):
+    log(&#x27;đã xoá&#x27;, storage.rm(f&#x27;data/tmp/{day}.zip&#x27;, f&#x27;data/bronze/date={day}/&#x27;, f&#x27;data/silver/date={day}/&#x27;), &#x27;file tạm&#x27;)
+
+
+STEPS = dict(labels=labels_step, download=download_step, bronze=bronze_step, silver=silver_step, features_day=features_day_step,
+             tracks=tracks_step, rolling=rolling_step, predict=predict_step, publish=publish_step, cleanup=cleanup_step)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument(&#x27;step&#x27;, choices=STEPS)
+    ap.add_argument(&#x27;--day&#x27;, required=True)
+    a = ap.parse_args()
+    pd.Timestamp(a.day)
+    (DATA/&#x27;data/tmp&#x27;).mkdir(parents=True, exist_ok=True)
+    storage.ensure_bucket()
+    log(&#x27;bắt đầu&#x27;, a.step, a.day)
+    STEPS[a.step](a.day)
+    log(&#x27;xong&#x27;, a.step, a.day)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>aiswatch/serving.py</code> (50 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p aiswatch
+cat &gt; aiswatch/serving.py &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+&quot;&quot;&quot;Lớp phục vụ MongoDB: watchlist (batch ghi) + alerts/positions/vessel_state (streaming ghi).&quot;&quot;&quot;
+import argparse, json, os
+from datetime import datetime, timezone
+from pathlib import Path
+from pymongo import ASCENDING, DESCENDING, MongoClient, UpdateOne
+from .config import DATA, WATCH_K
+
+WEB = DATA/&#x27;web/data&#x27;
+
+
+def db():
+    return MongoClient(os.environ[&#x27;MONGO_URI&#x27;], serverSelectionTimeoutMS=10000)[os.environ.get(&#x27;MONGO_DB&#x27;, &#x27;aiswatch&#x27;)]
+
+
+def ensure_indexes(d=None):
+    d = d if d is not None else db()
+    d.watchlist.create_index([(&#x27;date&#x27;, ASCENDING), (&#x27;rank&#x27;, ASCENDING)])
+    d.watchlist.create_index([(&#x27;mmsis&#x27;, ASCENDING), (&#x27;date&#x27;, DESCENDING)])
+    d.alerts.create_index([(&#x27;date&#x27;, ASCENDING), (&#x27;t&#x27;, DESCENDING)])
+    d.positions.create_index([(&#x27;loc&#x27;, &#x27;2dsphere&#x27;)])
+    d.positions.create_index(&#x27;ingested_at&#x27;, expireAfterSeconds=7*86400)
+
+
+def load_web_day(day, d=None):
+    &quot;&quot;&quot;Nạp top WATCH_K của một ngày từ web/data/day/D.json. _id cố định nên chạy lại không sinh bản trùng.&quot;&quot;&quot;
+    d = d if d is not None else db()
+    ensure_indexes(d)
+    meta = json.loads((WEB/&#x27;meta.json&#x27;).read_text())
+    x = json.loads((WEB/&#x27;day&#x27;/f&#x27;{day}.json&#x27;).read_text())
+    ops = []
+    for w in x[&#x27;watch&#x27;]:
+        if w[&#x27;rank&#x27;] &gt; WATCH_K: continue
+        v = meta[&#x27;vessels&#x27;].get(w[&#x27;id&#x27;], {})
+        doc = dict(date=day, vessel_id=w[&#x27;id&#x27;], name=v.get(&#x27;n&#x27;, w[&#x27;id&#x27;]), rank=w[&#x27;rank&#x27;], score=w[&#x27;score&#x27;], why=w[&#x27;why&#x27;])
+        ops.append(UpdateOne({&#x27;_id&#x27;: f&quot;{day}|{w[&#x27;id&#x27;]}&quot;}, {&#x27;$set&#x27;: doc}, upsert=True))
+    if ops: d.watchlist.bulk_write(ops, ordered=False)
+    return len(ops)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&#x27;--day&#x27;)
+    ap.add_argument(&#x27;--all&#x27;, action=&#x27;store_true&#x27;)
+    a = ap.parse_args()
+    days = sorted(p.stem for p in (WEB/&#x27;day&#x27;).glob(&#x27;*.json&#x27;)) if a.all else [a.day]
+    print(&#x27;đã nạp&#x27;, sum(load_web_day(x) for x in days), &#x27;dòng watchlist,&#x27;, len(days), &#x27;ngày&#x27;)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>aiswatch/quality.py</code> (149 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p aiswatch
+cat &gt; aiswatch/quality.py &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+&quot;&quot;&quot;Kiểm tra chất lượng bằng Great Expectations cho 5 tầng, lưu Data Docs lên kho S3.
+
+    python -m aiswatch.quality bronze --day 2026-03-31
+Tầng bronze/silver lỗi: thoát 1 (dừng DAG). Tầng còn lại lỗi: chỉ cảnh báo, thoát 0.
+&quot;&quot;&quot;
+import argparse, json, os
+import numpy as np, pandas as pd
+import great_expectations as gx
+from great_expectations import expectations as E
+from great_expectations.checkpoint import UpdateDataDocsAction
+from .config import DATA, MODEL, log
+from . import storage
+
+HARD = {&#x27;bronze&#x27;, &#x27;silver&#x27;}
+GX_ROOT = DATA/&#x27;data/gx&#x27;
+FEATURES = json.loads((MODEL/&#x27;meta.json&#x27;).read_text())[&#x27;features&#x27;]
+BASE = DATA/&#x27;data/psi_baseline.json&#x27;
+
+
+def one(path): return json.loads(path.read_text())
+
+
+def profile(layer, day):
+    if layer == &#x27;bronze&#x27;:
+        storage.pull(f&#x27;data/bronze/date={day}/_verification.json&#x27;)
+        p = DATA/f&#x27;data/bronze/date={day}/_verification.json&#x27;
+        if not p.exists(): return None, []
+        x = one(p)
+        df = pd.DataFrame([dict(rows=x[&#x27;rows_bronze&#x27;], n_mmsi=x[&#x27;n_mmsi&#x27;], rows_missing_mmsi=x[&#x27;rows_missing_mmsi&#x27;])])
+        return df, [E.ExpectColumnValuesToBeBetween(column=&#x27;rows&#x27;, min_value=12_000_000, max_value=30_000_000),
+                    E.ExpectColumnValuesToBeBetween(column=&#x27;n_mmsi&#x27;, min_value=1000),
+                    E.ExpectColumnValuesToBeBetween(column=&#x27;rows_missing_mmsi&#x27;, max_value=0)]
+    if layer == &#x27;silver&#x27;:
+        storage.pull(f&#x27;data/silver/date={day}/_verification.json&#x27;)
+        p = DATA/f&#x27;data/silver/date={day}/_verification.json&#x27;
+        if not p.exists(): return None, []
+        x = one(p)
+        n = x[&#x27;rows_bronze&#x27;]
+        df = pd.DataFrame([dict(dup_rate=1-x[&#x27;rows_dedup&#x27;]/n, bad_pos_rate=x[&#x27;n_flag_bad_pos&#x27;]/n, missing_ts=x[&#x27;missing_ts&#x27;])])
+        return df, [E.ExpectColumnValuesToBeBetween(column=&#x27;dup_rate&#x27;, min_value=.30, max_value=.55),
+                    E.ExpectColumnValuesToBeBetween(column=&#x27;bad_pos_rate&#x27;, max_value=.02),
+                    E.ExpectColumnValuesToBeBetween(column=&#x27;missing_ts&#x27;, max_value=0)]
+    if layer == &#x27;features_day&#x27;:
+        storage.pull(f&#x27;data/features_day/date={day}/&#x27;)
+        p = DATA/f&#x27;data/features_day/date={day}/vessel&#x27;
+        if not p.exists(): return None, []
+        df = pd.read_parquet(p, columns=[&#x27;MMSI&#x27;, &#x27;distance_nm&#x27;, &#x27;n_msgs&#x27;])
+        return df, [E.ExpectTableRowCountToBeBetween(min_value=3000, max_value=7000), E.ExpectColumnValuesToNotBeNull(column=&#x27;MMSI&#x27;),
+                    E.ExpectColumnValuesToBeUnique(column=&#x27;MMSI&#x27;), E.ExpectColumnValuesToBeBetween(column=&#x27;distance_nm&#x27;, min_value=0),
+                    E.ExpectColumnValuesToBeBetween(column=&#x27;n_msgs&#x27;, min_value=1)]
+    if layer == &#x27;features&#x27;:
+        storage.pull(f&#x27;data/features_rolling/date={day}/&#x27;)
+        p = DATA/f&#x27;data/features_rolling/date={day}/features.parquet&#x27;
+        if not p.exists(): return None, []
+        df = pd.read_parquet(p)
+        return df, [E.ExpectColumnToExist(column=f) for f in FEATURES] + [E.ExpectColumnValuesToNotBeNull(column=&#x27;vessel_id&#x27;),
+                    E.ExpectColumnValuesToBeUnique(column=&#x27;vessel_id&#x27;), E.ExpectColumnValuesToBeBetween(column=&#x27;port_l1m&#x27;, min_value=0, max_value=1, mostly=.99)]
+    storage.pull(f&#x27;data/predict/date={day}/&#x27;)
+    p = DATA/f&#x27;data/predict/date={day}&#x27;
+    if not p.exists(): return None, []
+    df = pd.read_parquet(p)
+    return df, [E.ExpectTableRowCountToBeBetween(min_value=300, max_value=1200), E.ExpectColumnValuesToBeBetween(column=&#x27;score&#x27;, min_value=0, max_value=1),
+                E.ExpectColumnValuesToBeUnique(column=&#x27;vessel_id&#x27;), E.ExpectColumnMinToBeBetween(column=&#x27;rank_watch&#x27;, min_value=1, max_value=1)]
+
+
+def validate(layer, df, rules):
+    storage.pull(&#x27;data/gx/&#x27;)
+    ctx = gx.get_context(mode=&#x27;file&#x27;, project_root_dir=str(GX_ROOT))
+    source = ctx.data_sources.add_or_update_pandas(&#x27;aiswatch&#x27;)
+    asset = source.add_dataframe_asset(layer)
+    batch = asset.add_batch_definition_whole_dataframe(&#x27;whole&#x27;)
+    suite = ctx.suites.add_or_update(gx.ExpectationSuite(name=f&#x27;{layer}_suite&#x27;, expectations=rules))
+    vd = ctx.validation_definitions.add_or_update(gx.ValidationDefinition(name=f&#x27;{layer}_vd&#x27;, data=batch, suite=suite))
+    cp = ctx.checkpoints.add_or_update(gx.Checkpoint(name=f&#x27;{layer}_cp&#x27;, validation_definitions=[vd],
+                                                     actions=[UpdateDataDocsAction(name=&#x27;docs&#x27;)], result_format=&#x27;SUMMARY&#x27;))
+    res = cp.run(batch_parameters={&#x27;dataframe&#x27;: df})
+    storage.push(&#x27;data/gx/&#x27;)
+    stats = [r.statistics for r in res.run_results.values()][0]
+    return bool(res.success), int(stats[&#x27;successful_expectations&#x27;]), int(stats[&#x27;evaluated_expectations&#x27;])
+
+
+def bins(x):
+    q = np.nanquantile(x, np.linspace(0, 1, 11))
+    return np.unique(q)
+
+
+def share(x, edges):
+    x = x[~np.isnan(x)]
+    c = np.histogram(np.clip(x, edges[0], edges[-1]), edges)[0]
+    return np.clip(c/max(c.sum(), 1), 1e-4, None)
+
+
+def make_baseline(path, start, end):
+    P = pd.read_parquet(path)
+    P = P[(P.date.astype(str) &gt;= start) &amp; (P.date.astype(str) &lt;= end)]
+    out = {}
+    for f in FEATURES:
+        x = P[f].astype(float).values
+        e = bins(x)
+        if len(e) &gt;= 3: out[f] = dict(edges=e.tolist(), share=share(x, e).tolist())
+    BASE.write_text(json.dumps(dict(start=start, end=end, features=out)))
+    storage.push(&#x27;data/psi_baseline.json&#x27;)
+    print(&#x27;đã tạo&#x27;, BASE, &#x27;với&#x27;, len(out), &#x27;feature&#x27;)
+
+
+def psi(df):
+    storage.pull(&#x27;data/psi_baseline.json&#x27;)
+    if not BASE.exists(): return {}
+    out = {}
+    for f, b in json.loads(BASE.read_text())[&#x27;features&#x27;].items():
+        e, base = np.array(b[&#x27;edges&#x27;]), np.array(b[&#x27;share&#x27;])
+        now = share(df[f].astype(float).values, e)
+        out[f] = round(float(((now-base)*np.log(now/base)).sum()), 4)
+    return out
+
+
+def push_metrics(layer, day, ok, passed, total, drift):
+    url = os.environ.get(&#x27;PUSHGATEWAY_URL&#x27;)
+    if not url: return
+    from prometheus_client import CollectorRegistry, Gauge, push_to_gateway
+    r = CollectorRegistry()
+    Gauge(&#x27;aiswatch_gx_success&#x27;, &#x27;GX đạt (1/0)&#x27;, [&#x27;layer&#x27;], registry=r).labels(layer).set(int(ok))
+    Gauge(&#x27;aiswatch_gx_passed&#x27;, &#x27;Số expectation đạt&#x27;, [&#x27;layer&#x27;], registry=r).labels(layer).set(passed)
+    Gauge(&#x27;aiswatch_gx_total&#x27;, &#x27;Tổng expectation&#x27;, [&#x27;layer&#x27;], registry=r).labels(layer).set(total)
+    g = Gauge(&#x27;aiswatch_feature_psi&#x27;, &#x27;PSI so với baseline&#x27;, [&#x27;feature&#x27;], registry=r)
+    for f, v in drift.items(): g.labels(f).set(v)
+    try: push_to_gateway(url, job=&#x27;aiswatch_quality&#x27;, grouping_key={&#x27;layer&#x27;: layer}, registry=r, timeout=5)
+    except Exception as exc: log(&#x27;không đẩy được metric:&#x27;, exc)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument(&#x27;layer&#x27;, choices=[&#x27;bronze&#x27;, &#x27;silver&#x27;, &#x27;features_day&#x27;, &#x27;features&#x27;, &#x27;predict&#x27;])
+    ap.add_argument(&#x27;--day&#x27;, required=True)
+    a = ap.parse_args()
+    df, rules = profile(a.layer, a.day)
+    if df is None: return log(a.layer, a.day, &#x27;không có dữ liệu tầng này (đã xử lý hoặc chưa đủ ngày), bỏ qua&#x27;)
+    ok, passed, total = validate(a.layer, df, rules)
+    drift = psi(df) if a.layer == &#x27;features&#x27; else {}
+    push_metrics(a.layer, a.day, ok, passed, total, drift)
+    log(a.layer, a.day, &#x27;GX&#x27;, passed, &#x27;/&#x27;, total, &#x27;đạt&#x27;)
+    for f, v in drift.items():
+        if v &gt; .25: log(&#x27;CẢNH BÁO PSI&#x27;, f, v)
+    if not ok and a.layer in HARD: raise SystemExit(1)
+    if not ok: log(&#x27;CẢNH BÁO: tầng&#x27;, a.layer, &#x27;không đạt, vẫn tiếp tục&#x27;)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>docker build -t localhost:5000/aiswatch:0.2.0 .
+docker push localhost:5000/aiswatch:0.2.0
+docker rmi localhost:5000/aiswatch:0.2.0
+kubectl -n aiswatch set image deploy/toolbox toolbox=10.10.0.10:30500/aiswatch:0.2.0
+kubectl -n aiswatch rollout status deploy/toolbox --timeout=600s
+kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.step --help</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (6)</summary><ol class="xl"><li><code class="xc">docker build -t localhost:5000/aiswatch:0.2.0 .</code><div class="xm">Build image từ Dockerfile; dấu <code>.</code> là thư mục ngữ cảnh</div><dl><dt><code>-t localhost:5000/aiswatch:0.2.0</code></dt><dd>Đặt tên và tag cho image</dd></dl></li><li><code class="xc">docker push localhost:5000/aiswatch:0.2.0</code><div class="xm">Đẩy image lên registry</div></li><li><code class="xc">docker rmi localhost:5000/aiswatch:0.2.0</code><div class="xm">Xoá image khỏi laptop để tiết kiệm đĩa</div></li><li><code class="xc">kubectl -n aiswatch set image deploy/toolbox toolbox=10.10.0.10:30500/aiswatch:0.2.0</code><div class="xm">Đổi image của container; Kubernetes sẽ triển khai pod mới</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd></dl></li><li><code class="xc">kubectl -n aiswatch rollout status deploy/toolbox --timeout=600s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=600s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.step --help</code><div class="xm">Chạy lệnh bên trong container đang chạy</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">python -m aiswatch.step --help</code><div class="xm">In hướng dẫn sử dụng của module</div><dl><dt><code>-m aiswatch.step</code></dt><dd>Chạy module Python theo tên</dd><dt><code>--help</code></dt><dd>Hiện cách dùng rồi thoát</dd></dl></li></ul></li></ol></details><div class="note done"><b class="t">Định nghĩa hoàn thành bước 2</b><p><strong>Đầu ra:</strong> Image <code>0.2.0</code> có <code>step</code>, <code>serving</code>, <code>quality</code>; toolbox đang chạy image này.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/3</span><button type="button">Chép</button></div><pre><code>curl -s http://localhost:5000/v2/aiswatch/tags/list
+echo</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">curl -s http://localhost:5000/v2/aiswatch/tags/list</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd></dl></li><li><code class="xc">echo</code><div class="xm">In nội dung ra màn hình hoặc truyền sang lệnh sau</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/3</span><button type="button">Chép</button></div><pre><code>{&quot;name&quot;:&quot;aiswatch&quot;,&quot;tags&quot;:[&quot;0.1.0&quot;,&quot;0.2.0&quot;]}</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/3</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch get deploy toolbox -o jsonpath=&#x27;{.spec.template.spec.containers[0].image}&#x27;
+echo</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch get deploy toolbox -o jsonpath=&#x27;{.spec.template.spec.containers[0].image}&#x27;</code><div class="xm">Xem thông tin Deployment</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-o jsonpath=&#x27;{.spec.template.spec.containers[0].image}&#x27;</code></dt><dd>Chọn định dạng output</dd></dl></li><li><code class="xc">echo</code><div class="xm">In nội dung ra màn hình hoặc truyền sang lệnh sau</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/3</span><button type="button">Chép</button></div><pre><code>10.10.0.10:30500/aiswatch:0.2.0</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/3</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;
+# Import được nghĩa là 3 module mới đã nằm trong image
+import aiswatch.step, aiswatch.serving, aiswatch.quality
+print(&#x27;modules ok&#x27;)
+EOF</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/3</span><button type="button">Chép</button></div><pre><code>modules ok</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng cả 3 dòng.</p><p><strong>Nếu chưa đạt:</strong> <code>ModuleNotFoundError</code>: thiếu file trước khi build. Build lại rồi đổi sang tag mới.</p></div></section><section id="s3"><h2><input type="checkbox" data-id="s3" aria-label="Đánh dấu xong bước 3">Bước 3. Dựng MongoDB và Pushgateway</h2><details class="file"><summary>Tạo file <code>deploy/batch/20-mongodb.yaml</code> (52 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/batch
+cat &gt; deploy/batch/20-mongodb.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb
+  namespace: aiswatch
+spec:
+  serviceName: mongodb
+  replicas: 1
+  selector:
+    matchLabels: {app: mongodb}
+  template:
+    metadata:
+      labels: {app: mongodb}
+    spec:
+      nodeSelector:
+        aiswatch/role: storage
+      containers:
+        - name: mongodb
+          image: mongo:7
+          args: [&quot;--wiredTigerCacheSizeGB&quot;, &quot;0.25&quot;]
+          env:
+            - {name: MONGO_INITDB_ROOT_USERNAME, value: aiswatch}
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: mongodb-auth, key: password}
+          ports:
+            - containerPort: 27017
+          readinessProbe:
+            tcpSocket: {port: 27017}
+          resources:
+            requests: {cpu: 200m, memory: 384Mi}
+            limits: {memory: 1Gi}
+          volumeMounts:
+            - {name: data, mountPath: /data/db}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 3Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: aiswatch
+spec:
+  selector: {app: mongodb}
+  ports:
+    - {port: 27017, targetPort: 27017}
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>deploy/batch/30-pushgateway.yaml</code> (47 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/batch
+cat &gt; deploy/batch/30-pushgateway.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pushgateway
+  namespace: aiswatch
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: pushgateway}
+  template:
+    metadata:
+      labels: {app: pushgateway}
+    spec:
+      nodeSelector:
+        aiswatch/role: storage
+      containers:
+        - name: pushgateway
+          image: prom/pushgateway:v1.11.2
+          ports:
+            - {name: metrics, containerPort: 9091}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pushgateway
+  namespace: aiswatch
+  labels: {app: pushgateway}
+spec:
+  selector: {app: pushgateway}
+  ports:
+    - {name: metrics, port: 9091, targetPort: 9091}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: pushgateway
+  namespace: aiswatch
+spec:
+  selector:
+    matchLabels: {app: pushgateway}
+  endpoints:
+    - port: metrics
+      honorLabels: true
+      interval: 30s
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>MONGO_PASSWORD=$(openssl rand -hex 16)
+echo &quot;MONGO_PASSWORD=$MONGO_PASSWORD&quot; &gt;&gt; ~/aiswatch-secrets.env
+kubectl -n aiswatch create secret generic mongodb-auth --from-literal=password=&quot;$MONGO_PASSWORD&quot;
+kubectl -n aiswatch patch secret aiswatch-secrets --type=merge \
+  -p &quot;{\&quot;stringData\&quot;:{\&quot;MONGO_URI\&quot;:\&quot;mongodb://aiswatch:$MONGO_PASSWORD@mongodb:27017/?authSource=admin\&quot;}}&quot;
+kubectl apply -f deploy/batch/20-mongodb.yaml -f deploy/batch/30-pushgateway.yaml
+kubectl -n aiswatch rollout status statefulset/mongodb --timeout=300s
+kubectl -n aiswatch rollout restart deploy/toolbox
+kubectl -n aiswatch rollout status deploy/toolbox --timeout=300s</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (8)</summary><ol class="xl"><li><code class="xc">MONGO_PASSWORD=$(openssl rand -hex 16)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>MONGO_PASSWORD</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">openssl rand -hex 16</code><div class="xm">Sinh chuỗi ngẫu nhiên an toàn</div><dl><dt><code>-hex</code></dt><dd>Xuất dạng hex</dd></dl></li></ul></li><li><code class="xc">echo &quot;MONGO_PASSWORD=$MONGO_PASSWORD&quot; &gt;&gt; ~/aiswatch-secrets.env</code><div class="xm">In nội dung ra màn hình hoặc truyền sang lệnh sau</div><dl><dt><code>&gt;&gt;</code></dt><dd>Ghi nối vào cuối file</dd></dl></li><li><code class="xc">kubectl -n aiswatch create secret generic mongodb-auth --from-literal=password=&quot;$MONGO_PASSWORD&quot;</code><div class="xm">Tạo Secret</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--from-literal=password=&quot;$MONGO_PASSWORD&quot;</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd></dl></li><li><code class="xc">kubectl -n aiswatch patch secret aiswatch-secrets --type=merge -p &quot;{\&quot;stringData\&quot;:{\&quot;MONGO_URI\&quot;:\&quot;mongodb://aiswatch:$MONGO_P…</code><div class="xm">Sửa một phần Secret đang chạy</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--type=merge</code></dt><dd>Kiểu bản vá: <code>merge</code> hoặc <code>json</code></dd><dt><code>-p &quot;{\&quot;stringData\&quot;:{\&quot;MONGO_URI\&quot;:\&quot;mongodb://aiswatch:$…</code></dt><dd>Nội dung bản vá dạng JSON</dd></dl></li><li><code class="xc">kubectl apply -f deploy/batch/20-mongodb.yaml -f deploy/batch/30-pushgateway.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/batch/20-mongodb.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd><dt><code>-f deploy/batch/30-pushgateway.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl -n aiswatch rollout status statefulset/mongodb --timeout=300s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=300s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">kubectl -n aiswatch rollout restart deploy/toolbox</code><div class="xm">Khởi động lại lần lượt các pod để nhận cấu hình mới</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd></dl></li><li><code class="xc">kubectl -n aiswatch rollout status deploy/toolbox --timeout=300s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=300s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li></ol></details><div class="note done"><b class="t">Định nghĩa hoàn thành bước 3</b><p><strong>Đầu ra:</strong> MongoDB nhận kết nối có mật khẩu, Pushgateway chạy.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/3</span><button type="button">Chép</button></div><pre><code># MongoDB trả lời ping chưa
+kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;
+from aiswatch import serving as s
+print(&#x27;mongo&#x27;, s.db().command(&#x27;ping&#x27;)[&#x27;ok&#x27;])
+EOF</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/3</span><button type="button">Chép</button></div><pre><code>mongo 1.0</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/3</span><button type="button">Chép</button></div><pre><code># Pushgateway đã sẵn sàng chưa (mong đợi 200)
+kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;
+import urllib.request as u
+print(&#x27;pushgateway&#x27;, u.urlopen(&#x27;http://pushgateway:9091/-/ready&#x27;).status)
+EOF</code></pre></div><div class="cb"><div class="cbh"><span>Kết quả đúng 2/3</span><button type="button">Chép</button></div><pre><code>pushgateway 200</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/3</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch get servicemonitor pushgateway -o name</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch get servicemonitor pushgateway -o name</code><div class="xm">Xem thông tin cấu hình thu metric</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-o name</code></dt><dd>Chọn định dạng output</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/3</span><button type="button">Chép</button></div><pre><code>servicemonitor.monitoring.coreos.com/pushgateway</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng cả 3 dòng.</p><p><strong>Nếu chưa đạt:</strong> <code>Authentication failed</code>: <code>MONGO_URI</code> không khớp mật khẩu lúc tạo volume.</p></div></section><section id="s4"><h2><input type="checkbox" data-id="s4" aria-label="Đánh dấu xong bước 4">Bước 4. Nạp watchlist demo vào MongoDB</h2><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code># Tải thư mục web/ từ S3 về đĩa của pod
+kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.storage pull web/
+
+# Nạp watchlist của mọi ngày vào MongoDB
+kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.serving --all
+
+# Đếm số bản ghi và xem tàu hạng 1 ngày 29/10/2025
+kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;
+from aiswatch import serving as s
+d = s.db()
+print(d.watchlist.count_documents({}))
+print(d.watchlist.find_one({&quot;date&quot;: &quot;2025-10-29&quot;, &quot;rank&quot;: 1}))
+EOF</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (3)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.storage pull web/</code><div class="xm">Tải mọi file dưới <code>web/</code> từ S3 về thư mục <code>/data</code> trong pod</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--</code></dt><dd>Phần sau <code>--</code> là lệnh chạy bên trong pod</dd></dl></li><li><code class="xc">kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.serving --all</code><div class="xm">Đọc JSON của mọi ngày và ghi watchlist vào MongoDB</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--</code></dt><dd>Phần sau <code>--</code> là lệnh chạy bên trong pod</dd></dl></li><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li></ol></details><div class="note done"><b class="t">Định nghĩa hoàn thành bước 4</b><p><strong>Đầu ra:</strong> Collection <code>watchlist</code> có <strong>5.460 dòng</strong> (182 ngày × 30 tàu), chạy lại không tăng.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/3</span><button type="button">Chép</button></div><pre><code># Nạp 2 lần liên tiếp: lần thứ 2 không được làm tăng số bản ghi
+kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.serving --all</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.serving --all</code><div class="xm">Nạp watchlist mọi ngày vào MongoDB (lần 1)</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--</code></dt><dd>Phần sau <code>--</code> là lệnh chạy bên trong pod</dd></dl></li><li><code class="xc">kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.serving --all</code><div class="xm">Nạp lại lần 2; ghi kiểu upsert nên số bản ghi phải giữ nguyên</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--</code></dt><dd>Phần sau <code>--</code> là lệnh chạy bên trong pod</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/3</span><button type="button">Chép</button></div><pre><code>đã nạp 5460 dòng watchlist, 182 ngày</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/3</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.serving --all</code></pre></div><div class="cb"><div class="cbh"><span>Kết quả đúng 2/3</span><button type="button">Chép</button></div><pre><code>đã nạp 5460 dòng watchlist, 182 ngày</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/3</span><button type="button">Chép</button></div><pre><code># In số bản ghi và số ngày
+kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;
+from aiswatch import serving as s
+d = s.db()
+print(d.watchlist.count_documents({}), len(d.watchlist.distinct(&quot;date&quot;)))
+EOF</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/3</span><button type="button">Chép</button></div><pre><code>5460 182</code></pre></div></div><p><strong>Đạt khi:</strong> Dòng cuối đúng <code>5460 182</code>.</p><p><strong>Nếu chưa đạt:</strong> Lớn hơn 5460: <code>_id</code> đã bị đổi, ghi không idempotent.</p></div></section><section id="s5"><h2><input type="checkbox" data-id="s5" aria-label="Đánh dấu xong bước 5">Bước 5. Chạy tay một ngày thật trước khi đưa vào Airflow</h2><p>Bước này tải khoảng 650 MB và mất khoảng 10–15 phút. Làm tay trước giúp tách lỗi của code khỏi lỗi của Airflow.</p><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec -it deploy/toolbox -- bash</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec -it deploy/toolbox -- bash</code><div class="xm">Chạy lệnh bên trong container đang chạy</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-it</code></dt><dd>Mở phiên tương tác có terminal</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">bash</code><div class="xm">Chạy script bằng bash</div></li></ul></li></ol></details><div class="cb"><div class="cbh"><span>Trong toolbox</span><button type="button">Chép</button></div><pre><code>export S3_BUCKET=aiswatch-live MONGO_DB=aiswatch_live AISWATCH_MODE=live
+DAY=2026-03-14
+
+# Hàm run: chạy một bước của pipeline; bước lỗi thì in tên bước và trả về lỗi
+run() {
+  python -m aiswatch.&quot;$1&quot; &quot;$2&quot; --day &quot;$DAY&quot; || {
+    echo &quot;DỪNG ở $1 $2, mã $?&quot;
+    return 1
+  }
+}
+
+# Chạy lần lượt; dòng kết thúc bằng &amp;&amp; nghĩa là bước sau chỉ chạy khi bước trước thành công
+run step labels &amp;&amp;
+run step download &amp;&amp;
+run step bronze &amp;&amp;
+run quality bronze &amp;&amp;
+run step silver &amp;&amp;
+run quality silver &amp;&amp;
+run step features_day &amp;&amp;
+run quality features_day &amp;&amp;
+run step tracks
+
+# rolling có thể thoát với mã 99 (= bỏ qua vì thiếu ngày), nên in mã ra xem
+python -m aiswatch.step rolling --day &quot;$DAY&quot;
+echo &quot;rolling thoát với mã $?&quot;
+
+python -m aiswatch.step cleanup --day &quot;$DAY&quot;</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (19)</summary><ol class="xl"><li><code class="xc">export S3_BUCKET=aiswatch-live MONGO_DB=aiswatch_live AISWATCH_MODE=live</code><div class="xm">Đặt biến môi trường cho các lệnh con</div></li><li><code class="xc">DAY=2026-03-14</code><div class="xm">Đặt biến <code>DAY</code> để dùng lại bằng <code>$DAY</code></div></li><li><code class="xc">run() { python -m aiswatch.&quot;$1&quot; &quot;$2&quot; --day &quot;$DAY&quot;</code><div class="xm">Định nghĩa hàm <code>run</code>: chạy một bước, nếu lỗi thì báo và dừng chuỗi</div><div class="xop"><code>||</code> Chỉ chạy lệnh sau nếu lệnh này thất bại</div></li><li><code class="xc">{ echo &quot;DỪNG ở $1 $2, mã $?&quot;</code><div class="xm">Mở nhóm lệnh chạy khi lệnh trước lỗi, và in thông báo này</div></li><li><code class="xc">return 1</code><div class="xm">Thoát hàm với mã lỗi</div></li><li><code class="xc">}</code><div class="xm">Kết thúc hàm hoặc nhóm lệnh</div></li><li><code class="xc">}</code><div class="xm">Kết thúc hàm hoặc nhóm lệnh</div></li><li><code class="xc">run step labels</code><div class="xm">Gọi hàm <code>run</code> với module <code>step</code> và bước <code>labels</code></div><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">run step download</code><div class="xm">Gọi hàm <code>run</code> với module <code>step</code> và bước <code>download</code></div><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">run step bronze</code><div class="xm">Gọi hàm <code>run</code> với module <code>step</code> và bước <code>bronze</code></div><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">run quality bronze</code><div class="xm">Gọi hàm <code>run</code> với module <code>quality</code> và bước <code>bronze</code></div><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">run step silver</code><div class="xm">Gọi hàm <code>run</code> với module <code>step</code> và bước <code>silver</code></div><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">run quality silver</code><div class="xm">Gọi hàm <code>run</code> với module <code>quality</code> và bước <code>silver</code></div><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">run step features_day</code><div class="xm">Gọi hàm <code>run</code> với module <code>step</code> và bước <code>features_day</code></div><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">run quality features_day</code><div class="xm">Gọi hàm <code>run</code> với module <code>quality</code> và bước <code>features_day</code></div><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">run step tracks</code><div class="xm">Gọi hàm <code>run</code> với module <code>step</code> và bước <code>tracks</code></div></li><li><code class="xc">python -m aiswatch.step rolling --day &quot;$DAY&quot;</code><div class="xm">Chạy một bước của pipeline cho ngày <code>--day</code></div><dl><dt><code>-m aiswatch.step</code></dt><dd>Chạy module Python theo tên</dd><dt><code>--day &quot;$DAY&quot;</code></dt><dd>Ngày cần xử lý</dd></dl></li><li><code class="xc">echo &quot;rolling thoát với mã $?&quot;</code><div class="xm">In nội dung ra màn hình hoặc truyền sang lệnh sau</div></li><li><code class="xc">python -m aiswatch.step cleanup --day &quot;$DAY&quot;</code><div class="xm">Chạy một bước của pipeline cho ngày <code>--day</code></div><dl><dt><code>-m aiswatch.step</code></dt><dd>Chạy module Python theo tên</dd><dt><code>--day &quot;$DAY&quot;</code></dt><dd>Ngày cần xử lý</dd></dl></li></ol></details><div class="note err"><b class="t">Lỗi hay gặp</b><ul><li><code>OOMKilled</code>: giảm <code>SPARK_MEM</code> hoặc tăng limit của toolbox.</li><li><code>No space left</code>: kiểm tra <code>df -h /data</code>, emptyDir của toolbox giới hạn 12 GB.</li><li><code>không tải được</code>: kho chưa có ngày đó, đổi <code>DAY</code>.</li></ul></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 5</b><p><strong>Đầu ra:</strong> Ngày 14/03/2026 có tầng ngày và quỹ đạo trong <code>aiswatch-live</code>, file tạm đã xoá.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec -i deploy/toolbox -- env S3_BUCKET=aiswatch-live python - &lt;&lt;&#x27;EOF&#x27;
+from aiswatch import storage as s
+d = &quot;2026-03-14&quot;
+
+# Kết quả của ngày phải có trên S3 (mong đợi True)
+print(&quot;features_day&quot;, s.exists(f&quot;data/features_day/date={d}/_meta.json&quot;))
+print(&quot;tracks&quot;, s.exists(f&quot;data/app/tracks/date={d}.parquet&quot;))
+
+# File tạm phải bị xoá hết (mong đợi 0)
+tam = (f&quot;data/tmp/{d}.zip&quot;, f&quot;data/bronze/date={d}/&quot;, f&quot;data/silver/date={d}/&quot;)
+print(&quot;file_tam&quot;, sum(1 for p in tam for _ in s.objects(p)))
+EOF</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- env S3_BUCKET=aiswatch-live python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>env S3_BUCKET=aiswatch-live</code></dt><dd>Đặt biến môi trường chỉ cho lệnh python này (bucket S3 / database cần đọc)</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng</span><button type="button">Chép</button></div><pre><code>features_day True
+tracks True
+file_tam 0</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng 3 dòng, GX bronze và silver đều <code>3 / 3 đạt</code>, <code>rolling</code> thoát mã <code>99</code>.</p><p><strong>Nếu chưa đạt:</strong> Chạy lại từ bước vừa lỗi; các bước đã xong sẽ tự bỏ qua.</p></div></section><section id="s6"><h2><input type="checkbox" data-id="s6" aria-label="Đánh dấu xong bước 6">Bước 6. Tạo baseline PSI</h2><div class="note why"><b class="t">PSI đo gì</b><p>PSI so phân phối feature hiện tại với một mốc. Trên 0,25 thường coi là trôi đáng kể. Repo không lưu phân phối của tập train, nên mốc ở đây là <strong>10/2025</strong>, tháng đầu sau train. Số này không so trực tiếp được với PSI 0,58 trong báo cáo.</p></div><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code># Tải file kết quả gộp từ bucket demo về pod
+kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.storage pull data/predict_all.parquet
+
+# Tạo baseline PSI từ tháng 10/2025 và lưu vào bucket aiswatch-live
+kubectl -n aiswatch exec -i deploy/toolbox -- env S3_BUCKET=aiswatch-live python - &lt;&lt;&#x27;EOF&#x27;
+from aiswatch import storage, quality
+storage.ensure_bucket()    # tạo bucket aiswatch-live nếu chưa có
+quality.make_baseline(&quot;/data/data/predict_all.parquet&quot;, &quot;2025-10-01&quot;, &quot;2025-10-31&quot;)
+EOF</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec deploy/toolbox -- python -m aiswatch.storage pull data/predict_all.parquet</code><div class="xm">Tải file <code>predict_all.parquet</code> từ bucket demo về <code>/data</code> trong pod</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--</code></dt><dd>Phần sau <code>--</code> là lệnh chạy bên trong pod</dd></dl></li><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- env S3_BUCKET=aiswatch-live python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>env S3_BUCKET=aiswatch-live</code></dt><dd>Đặt biến môi trường chỉ cho lệnh python này (bucket S3 / database cần đọc)</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li></ol></details><div class="note done"><b class="t">Định nghĩa hoàn thành bước 6</b><p><strong>Đầu ra:</strong> File <code>data/psi_baseline.json</code> có trong bucket live, với 9 feature đủ phân phối.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec -i deploy/toolbox -- env S3_BUCKET=aiswatch-live python - &lt;&lt;&#x27;EOF&#x27;
+import json
+from aiswatch import storage as s, quality as q
+s.pull(&quot;data/psi_baseline.json&quot;)    # tải baseline từ S3 về pod
+b = json.load(open(q.BASE))
+print(b[&quot;start&quot;], b[&quot;end&quot;], len(b[&quot;features&quot;]))
+EOF</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- env S3_BUCKET=aiswatch-live python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>env S3_BUCKET=aiswatch-live</code></dt><dd>Đặt biến môi trường chỉ cho lệnh python này (bucket S3 / database cần đọc)</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng</span><button type="button">Chép</button></div><pre><code>2025-10-01 2025-10-31 9</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng dòng trên. <code>v_dest_ru_share</code> bị loại vì tháng mốc không đủ phân vị khác nhau.</p><p><strong>Nếu chưa đạt:</strong> <code>FileNotFoundError</code>: chạy lại lệnh tạo baseline.</p></div></section><section id="s7"><h2><input type="checkbox" data-id="s7" aria-label="Đánh dấu xong bước 7">Bước 7. Cài Postgres và Airflow</h2><details class="file"><summary>Tạo file <code>deploy/batch/10-postgres.yaml</code> (59 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/batch
+cat &gt; deploy/batch/10-postgres.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: airflow
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: airflow
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels: {app: postgres}
+  template:
+    metadata:
+      labels: {app: postgres}
+    spec:
+      nodeSelector:
+        aiswatch/role: storage
+      containers:
+        - name: postgres
+          image: postgres:17.7
+          env:
+            - {name: POSTGRES_DB, value: airflow}
+            - {name: POSTGRES_USER, value: airflow}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: airflow-postgres, key: password}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+          ports:
+            - containerPort: 5432
+          readinessProbe:
+            exec:
+              command: [&quot;pg_isready&quot;, &quot;-U&quot;, &quot;airflow&quot;, &quot;-d&quot;, &quot;airflow&quot;]
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 512Mi}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: airflow
+spec:
+  selector: {app: postgres}
+  ports:
+    - {port: 5432, targetPort: 5432}
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>deploy/batch/airflow-values.yaml</code> (33 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/batch
+cat &gt; deploy/batch/airflow-values.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+executor: KubernetesExecutor
+nodeSelector:
+  aiswatch/role: compute
+images:
+  airflow:
+    repository: 10.10.0.10:30500/aiswatch-airflow
+    tag: &quot;0.1.0&quot;
+    pullPolicy: IfNotPresent
+postgresql:
+  enabled: false
+redis:
+  enabled: false
+data:
+  metadataSecretName: airflow-metadata
+fernetKeySecretName: airflow-keys
+apiSecretKeySecretName: airflow-keys
+jwtSecretName: airflow-keys
+statsd:
+  enabled: true
+triggerer:
+  persistence:
+    enabled: false
+config:
+  core:
+    load_examples: &quot;False&quot;
+  scheduler:
+    catchup_by_default: &quot;False&quot;
+ingress:
+  apiServer:
+    enabled: true
+    ingressClassName: traefik
+    hosts:
+      - name: airflow.aiswatch.lab
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>deploy/batch/Dockerfile.airflow</code> (2 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/batch
+cat &gt; deploy/batch/Dockerfile.airflow &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+FROM apache/airflow:3.2.2
+COPY dags/ /opt/airflow/dags/
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>dags/aiswatch_daily.py</code> (53 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p dags
+cat &gt; dags/aiswatch_daily.py &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+&quot;&quot;&quot;Pipeline batch hằng ngày: mỗi task là một pod chạy image aiswatch.&quot;&quot;&quot;
+from datetime import timedelta
+import pendulum
+from airflow.sdk import DAG
+from airflow.providers.cncf.kubernetes.operators.pod import KubernetesPodOperator
+from kubernetes.client import models as k8s
+
+IMAGE = &#x27;10.10.0.10:30500/aiswatch:0.2.0&#x27;
+DAY = &#x27;{{ macros.ds_add(ds, -1) }}&#x27;           # file ngày D có trên kho vào hôm sau
+START = pendulum.datetime(2026, 2, 26, tz=&#x27;UTC&#x27;)
+END = pendulum.datetime(2026, 4, 1, 12, tz=&#x27;UTC&#x27;)  # lần chạy cuối 01/04 06:00 xử lý ngày 31/03; đặt None khi chạy thật hằng ngày
+ENV = [k8s.V1EnvFromSource(config_map_ref=k8s.V1ConfigMapEnvSource(name=&#x27;aiswatch-config&#x27;)),
+       k8s.V1EnvFromSource(secret_ref=k8s.V1SecretEnvSource(name=&#x27;aiswatch-secrets&#x27;))]
+# Tách khỏi bucket demo: publish gộp lại toàn bộ kết quả nên không được ghi đè dữ liệu demo.
+LIVE = {&#x27;S3_BUCKET&#x27;: &#x27;aiswatch-live&#x27;, &#x27;MONGO_DB&#x27;: &#x27;aiswatch_live&#x27;, &#x27;AISWATCH_MODE&#x27;: &#x27;live&#x27;}
+VOL = k8s.V1Volume(name=&#x27;scratch&#x27;, empty_dir=k8s.V1EmptyDirVolumeSource(size_limit=&#x27;12Gi&#x27;))
+MOUNT = k8s.V1VolumeMount(name=&#x27;scratch&#x27;, mount_path=&#x27;/data&#x27;)
+
+
+def res(cpu, mem):
+    return k8s.V1ResourceRequirements(requests={&#x27;cpu&#x27;: cpu, &#x27;memory&#x27;: mem}, limits={&#x27;memory&#x27;: mem})
+
+
+def pod(task_id, module, name, cpu=&#x27;1&#x27;, mem=&#x27;2Gi&#x27;, **kw):
+    return KubernetesPodOperator(task_id=task_id, name=f&#x27;aiswatch-{task_id}&#x27;.replace(&#x27;_&#x27;, &#x27;-&#x27;), namespace=&#x27;aiswatch&#x27;, image=IMAGE,
+                                 cmds=[&#x27;python&#x27;, &#x27;-m&#x27;, f&#x27;aiswatch.{module}&#x27;], arguments=[name, &#x27;--day&#x27;, DAY], env_from=ENV, env_vars=LIVE,
+                                 volumes=[VOL], volume_mounts=[MOUNT], container_resources=res(cpu, mem), get_logs=True,
+                                 on_finish_action=&#x27;delete_pod&#x27;, node_selector={&#x27;aiswatch/role&#x27;: &#x27;compute&#x27;}, startup_timeout_seconds=600, skip_on_exit_code=99, **kw)
+
+
+with DAG(&#x27;aiswatch_daily&#x27;, schedule=&#x27;0 6 * * *&#x27;, start_date=START, end_date=END, catchup=True, max_active_runs=1,
+         default_args=dict(retries=1, retry_delay=timedelta(minutes=5)), tags=[&#x27;aiswatch&#x27;, &#x27;batch&#x27;]) as dag:
+    labels = pod(&#x27;refresh_labels&#x27;, &#x27;step&#x27;, &#x27;labels&#x27;, mem=&#x27;1Gi&#x27;)
+    download = pod(&#x27;download&#x27;, &#x27;step&#x27;, &#x27;download&#x27;, mem=&#x27;1Gi&#x27;, retries=3, retry_delay=timedelta(minutes=30))
+    bronze = pod(&#x27;bronze&#x27;, &#x27;step&#x27;, &#x27;bronze&#x27;, cpu=&#x27;2&#x27;, mem=&#x27;5Gi&#x27;)
+    gx_bronze = pod(&#x27;gx_bronze&#x27;, &#x27;quality&#x27;, &#x27;bronze&#x27;)
+    silver = pod(&#x27;silver&#x27;, &#x27;step&#x27;, &#x27;silver&#x27;, cpu=&#x27;2&#x27;, mem=&#x27;5Gi&#x27;)
+    gx_silver = pod(&#x27;gx_silver&#x27;, &#x27;quality&#x27;, &#x27;silver&#x27;)
+    features_day = pod(&#x27;features_day&#x27;, &#x27;step&#x27;, &#x27;features_day&#x27;, cpu=&#x27;2&#x27;, mem=&#x27;5Gi&#x27;)
+    gx_features_day = pod(&#x27;gx_features_day&#x27;, &#x27;quality&#x27;, &#x27;features_day&#x27;)
+    tracks = pod(&#x27;tracks&#x27;, &#x27;step&#x27;, &#x27;tracks&#x27;, cpu=&#x27;2&#x27;, mem=&#x27;5Gi&#x27;)
+    rolling = pod(&#x27;rolling&#x27;, &#x27;step&#x27;, &#x27;rolling&#x27;, mem=&#x27;4Gi&#x27;)
+    gx_features = pod(&#x27;gx_features&#x27;, &#x27;quality&#x27;, &#x27;features&#x27;)
+    predict = pod(&#x27;predict&#x27;, &#x27;step&#x27;, &#x27;predict&#x27;, cpu=&#x27;2&#x27;, mem=&#x27;4Gi&#x27;, depends_on_past=True)
+    gx_predict = pod(&#x27;gx_predict&#x27;, &#x27;quality&#x27;, &#x27;predict&#x27;)
+    publish = pod(&#x27;publish&#x27;, &#x27;step&#x27;, &#x27;publish&#x27;, mem=&#x27;4Gi&#x27;)
+    cleanup = pod(&#x27;cleanup&#x27;, &#x27;step&#x27;, &#x27;cleanup&#x27;, mem=&#x27;512Mi&#x27;, trigger_rule=&#x27;none_failed&#x27;)
+
+    labels &gt;&gt; download &gt;&gt; bronze &gt;&gt; gx_bronze &gt;&gt; silver &gt;&gt; gx_silver &gt;&gt; features_day &gt;&gt; gx_features_day
+    gx_features_day &gt;&gt; [tracks, rolling]
+    rolling &gt;&gt; gx_features &gt;&gt; predict &gt;&gt; gx_predict
+    [tracks, gx_predict] &gt;&gt; publish &gt;&gt; cleanup
+    tracks &gt;&gt; cleanup
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl create namespace airflow --dry-run=client -o yaml | kubectl apply -f -
+
+# Sinh mật khẩu ngẫu nhiên và lưu vào file bí mật trên laptop
+PG=$(openssl rand -hex 16)
+AIRFLOW_PASSWORD=$(openssl rand -hex 10)
+printf &#x27;AIRFLOW_PG=%s\nAIRFLOW_PASSWORD=%s\n&#x27; &quot;$PG&quot; &quot;$AIRFLOW_PASSWORD&quot; &gt;&gt; ~/aiswatch-secrets.env
+
+# Các Secret mà Postgres và Airflow cần
+kubectl -n airflow create secret generic airflow-postgres --from-literal=password=&quot;$PG&quot;
+kubectl -n airflow create secret generic airflow-metadata \
+  --from-literal=connection=&quot;postgresql+psycopg2://airflow:$PG@postgres:5432/airflow&quot;
+kubectl -n airflow create secret generic airflow-keys \
+  --from-literal=fernet-key=&quot;$(openssl rand -base64 32 | tr &#x27;+/&#x27; &#x27;-_&#x27;)&quot; \
+  --from-literal=api-secret-key=&quot;$(openssl rand -hex 32)&quot; \
+  --from-literal=jwt-secret=&quot;$(openssl rand -hex 32)&quot;
+
+kubectl apply -f deploy/batch/10-postgres.yaml
+kubectl -n airflow rollout status statefulset/postgres --timeout=300s
+
+# Image Airflow có sẵn thư viện của aiswatch
+docker build -f deploy/batch/Dockerfile.airflow -t localhost:5000/aiswatch-airflow:0.1.0 .
+docker push localhost:5000/aiswatch-airflow:0.1.0
+docker rmi localhost:5000/aiswatch-airflow:0.1.0
+
+# Cài Airflow bằng Helm
+helm repo add apache-airflow https://airflow.apache.org
+helm repo update
+helm upgrade --install airflow apache-airflow/airflow \
+  --version 1.22.0 \
+  -n airflow \
+  -f deploy/batch/airflow-values.yaml \
+  --set createUserJob.defaultUser.password=&quot;$AIRFLOW_PASSWORD&quot; \
+  --timeout 15m
+kubectl -n airflow get pods -w</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (17)</summary><ol class="xl"><li><code class="xc">kubectl create namespace airflow --dry-run=client -o yaml</code><div class="xm">Tạo namespace</div><dl><dt><code>--dry-run=client</code></dt><dd>Chỉ dựng YAML ở máy, chưa gửi lên cụm</dd><dt><code>-o yaml</code></dt><dd>Chọn định dạng output</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">kubectl apply -f -</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f -</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">PG=$(openssl rand -hex 16)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>PG</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">openssl rand -hex 16</code><div class="xm">Sinh chuỗi ngẫu nhiên an toàn</div><dl><dt><code>-hex</code></dt><dd>Xuất dạng hex</dd></dl></li></ul></li><li><code class="xc">AIRFLOW_PASSWORD=$(openssl rand -hex 10)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>AIRFLOW_PASSWORD</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">openssl rand -hex 10</code><div class="xm">Sinh chuỗi ngẫu nhiên an toàn</div><dl><dt><code>-hex</code></dt><dd>Xuất dạng hex</dd></dl></li></ul></li><li><code class="xc">printf &#x27;AIRFLOW_PG=%s\nAIRFLOW_PASSWORD=%s\n&#x27; &quot;$PG&quot; &quot;$AIRFLOW_PASSWORD&quot; &gt;&gt; ~/aiswatch-secrets.env</code><div class="xm">In chuỗi theo mẫu định dạng</div><dl><dt><code>&gt;&gt;</code></dt><dd>Ghi nối vào cuối file</dd></dl></li><li><code class="xc">kubectl -n airflow create secret generic airflow-postgres --from-literal=password=&quot;$PG&quot;</code><div class="xm">Tạo Secret</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--from-literal=password=&quot;$PG&quot;</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd></dl></li><li><code class="xc">kubectl -n airflow create secret generic airflow-metadata --from-literal=connection=&quot;postgresql+psycopg2://airflow:$PG@postgres…</code><div class="xm">Tạo Secret</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--from-literal=connection=&quot;postgresql+psycopg2://airflow:…</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd></dl></li><li><code class="xc">kubectl -n airflow create secret generic airflow-keys --from-literal=fernet-key=&quot;$(openssl rand -base64 32 | tr &#x27;+/&#x27; &#x27;-_&#x27;)&quot; --f…</code><div class="xm">Tạo Secret</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--from-literal=fernet-key=&quot;$(openssl rand -base64 32 | tr…</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd><dt><code>--from-literal=api-secret-key=&quot;$(openssl rand -hex 32)&quot;</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd><dt><code>--from-literal=jwt-secret=&quot;$(openssl rand -hex 32)&quot;</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd></dl></li><li><code class="xc">kubectl apply -f deploy/batch/10-postgres.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/batch/10-postgres.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl -n airflow rollout status statefulset/postgres --timeout=300s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=300s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">docker build -f deploy/batch/Dockerfile.airflow -t localhost:5000/aiswatch-airflow:0.1.0 .</code><div class="xm">Build image từ Dockerfile; dấu <code>.</code> là thư mục ngữ cảnh</div><dl><dt><code>-f deploy/batch/Dockerfile.airflow</code></dt><dd>Chọn Dockerfile</dd><dt><code>-t localhost:5000/aiswatch-airflow:0.1.0</code></dt><dd>Đặt tên và tag cho image</dd></dl></li><li><code class="xc">docker push localhost:5000/aiswatch-airflow:0.1.0</code><div class="xm">Đẩy image lên registry</div></li><li><code class="xc">docker rmi localhost:5000/aiswatch-airflow:0.1.0</code><div class="xm">Xoá image khỏi laptop để tiết kiệm đĩa</div></li><li><code class="xc">helm repo add apache-airflow https://airflow.apache.org</code><div class="xm">Thêm kho chart Helm</div></li><li><code class="xc">helm repo update</code><div class="xm">Cập nhật danh sách chart mới nhất</div></li><li><code class="xc">helm upgrade --install airflow apache-airflow/airflow --version 1.22.0 -n airflow -f deploy/batch/airflow-values.yaml --set cre…</code><div class="xm">Cài mới hoặc nâng cấp release</div><dl><dt><code>--install</code></dt><dd>Nếu chưa có release thì cài mới</dd><dt><code>--version 1.22.0</code></dt><dd>Ghim đúng phiên bản chart</dd><dt><code>-n airflow</code></dt><dd>Namespace cài đặt</dd><dt><code>-f deploy/batch/airflow-values.yaml</code></dt><dd>File cấu hình values</dd><dt><code>--set createUserJob.defaultUser.password=&quot;$AIRFLOW_PASSWORD&quot;</code></dt><dd>Ghi đè một giá trị cấu hình</dd><dt><code>--timeout 15m</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">kubectl -n airflow get pods -w</code><div class="xm">Xem thông tin pod</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-w</code></dt><dd>Theo dõi liên tục, nhấn Ctrl+C để thoát</dd></dl></li></ol></details><div class="note done"><b class="t">Định nghĩa hoàn thành bước 7</b><p><strong>Đầu ra:</strong> Airflow và Postgres chạy, DAG được nạp không lỗi và đang tạm dừng.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/4</span><button type="button">Chép</button></div><pre><code>helm -n airflow status airflow | grep STATUS</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">helm -n airflow status airflow</code><div class="xm">Xem trạng thái release</div><dl><dt><code>-n airflow</code></dt><dd>Namespace cài đặt</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">grep STATUS</code><div class="xm">Lọc các dòng theo mẫu</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/4</span><button type="button">Chép</button></div><pre><code>STATUS: deployed</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/4</span><button type="button">Chép</button></div><pre><code>kubectl -n airflow get pods --no-headers | grep -Ev &#x27;Running|Completed&#x27; | wc -l</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (3)</summary><ol class="xl"><li><code class="xc">kubectl -n airflow get pods --no-headers</code><div class="xm">Xem thông tin pod</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--no-headers</code></dt><dd>Bỏ dòng tiêu đề, tiện để lọc hoặc đếm</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">grep -Ev &#x27;Running|Completed&#x27;</code><div class="xm">Lọc các dòng theo mẫu</div><dl><dt><code>-E</code></dt><dd>Dùng biểu thức chính quy mở rộng</dd><dt><code>-v</code></dt><dd>Đảo ngược: giữ dòng KHÔNG khớp</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">wc -l</code><div class="xm">Đếm</div><dl><dt><code>-l</code></dt><dd>Đếm số dòng</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/4</span><button type="button">Chép</button></div><pre><code>0</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/4</span><button type="button">Chép</button></div><pre><code>kubectl -n airflow exec deploy/airflow-scheduler -c scheduler -- airflow dags list-import-errors</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">kubectl -n airflow exec deploy/airflow-scheduler -c scheduler -- airflow dags list-import-errors</code><div class="xm">Chạy lệnh bên trong container đang chạy</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-c scheduler</code></dt><dd>Chọn container trong pod</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">airflow dags list-import-errors</code><div class="xm">Liệt kê lỗi khi nạp file DAG</div></li></ul></li><li><code class="xc">kubectl -n airflow exec deploy/airflow-scheduler -c scheduler -- airflow dags list</code><div class="xm">Chạy lệnh bên trong container đang chạy</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-c scheduler</code></dt><dd>Chọn container trong pod</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">airflow dags list</code><div class="xm">Liệt kê các DAG Airflow đã nạp</div></li></ul><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/4</span><button type="button">Chép</button></div><pre><code>No data found</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 4/4</span><button type="button">Chép</button></div><pre><code>kubectl -n airflow exec deploy/airflow-scheduler -c scheduler -- airflow dags list | grep aiswatch_daily</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">grep aiswatch_daily</code><div class="xm">Lọc các dòng theo mẫu</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 4/4</span><button type="button">Chép</button></div><pre><code>aiswatch_daily | ... | True</code></pre></div></div><p><strong>Đạt khi:</strong> Không có import error, DAG có mặt, cột <code>is_paused</code> là <code>True</code>.</p><p><strong>Nếu chưa đạt:</strong> Có import error: đọc thông báo, sửa DAG, build image Airflow <strong>tag mới</strong> rồi <code>helm upgrade</code>.</p></div></section><section id="s8"><h2><input type="checkbox" data-id="s8" aria-label="Đánh dấu xong bước 8">Bước 8. Cấp quyền cho Airflow và chạy thử một lượt</h2><details class="file"><summary>Tạo file <code>deploy/batch/40-airflow-rbac.yaml</code> (23 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/batch
+cat &gt; deploy/batch/40-airflow-rbac.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: airflow-pod-runner
+  namespace: aiswatch
+rules:
+  - apiGroups: [&quot;&quot;]
+    resources: [pods, pods/log, pods/exec, events]
+    verbs: [get, list, watch, create, delete, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: airflow-pod-runner
+  namespace: aiswatch
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: airflow-pod-runner
+subjects:
+  - kind: ServiceAccount
+    name: airflow-worker
+    namespace: airflow
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl -n airflow get sa | grep worker
+kubectl apply -f deploy/batch/40-airflow-rbac.yaml
+kubectl auth can-i create pods -n aiswatch --as=system:serviceaccount:airflow:airflow-worker
+kubectl -n airflow exec deploy/airflow-scheduler -c scheduler -- airflow dags list-import-errors
+kubectl -n aiswatch scale deploy/results --replicas=0   # nhường RAM cho Spark trong lúc backfill
+kubectl -n airflow exec deploy/airflow-scheduler -c scheduler -- airflow dags unpause aiswatch_daily
+kubectl -n aiswatch get pods -w</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (8)</summary><ol class="xl"><li><code class="xc">kubectl -n airflow get sa</code><div class="xm">Xem thông tin ServiceAccount</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">grep worker</code><div class="xm">Lọc các dòng theo mẫu</div></li><li><code class="xc">kubectl apply -f deploy/batch/40-airflow-rbac.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/batch/40-airflow-rbac.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl auth can-i create pods -n aiswatch --as=system:serviceaccount:airflow:airflow-worker</code><div class="xm">Kiểm tra tài khoản có được phép làm thao tác này không</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--as=system:serviceaccount:airflow:airflow-worker</code></dt><dd>Giả lập quyền của tài khoản này để kiểm tra</dd></dl></li><li><code class="xc">kubectl -n airflow exec deploy/airflow-scheduler -c scheduler -- airflow dags list-import-errors</code><div class="xm">Chạy lệnh bên trong container đang chạy</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-c scheduler</code></dt><dd>Chọn container trong pod</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">airflow dags list-import-errors</code><div class="xm">Liệt kê lỗi khi nạp file DAG</div></li></ul></li><li><code class="xc">kubectl -n aiswatch scale deploy/results --replicas=0</code><div class="xm">Đổi số bản sao của workload</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--replicas=0</code></dt><dd>Số bản sao pod mong muốn</dd></dl></li><li><code class="xc">kubectl -n airflow exec deploy/airflow-scheduler -c scheduler -- airflow dags unpause aiswatch_daily</code><div class="xm">Chạy lệnh bên trong container đang chạy</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-c scheduler</code></dt><dd>Chọn container trong pod</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">airflow dags unpause aiswatch_daily</code><div class="xm">Bật DAG để scheduler bắt đầu chạy</div></li></ul></li><li><code class="xc">kubectl -n aiswatch get pods -w</code><div class="xm">Xem thông tin pod</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-w</code></dt><dd>Theo dõi liên tục, nhấn Ctrl+C để thoát</dd></dl></li></ol></details><div class="note why"><b class="t">catchup hoạt động thế nào</b><p>DAG có <code>start_date</code> 26/02/2026, <code>end_date</code> 01/04/2026, <code>catchup=True</code>, <code>max_active_runs=1</code>. Airflow chạy lần lượt từng ngày. Mỗi run xử lý ngày <code>ds - 1</code>, tức từ 25/02 đến 31/03 (35 ngày), và bắt đầu chấm điểm khi đủ 30 ngày.</p></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 8</b><p><strong>Đầu ra:</strong> Backfill hoàn tất: <strong>35 ngày</strong> tầng ngày, <strong>6 ngày</strong> được chấm điểm (26–31/03/2026).</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/3</span><button type="button">Chép</button></div><pre><code>kubectl auth can-i create pods -n aiswatch --as=system:serviceaccount:airflow:airflow-worker</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl auth can-i create pods -n aiswatch --as=system:serviceaccount:airflow:airflow-worker</code><div class="xm">Kiểm tra tài khoản có được phép làm thao tác này không</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--as=system:serviceaccount:airflow:airflow-worker</code></dt><dd>Giả lập quyền của tài khoản này để kiểm tra</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/3</span><button type="button">Chép</button></div><pre><code>yes</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/3</span><button type="button">Chép</button></div><pre><code>kubectl -n airflow exec deploy/airflow-scheduler -c scheduler -- airflow dags list-runs aiswatch_daily --state failed</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n airflow exec deploy/airflow-scheduler -c scheduler -- airflow dags list-runs aiswatch_daily --state failed</code><div class="xm">Chạy lệnh bên trong container đang chạy</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-c scheduler</code></dt><dd>Chọn container trong pod</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">airflow dags list-runs aiswatch_daily --state failed</code><div class="xm">Liệt kê các lần chạy của DAG</div><dl><dt><code>--state failed</code></dt><dd>Chỉ lấy các lần chạy ở trạng thái này</dd></dl></li></ul></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/3</span><button type="button">Chép</button></div><pre><code>No data found</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/3</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec -i deploy/toolbox -- env S3_BUCKET=aiswatch-live MONGO_DB=aiswatch_live python - &lt;&lt;&#x27;EOF&#x27;
+from aiswatch import storage as s, serving as v
+
+def so_ngay(prefix):
+    # Key S3 có dạng data/&lt;lớp&gt;/date=YYYY-MM-DD/...; phần thứ 3 là thư mục ngày.
+    # Đếm số thư mục ngày khác nhau.
+    return len({o[&quot;Key&quot;].split(&quot;/&quot;)[2] for o in s.objects(prefix)})
+
+d = v.db().watchlist.distinct(&quot;date&quot;)    # các ngày đã có watchlist trong MongoDB
+print(&quot;features_day&quot;, so_ngay(&quot;data/features_day/&quot;))
+print(&quot;predict&quot;, so_ngay(&quot;data/predict/&quot;))
+print(&quot;mongo&quot;, len(d), d[0], d[-1])
+EOF</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- env S3_BUCKET=aiswatch-live MONGO_DB=aiswatch_live python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>env S3_BUCKET=aiswatch-live MONGO_DB=aiswatch_live</code></dt><dd>Đặt biến môi trường chỉ cho lệnh python này (bucket S3 / database cần đọc)</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/3</span><button type="button">Chép</button></div><pre><code>features_day 35
+predict 6
+mongo 6 2026-03-26 2026-03-31</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng toàn bộ. Khi backfill còn chạy, số ngày nhỏ hơn là bình thường.</p><p><strong>Nếu chưa đạt:</strong> Run <code>failed</code>: mở log task đầu tiên màu đỏ, sửa, rồi <code>Clear</code> task đó trên UI.</p></div></section><section id="s9"><h2><input type="checkbox" data-id="s9" aria-label="Đánh dấu xong bước 9">Bước 9. Xem Data Docs của Great Expectations</h2><details class="file"><summary>Tạo file <code>deploy/batch/50-data-docs.yaml</code> (71 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/batch
+cat &gt; deploy/batch/50-data-docs.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: data-docs
+  namespace: aiswatch
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: data-docs}
+  template:
+    metadata:
+      labels: {app: data-docs}
+    spec:
+      nodeSelector:
+        aiswatch/role: compute
+      containers:
+        - name: web
+          image: 10.10.0.10:30500/aiswatch:0.2.0
+          command: [&quot;python&quot;, &quot;-m&quot;, &quot;http.server&quot;, &quot;8080&quot;, &quot;--directory&quot;, &quot;/data/data/gx/gx/uncommitted/data_docs/local_site&quot;]
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - {name: data, mountPath: /data}
+        - name: sync
+          image: 10.10.0.10:30500/aiswatch:0.2.0
+          command: [&quot;python&quot;, &quot;-m&quot;, &quot;aiswatch.storage&quot;, &quot;watch&quot;, &quot;120&quot;, &quot;data/gx/gx/uncommitted/data_docs/&quot;]
+          env:
+            - {name: S3_BUCKET, value: aiswatch-live}
+          envFrom:
+            - configMapRef: {name: aiswatch-config}
+            - secretRef: {name: aiswatch-secrets}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      initContainers:
+        - name: mkdir
+          image: 10.10.0.10:30500/aiswatch:0.2.0
+          command: [&quot;mkdir&quot;, &quot;-p&quot;, &quot;/data/data/gx/gx/uncommitted/data_docs/local_site&quot;]
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: data-docs
+  namespace: aiswatch
+spec:
+  selector: {app: data-docs}
+  ports:
+    - {port: 8080, targetPort: 8080}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: data-docs
+  namespace: aiswatch
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.middlewares: aiswatch-basic-auth@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: quality.aiswatch.lab
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: data-docs, port: {number: 8080}}
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl apply -f deploy/batch/50-data-docs.yaml
+kubectl -n aiswatch rollout status deploy/data-docs --timeout=300s</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">kubectl apply -f deploy/batch/50-data-docs.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/batch/50-data-docs.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl -n aiswatch rollout status deploy/data-docs --timeout=300s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=300s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li></ol></details><p>Mở <code>http://quality.aiswatch.lab</code> để xem kết quả từng tầng. Nếu chưa có trang, đợi sidecar đồng bộ khoảng 2 phút.</p><div class="note done"><b class="t">Định nghĩa hoàn thành bước 9</b><p><strong>Đầu ra:</strong> Data Docs có kết quả kiểm tra và xem được qua Ingress có xác thực.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/3</span><button type="button">Chép</button></div><pre><code>source ~/aiswatch-secrets.env
+curl -s -o /dev/null -w &#x27;khong-mk %{http_code}\n&#x27; http://quality.aiswatch.lab/</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">source ~/aiswatch-secrets.env</code><div class="xm">Nạp biến từ file vào terminal hiện tại</div></li><li><code class="xc">curl -s -o /dev/null -w &#x27;khong-mk %{http_code}\n&#x27; http://quality.aiswatch.lab/</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>-o /dev/null</code></dt><dd>Ghi nội dung vào file này</dd><dt><code>-w &#x27;khong-mk %{http_code}\n&#x27;</code></dt><dd>In thêm thông tin theo mẫu; <code>%{http_code}</code> là mã HTTP</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/3</span><button type="button">Chép</button></div><pre><code>khong-mk 401</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/3</span><button type="button">Chép</button></div><pre><code>curl -s -o /dev/null -w &#x27;co-mk %{http_code}\n&#x27; -u admin:$WEB_PASSWORD http://quality.aiswatch.lab/index.html</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">curl -s -o /dev/null -w &#x27;co-mk %{http_code}\n&#x27; -u admin:$WEB_PASSWORD http://quality.aiswatch.lab/index.html</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>-o /dev/null</code></dt><dd>Ghi nội dung vào file này</dd><dt><code>-w &#x27;co-mk %{http_code}\n&#x27;</code></dt><dd>In thêm thông tin theo mẫu; <code>%{http_code}</code> là mã HTTP</dd><dt><code>-u admin:$WEB_PASSWORD</code></dt><dd>Tên đăng nhập:mật khẩu cho basic auth</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/3</span><button type="button">Chép</button></div><pre><code>co-mk 200</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/3</span><button type="button">Chép</button></div><pre><code>curl -s -u admin:$WEB_PASSWORD http://quality.aiswatch.lab/index.html | grep -o &#x27;bronze_suite&#x27; | head -1</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (3)</summary><ol class="xl"><li><code class="xc">curl -s -u admin:$WEB_PASSWORD http://quality.aiswatch.lab/index.html</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>-u admin:$WEB_PASSWORD</code></dt><dd>Tên đăng nhập:mật khẩu cho basic auth</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">grep -o &#x27;bronze_suite&#x27;</code><div class="xm">Lọc các dòng theo mẫu</div><dl><dt><code>-o</code></dt><dd>Chỉ in phần khớp</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">head -1</code><div class="xm">Lấy phần đầu của output</div><dl><dt><code>-1</code></dt><dd>Lấy 1 dòng đầu</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/3</span><button type="button">Chép</button></div><pre><code>bronze_suite</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng 3 dòng.</p><p><strong>Nếu chưa đạt:</strong> <code>404</code>: đợi sidecar 2 phút, xem <code>kubectl -n aiswatch logs deploy/data-docs -c sync</code>.</p></div></section><section id="s10"><h2><input type="checkbox" data-id="s10" aria-label="Đánh dấu xong bước 10">Bước 10. Làm dashboard và cảnh báo cho batch</h2><details class="file"><summary>Tạo file <code>deploy/batch/60-alerts.yaml</code> (25 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/batch
+cat &gt; deploy/batch/60-alerts.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: aiswatch-batch
+  namespace: aiswatch
+spec:
+  groups:
+    - name: aiswatch.batch
+      rules:
+        - alert: GxHardLayerFailed
+          expr: aiswatch_gx_success{layer=~&quot;bronze|silver&quot;} == 0
+          labels: {severity: critical}
+          annotations:
+            summary: &quot;Great Expectations không đạt ở tầng {{ $labels.layer }}&quot;
+        - alert: FeatureDrift
+          expr: aiswatch_feature_psi &gt; 0.25
+          for: 1h
+          labels: {severity: warning}
+          annotations:
+            summary: &quot;Feature {{ $labels.feature }} có PSI {{ $value }}&quot;
+        - alert: NoFreshData
+          expr: time() - push_time_seconds{job=&quot;aiswatch_quality&quot;,layer=&quot;predict&quot;} &gt; 172800
+          labels: {severity: warning}
+          annotations:
+            summary: &quot;Quá 2 ngày chưa có kết quả chấm điểm mới&quot;
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>deploy/batch/70-statsd-monitor.yaml</code> (13 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/batch
+cat &gt; deploy/batch/70-statsd-monitor.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: airflow-statsd
+  namespace: airflow
+spec:
+  selector:
+    matchLabels:
+      tier: airflow
+      component: statsd
+  endpoints:
+    - port: statsd-scrape
+      interval: 30s
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl apply -f deploy/batch/60-alerts.yaml -f deploy/batch/70-statsd-monitor.yaml</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl apply -f deploy/batch/60-alerts.yaml -f deploy/batch/70-statsd-monitor.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/batch/60-alerts.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd><dt><code>-f deploy/batch/70-statsd-monitor.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li></ol></details><p>Trong Grafana tạo dashboard <code>aiswatch / Batch</code> với các panel:</p><div class="tw"><table><thead><tr><th>Panel</th><th>PromQL</th></tr></thead><tbody><tr><td>GX đạt theo tầng</td><td><code>aiswatch_gx_success</code></td></tr><tr><td>Tỉ lệ expectation đạt</td><td><code>aiswatch_gx_passed / aiswatch_gx_total</code></td></tr><tr><td>PSI 10 feature</td><td><code>aiswatch_feature_psi</code></td></tr><tr><td>Lần kiểm tra predict gần nhất</td><td><code>time() - push_time_seconds{job=&quot;aiswatch_quality&quot;,layer=&quot;predict&quot;}</code></td></tr><tr><td>Task Airflow</td><td>Vào Explore, gõ <code>airflow_</code> để xem metric statsd thực tế</td></tr></tbody></table></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 10</b><p><strong>Đầu ra:</strong> Rule cảnh báo đã nạp, metric batch có trong Pushgateway, dashboard đã tạo.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/3</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch get prometheusrule aiswatch-batch -o name</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch get prometheusrule aiswatch-batch -o name</code><div class="xm">Xem thông tin rule cảnh báo</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-o name</code></dt><dd>Chọn định dạng output</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/3</span><button type="button">Chép</button></div><pre><code>prometheusrule.monitoring.coreos.com/aiswatch-batch</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/3</span><button type="button">Chép</button></div><pre><code>kubectl -n airflow get servicemonitor airflow-statsd -o name</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n airflow get servicemonitor airflow-statsd -o name</code><div class="xm">Xem thông tin cấu hình thu metric</div><dl><dt><code>-n airflow</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-o name</code></dt><dd>Chọn định dạng output</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/3</span><button type="button">Chép</button></div><pre><code>servicemonitor.monitoring.coreos.com/airflow-statsd</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/3</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;
+import urllib.request as u
+m = u.urlopen(&#x27;http://pushgateway:9091/metrics&#x27;).read().decode()   # toàn bộ metric dạng chữ
+lines = m.splitlines()
+print(&#x27;gx&#x27;, sum(l.startswith(&#x27;aiswatch_gx_success&#x27;) for l in lines))
+print(&#x27;psi&#x27;, sum(l.startswith(&#x27;aiswatch_feature_psi&#x27;) for l in lines))
+EOF</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/3</span><button type="button">Chép</button></div><pre><code>gx 5
+psi 9</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng 4 dòng, dashboard <code>aiswatch / Batch</code> có đường dữ liệu.</p><p><strong>Nếu chưa đạt:</strong> <code>gx 0</code>: kiểm tra biến <code>PUSHGATEWAY_URL</code> trong ConfigMap.</p></div></section><section id="s11"><h2><input type="checkbox" data-id="s11" aria-label="Đánh dấu xong bước 11">Bước 11. Sửa lỗi nhãn và thêm test</h2><p>Unit systemd cũ không bao giờ tải lại nhãn EU/UK, nên tàu vừa bị cấm vẫn được chấm điểm.</p><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>sed -i &#x27;s/ --no-label-download//&#x27; systemd/aiswatch-pipeline.service
+grep ExecStart systemd/aiswatch-pipeline.service</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">sed -i &#x27;s/ --no-label-download//&#x27; systemd/aiswatch-pipeline.service</code><div class="xm">Bỏ tham số để pipeline tải lại nhãn mỗi ngày</div><dl><dt><code>-i</code></dt><dd>Sửa trực tiếp trong file</dd></dl></li><li><code class="xc">grep ExecStart systemd/aiswatch-pipeline.service</code><div class="xm">Lọc các dòng theo mẫu</div></li></ol></details><details class="file"><summary>Tạo file <code>tests/test_core.py</code> (26 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p tests
+cat &gt; tests/test_core.py &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+from aiswatch.identity import is_tanker, match_identity
+from aiswatch.labels import normalize_imo, valid_mmsi
+
+
+def test_imo_checksum():
+    assert normalize_imo(&#x27;IMO 9074729&#x27;) == &#x27;9074729&#x27;
+    assert normalize_imo(&#x27;9074728&#x27;) is None
+    assert normalize_imo(&#x27;0000000&#x27;) is None
+
+
+def test_mmsi_range():
+    assert valid_mmsi(&#x27;219000000&#x27;)
+    assert not valid_mmsi(&#x27;111000000&#x27;)
+
+
+def test_tanker_type():
+    assert is_tanker(&#x27;Tanker&#x27;) and is_tanker(&#x27;84&#x27;)
+    assert not is_tanker(&#x27;Cargo&#x27;)
+
+
+def test_identity_tie_is_ambiguous():
+    assert match_identity({&#x27;9074729&#x27;: 3, &#x27;9176187&#x27;: 3}, &#x27;219000000&#x27;, {}, {})[1] == &#x27;ambiguous_imo&#x27;
+
+
+def test_identity_uses_dominant_imo():
+    assert match_identity({&#x27;9074729&#x27;: 5, &#x27;9176187&#x27;: 1}, &#x27;219000000&#x27;, {&#x27;9074729&#x27;: &#x27;V1&#x27;}, {}) == (&#x27;V1&#x27;, &#x27;imo&#x27;, &#x27;9074729&#x27;)
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code># Tên pod toolbox đang chạy
+POD=$(kubectl -n aiswatch get pod -l app=toolbox -o jsonpath=&#x27;{.items[0].metadata.name}&#x27;)
+
+# Chép thư mục tests/ của laptop vào /tmp/tests trong pod
+kubectl -n aiswatch cp tests &quot;$POD&quot;:/tmp/tests
+
+# Cài pytest rồi chạy test
+kubectl -n aiswatch exec deploy/toolbox -- pip install -q pytest
+kubectl -n aiswatch exec deploy/toolbox -- bash -c &#x27;
+  cd /opt/aiswatch
+  python -m pytest -q -p no:cacheprovider /tmp/tests&#x27;</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (4)</summary><ol class="xl"><li><code class="xc">POD=$(kubectl -n aiswatch get pod -l app=toolbox -o jsonpath=&#x27;{.items[0].metadata.name}&#x27;)</code><div class="xm">Lấy tên pod toolbox, lưu vào biến <code>POD</code></div><dl><dt><code>-l app=toolbox</code></dt><dd>Lọc pod theo nhãn</dd><dt><code>-o jsonpath=&#x27;…&#x27;</code></dt><dd>Chỉ in tên của pod đầu tiên</dd></dl></li><li><code class="xc">kubectl -n aiswatch cp tests &quot;$POD&quot;:/tmp/tests</code><div class="xm">Chép thư mục <code>tests</code> từ laptop vào pod (<code>pod:đường-dẫn</code>)</div></li><li><code class="xc">kubectl -n aiswatch exec deploy/toolbox -- pip install -q pytest</code><div class="xm">Cài thư viện pytest trong pod</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--</code></dt><dd>Phần sau <code>--</code> là lệnh chạy bên trong pod</dd></dl></li><li><code class="xc">kubectl -n aiswatch exec deploy/toolbox -- bash -c &#x27;…&#x27;</code><div class="xm">Trong pod: vào thư mục code rồi chạy toàn bộ test</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--</code></dt><dd>Phần sau <code>--</code> là lệnh chạy bên trong pod</dd></dl></li></ol></details><div class="note done"><b class="t">Định nghĩa hoàn thành bước 11</b><p><strong>Đầu ra:</strong> Pipeline systemd tải lại nhãn mỗi ngày, 5 test đều đạt.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/2</span><button type="button">Chép</button></div><pre><code>grep -c &#x27;no-label-download&#x27; systemd/aiswatch-pipeline.service</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">grep -c &#x27;no-label-download&#x27; systemd/aiswatch-pipeline.service</code><div class="xm">Lọc các dòng theo mẫu</div><dl><dt><code>-c</code></dt><dd>Chỉ in số dòng khớp</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/2</span><button type="button">Chép</button></div><pre><code>0</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/2</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec deploy/toolbox -- bash -c &#x27;
+  cd /opt/aiswatch
+  python -m pytest -q -p no:cacheprovider /tmp/tests | tail -1&#x27;</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec deploy/toolbox -- bash -c &#x27;…&#x27;</code><div class="xm">Trong pod: vào thư mục code, chạy test và chỉ in dòng tổng kết cuối cùng</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--</code></dt><dd>Phần sau <code>--</code> là lệnh chạy bên trong pod</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/2</span><button type="button">Chép</button></div><pre><code>5 passed in ...s</code></pre></div></div><p><strong>Đạt khi:</strong> Dòng đầu là <code>0</code>, dòng hai là <code>5 passed</code>.</p><p><strong>Nếu chưa đạt:</strong> Test đỏ: đọc tên test, không sửa kỳ vọng chỉ để cho qua.</p></div></section><section id="s12"><h2><input type="checkbox" data-id="s12" aria-label="Đánh dấu xong bước 12">Bước 12. Bàn giao cho người C</h2><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec -i deploy/toolbox -- env MONGO_DB=aiswatch_live python - &lt;&lt;&#x27;EOF&#x27;
+from aiswatch import serving as s
+d = s.db()
+print(d.watchlist.distinct(&quot;date&quot;)[-3:])    # 3 ngày mới nhất có watchlist
+EOF
+
+cd ..
+git add \
+  aiswatch/aiswatch/step.py \
+  aiswatch/aiswatch/serving.py \
+  aiswatch/aiswatch/quality.py \
+  aiswatch/dags \
+  aiswatch/deploy/batch \
+  aiswatch/tests \
+  aiswatch/systemd/aiswatch-pipeline.service
+git commit -m &quot;batch: Airflow, Great Expectations và watchlist MongoDB&quot;
+git tag handoff-B</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (5)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- env MONGO_DB=aiswatch_live python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>env MONGO_DB=aiswatch_live</code></dt><dd>Đặt biến môi trường chỉ cho lệnh python này (bucket S3 / database cần đọc)</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li><li><code class="xc">cd ..</code><div class="xm">Chuyển sang thư mục khác</div></li><li><code class="xc">git add aiswatch/aiswatch/step.py aiswatch/aiswatch/serving.py aiswatch/aiswatch/quality.py aiswatch/dags aiswatch/deploy/batch…</code><div class="xm">Chọn file đưa vào commit tiếp theo (staging)</div></li><li><code class="xc">git commit -m &quot;batch: Airflow, Great Expectations và watchlist MongoDB&quot;</code><div class="xm">Lưu các file đã chọn thành một commit</div><dl><dt><code>-m &quot;batch: Airflow, Great Expectations và watchlist MongoDB&quot;</code></dt><dd>Nội dung commit</dd></dl></li><li><code class="xc">git tag handoff-B</code><div class="xm">Gắn tag vào commit hiện tại, đánh dấu mốc bàn giao</div></li></ol></details><p>C làm tiếp ngay trên laptop này. B ghi lại danh sách ngày đã có, thời gian chạy một ngày và các lỗi đã gặp. Tiếp theo: <a href="nguoi-c.html">hướng dẫn người C</a>.</p><div class="tw"><table><thead><tr><th>Trường <code>watchlist</code></th><th>Ý nghĩa</th></tr></thead><tbody><tr><td><code>_id</code></td><td><code>ngày</code> + dấu gạch đứng + <code>vessel_id</code></td></tr><tr><td><code>date</code>, <code>vessel_id</code>, <code>name</code></td><td>Ngày chấm, mã tàu, tên tàu</td></tr><tr><td><code>rank</code>, <code>score</code></td><td>Hạng 1–30, điểm 0–1</td></tr><tr><td><code>why</code></td><td>Tối đa 3 lý do dễ đọc</td></tr></tbody></table></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 12</b><p><strong>Đầu ra:</strong> Commit và tag <code>handoff-B</code>; dữ liệu live có đủ 6 ngày watchlist.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/4</span><button type="button">Chép</button></div><pre><code>git tag -l handoff-B</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">git tag -l handoff-B</code><div class="xm">Liệt kê tag</div><dl><dt><code>-l</code></dt><dd>Liệt kê theo mẫu</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/4</span><button type="button">Chép</button></div><pre><code>handoff-B</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/4</span><button type="button">Chép</button></div><pre><code>git log -1 --format=%s handoff-B</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">git log -1 --format=%s handoff-B</code><div class="xm">Xem lịch sử commit</div><dl><dt><code>-1</code></dt><dd>Chỉ lấy 1 commit</dd><dt><code>--format=%s</code></dt><dd>Định dạng output; <code>%s</code> là tiêu đề commit</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/4</span><button type="button">Chép</button></div><pre><code>batch: Airflow, Great Expectations và watchlist MongoDB</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/4</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec -i deploy/toolbox -- env MONGO_DB=aiswatch_live python - &lt;&lt;&#x27;EOF&#x27;
+from aiswatch import serving as s
+print(s.db().watchlist.count_documents({}))
+EOF</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- env MONGO_DB=aiswatch_live python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>env MONGO_DB=aiswatch_live</code></dt><dd>Đặt biến môi trường chỉ cho lệnh python này (bucket S3 / database cần đọc)</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/4</span><button type="button">Chép</button></div><pre><code>180</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 4/4</span><button type="button">Chép</button></div><pre><code>git ls-files | grep -c &#x27;aiswatch-secrets&#x27;</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">git ls-files</code><div class="xm">Liệt kê file git đang theo dõi</div><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">grep -c &#x27;aiswatch-secrets&#x27;</code><div class="xm">Lọc các dòng theo mẫu</div><dl><dt><code>-c</code></dt><dd>Chỉ in số dòng khớp</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 4/4</span><button type="button">Chép</button></div><pre><code>0</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng 4 dòng (<code>180</code> = 6 ngày × 30 tàu).</p><p><strong>Nếu chưa đạt:</strong> Dòng cuối khác <code>0</code>: gỡ file khỏi commit và đổi mật khẩu.</p></div></section></main></div><script>const key='aiswatch-guide-'+document.body.dataset.person;let st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+const boxes=[...document.querySelectorAll('section>h2 input')];function up(){let n=0;boxes.forEach(b=>{b.checked=!!st[b.dataset.id];n+=b.checked;document.querySelector(`nav li[data-id="${b.dataset.id}"]`).classList.toggle('done',b.checked)});document.querySelector('.bar i').style.width=(100*n/boxes.length)+'%';document.querySelector('.count').textContent=`Đã xong ${n}/${boxes.length} bước`}
+boxes.forEach(b=>b.onchange=()=>{st[b.dataset.id]=b.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}up()});up();
+document.getElementById('x-open').onclick=()=>document.querySelectorAll('details.explain').forEach(d=>d.open=true);document.getElementById('x-close').onclick=()=>document.querySelectorAll('details.explain').forEach(d=>d.open=false);
+document.querySelectorAll('.cbh button').forEach(b=>b.onclick=async()=>{const t=b.closest('.cb').querySelector('code').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent='Đã chép';setTimeout(()=>b.textContent='Chép',1200)});</script></body></html>

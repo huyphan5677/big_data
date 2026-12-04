@@ -1,0 +1,1139 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Người A: Nền tảng Kubernetes · aiswatch</title><style>:root{--bg:#f7f8fa;--panel:#fff;--text:#1d2433;--muted:#5d687a;--line:#dfe3ea;--accent:#1f5fbf;--code:#111827;--codetext:#e5e7eb;--why:#eaf2ff;--ok:#e8f6ee;--warn:#fff4dc;--err:#fdeaea}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--panel:#171d28;--text:#e4e8ef;--muted:#9aa5b5;--line:#2b3442;--accent:#7fb0ff;--code:#0b0f16;--why:#17263c;--ok:#142b20;--warn:#332711;--err:#351b1d}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100vh}nav{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:20px 16px}
+nav h2{font-size:18px;margin:0}nav .sub{color:var(--muted);font-size:13px;margin-bottom:12px}.people{display:flex;gap:4px;margin-bottom:14px}.people a{flex:1;text-align:center;padding:5px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--text);font-size:13px}.people a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent)}.count{font-size:13px;color:var(--muted);margin:5px 0 12px}
+nav ol{list-style:none;margin:0;padding:0}nav li a{display:flex;gap:7px;padding:5px 6px;border-radius:5px;text-decoration:none;color:var(--text);font-size:14px;line-height:1.35}nav li a:hover{background:var(--bg)}nav li.done a{color:var(--muted);text-decoration:line-through}
+main{max-width:1000px;width:100%;padding:34px 42px 90px;margin:0 auto}h1{font-size:32px;line-height:1.2;margin:0 0 8px}.lead{font-size:18px;color:var(--muted)}section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 24px 20px;margin:22px 0}section.intro{background:none;border:0;padding:0}
+section>h2{display:flex;align-items:center;gap:10px;font-size:23px;line-height:1.3}section>h2 input{width:20px;height:20px;flex:none}h3{font-size:17px;margin:22px 0 6px}a{color:var(--accent)}code{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:color-mix(in srgb,var(--line) 55%,transparent);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.cb{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code);color:var(--codetext)}.cbh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 8px 5px 12px;background:#263041;color:#cbd5e1;font-size:12.5px}.cbh button{font:inherit;color:#fff;background:#3b4a61;border:0;border-radius:4px;padding:3px 10px;cursor:pointer}pre{margin:0;padding:12px;overflow:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}pre code{background:none;padding:0;overflow-wrap:normal}
+details.file{margin:12px 0}details.file>summary{cursor:pointer;padding:7px 10px;border:1px solid var(--line);border-radius:6px;font-weight:600}details.file[open]>summary{border-radius:6px 6px 0 0}details.file .cb{margin-top:0;border-radius:0 0 8px 8px;max-height:560px;display:flex;flex-direction:column}details.file pre{overflow:auto}
+.note{border-radius:7px;padding:9px 14px;margin:13px 0}.note b.t{display:block}.note p{margin:4px 0}.done{background:var(--ok);border:2px solid #2f9e62;padding:12px 16px;margin-top:20px}.done>b.t{font-size:17px}.why{background:var(--why)}.ok{background:var(--ok)}.warn{background:var(--warn)}.err{background:var(--err)}
+.tw{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bg)}
+@media(max-width:900px){.layout{display:block}nav{position:static;height:auto;max-height:45vh}main{padding:20px 14px}section{padding:4px 14px 16px}}@media print{nav,.cbh button{display:none}.layout{display:block}details.file .cb{max-height:none}}details.explain{margin:-4px 0 14px;border:1px solid var(--line);border-radius:0 0 8px 8px;background:var(--panel);color:var(--text);font-size:14.5px}details.explain>summary{cursor:pointer;padding:7px 12px;font-weight:600;color:var(--accent)}.xl{margin:0;padding:2px 14px 10px 38px}.xl>li{padding:8px 0;border-top:1px solid var(--line)}.xs{margin:5px 0;padding-left:18px}.xs>li{padding:4px 0}.xc{font-weight:600;line-height:1.7}.xm{margin:2px 0}.explain dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:3px 10px;margin:5px 0}.explain dd{margin:0;color:var(--muted)}.explain dt{min-width:0}.xin{font-weight:600;font-size:13px;margin-top:5px}.xop{font-size:13px;color:var(--muted);margin-top:4px}.filehow{padding:9px 12px;font-size:14px;border:1px solid var(--line);border-top:0}details.file .cb{margin-bottom:0}.tools{display:flex;gap:6px;margin:0 0 12px}.tools button{flex:1;font:inherit;font-size:12.5px;padding:5px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;cursor:pointer}@media(max-width:620px){.explain dl{grid-template-columns:1fr}.explain dd{margin-bottom:5px}}@media print{.tools{display:none}}.chk{margin:12px 0 16px;padding-left:12px;border-left:3px solid var(--accent)}.chk .cb{margin-bottom:6px}</style></head><body data-person="a"><div class="layout"><nav><h2>Người A</h2><div class="sub">Nền tảng Kubernetes</div><div class="people"><a class="on" href="nguoi-a.html">Người A</a><a class="" href="nguoi-b.html">Người B</a><a class="" href="nguoi-c.html">Người C</a></div><div class="bar"><i></i></div><div class="count"></div><div class="tools"><button id="x-open" type="button">Mở giải thích</button><button id="x-close" type="button">Thu gọn</button></div><ol><li data-id="s1"><a href="#s1"><span>1.</span><span>Tạo 3 VM trên laptop bằng KVM</span></a></li><li data-id="s2"><a href="#s2"><span>2.</span><span>Cài container runtime và kubeadm trên mọi node</span></a></li><li data-id="s3"><a href="#s3"><span>3.</span><span>Khởi tạo control plane</span></a></li><li data-id="s4"><a href="#s4"><span>4.</span><span>Cài mạng pod Calico</span></a></li><li data-id="s5"><a href="#s5"><span>5.</span><span>Thêm worker và gắn nhãn node</span></a></li><li data-id="s6"><a href="#s6"><span>6.</span><span>Cài Helm, storage, metrics, MetalLB và Traefik</span></a></li><li data-id="s7"><a href="#s7"><span>7.</span><span>Dựng registry nội bộ</span></a></li><li data-id="s8"><a href="#s8"><span>8.</span><span>Viết module storage và build image</span></a></li><li data-id="s9"><a href="#s9"><span>9.</span><span>Tạo namespace và Secret</span></a></li><li data-id="s10"><a href="#s10"><span>10.</span><span>Chạy kho S3 và nạp dữ liệu demo</span></a></li><li data-id="s11"><a href="#s11"><span>11.</span><span>Chạy 2 giao diện qua Ingress</span></a></li><li data-id="s12"><a href="#s12"><span>12.</span><span>Cài Prometheus, Grafana và cảnh báo đĩa</span></a></li><li data-id="s13"><a href="#s13"><span>13.</span><span>Thử khả năng tự phục hồi</span></a></li><li data-id="s14"><a href="#s14"><span>14.</span><span>Bàn giao cho người B</span></a></li></ol></nav><main><h1>Người A: dựng nền tảng Kubernetes</h1><p class="lead">Kết quả cuối cùng: <code>aiswatch</code> chế độ demo chạy trên cụm kubeadm 3 node, dữ liệu nằm trên kho S3, có Ingress và Grafana.</p><section class="intro"><h3>Bạn sẽ học được gì</h3><p>Cách một cụm Kubernetes được ghép từ các phần riêng: container runtime, control plane, mạng pod, load balancer, ingress, storage, registry và giám sát. Làm từng bước, kiểm tra kết quả rồi mới sang bước sau.</p><div class="cb"><div class="cbh"><span>Kiến trúc sau khi A làm xong</span><button type="button">Chép</button></div><pre><code>Trình duyệt ─► MetalLB IP ─► Traefik ─► viz :8501 / results :8502 / Grafana
+                                             │ sidecar đồng bộ
+cp-1: control plane                          ▼
+worker-1: app, Spark                    SeaweedFS S3 (worker-2)
+worker-2: storage, monitoring           bucket aiswatch: web/, data/app/, predict_all</code></pre></div><div class="note warn"><b class="t">Mức độ đã kiểm chứng</b><p>Image, module storage và luồng S3 đã chạy thử bằng Docker. Các lệnh kubeadm, Helm và manifest <strong>chưa chạy trên cụm thật</strong>, mới kiểm tra cú pháp YAML và đối chiếu URL phiên bản. Vì vậy hãy làm đúng mục Kiểm tra ở từng bước trước khi đi tiếp.</p></div><div class="note warn"><b class="t">Thay đổi so với kế hoạch ban đầu</b><ul><li><strong>SeaweedFS thay MinIO:</strong> bản MinIO cộng đồng đã ngừng bảo trì và gỡ file tải về. SeaweedFS cũng có S3 API nên code không phụ thuộc vào sản phẩm cụ thể.</li><li><strong>Traefik thay ingress-nginx:</strong> ingress-nginx đã ngừng phát hành từ 03/2026.</li><li><strong>Không đổi toàn bộ code sang <code>s3a://</code>:</strong> code có khoảng 70 thao tác file cục bộ. Mỗi pod tải dữ liệu từ S3 về đĩa tạm, xử lý, rồi đẩy kết quả lên lại.</li></ul></div><h3>Cấu hình đã chốt</h3><p>Toàn bộ cụm chạy trên laptop <code>hoangnv-ROG</code>. Mọi lệnh đều gõ ở terminal của laptop, trừ khối có nhãn <strong>Trong toolbox</strong>.</p><div class="tw"><table><thead><tr><th>VM</th><th>IP</th><th>vCPU</th><th>RAM</th><th>Đĩa tối đa</th><th>Vai trò</th></tr></thead><tbody><tr><td><code>cp-1</code></td><td><code>10.10.0.10</code></td><td>2</td><td>3 GB</td><td>25 GB</td><td>Control plane</td></tr><tr><td><code>worker-1</code></td><td><code>10.10.0.11</code></td><td>6</td><td>11 GB</td><td>50 GB</td><td>Spark, Airflow, giao diện</td></tr><tr><td><code>worker-2</code></td><td><code>10.10.0.12</code></td><td>4</td><td>8 GB</td><td>50 GB</td><td>Lưu trữ, Kafka, giám sát</td></tr></tbody></table></div><h3>Mở lại cụm sau khi tắt laptop</h3><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code># Bật lại 3 VM (VM đang chạy rồi thì bỏ qua lỗi)
+for h in cp-1 worker-1 worker-2; do
+  virsh -c qemu:///system start &quot;$h&quot; 2&gt;/dev/null || true
+done
+
+# Chờ tới khi API server của cụm trả lời
+until kubectl get nodes &gt;/dev/null 2&gt;&amp;1; do
+  sleep 5
+done
+
+# Chờ cả 3 node chuyển sang Ready
+kubectl wait --for=condition=Ready node --all --timeout=300s
+
+# Mở lại tunnel tới registry nếu chưa mở
+curl -fs http://localhost:5000/v2/ &gt;/dev/null || ssh -fNL 5000:10.10.0.10:30500 cp-1
+
+# Xem RAM và đĩa còn trống
+free -g
+df -h /</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (12)</summary><ol class="xl"><li><code class="xc">for h in cp-1 worker-1 worker-2</code><div class="xm">Lặp biến <code>h</code> lần lượt qua: cp-1, worker-1, worker-2</div></li><li><code class="xc">virsh -c qemu:///system start &quot;$h&quot; 2&gt;/dev/null</code><div class="xm">Bật VM</div><dl><dt><code>-c qemu:///system</code></dt><dd>Kết nối libvirt; <code>qemu:///system</code> là VM cấp hệ thống</dd><dt><code>2&gt;/dev/null</code></dt><dd>Bỏ thông báo lỗi</dd></dl><div class="xop"><code>||</code> Chỉ chạy lệnh sau nếu lệnh này thất bại</div></li><li><code class="xc">true</code><div class="xm">Luôn thành công; dùng để không dừng khi lệnh trước lỗi</div></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li><li><code class="xc">until kubectl get nodes &gt;/dev/null 2&gt;&amp;1</code><div class="xm">Xem thông tin node</div><dl><dt><code>until</code></dt><dd>Lặp lại tới khi lệnh này thành công</dd><dt><code>&gt;/dev/null</code></dt><dd>Bỏ output bình thường</dd><dt><code>2&gt;&amp;1</code></dt><dd>Gộp lỗi vào output bình thường</dd></dl></li><li><code class="xc">sleep 5</code><div class="xm">Chờ một khoảng thời gian (giây)</div></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li><li><code class="xc">kubectl wait --for=condition=Ready node --all --timeout=300s</code><div class="xm">Chờ tới khi tài nguyên đạt điều kiện</div><dl><dt><code>--for=condition=Ready</code></dt><dd>Điều kiện cần chờ</dd><dt><code>--all</code></dt><dd>Áp dụng cho tất cả</dd><dt><code>--timeout=300s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">curl -fs http://localhost:5000/v2/ &gt;/dev/null</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-f</code></dt><dd>Báo lỗi khi HTTP trả mã 4xx/5xx</dd><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>&gt;/dev/null</code></dt><dd>Bỏ output bình thường</dd></dl><div class="xop"><code>||</code> Chỉ chạy lệnh sau nếu lệnh này thất bại</div></li><li><code class="xc">ssh -fNL 5000:10.10.0.10:30500 cp-1</code><div class="xm">Mở tunnel SSH qua <code>cp-1</code></div><dl><dt><code>-f</code></dt><dd>Chạy nền sau khi kết nối</dd><dt><code>-N</code></dt><dd>Không chạy lệnh từ xa, chỉ giữ kết nối</dd><dt><code>-L 5000:10.10.0.10:30500</code></dt><dd>Chuyển tiếp cổng: <code>cổng-máy-này:đích:cổng-đích</code></dd></dl></li><li><code class="xc">free -g</code><div class="xm">Xem RAM và swap</div><dl><dt><code>-g</code></dt><dd>Hiện theo GB</dd></dl></li><li><code class="xc">df -h /</code><div class="xm">Xem dung lượng đĩa</div><dl><dt><code>-h</code></dt><dd>Hiện dung lượng dễ đọc (G, M)</dd></dl></li></ol></details><p>Khối này dùng được <strong>sau khi cụm đã dựng xong</strong> (từ bước 7 của người A). Trước khi chạy tác vụ nặng, đóng Chrome và VS Code; giữ ổ đĩa trống <strong>trên 10 GB</strong>.</p><div class="note why"><b class="t">Cách dùng phần "Định nghĩa hoàn thành"</b><p>Cuối mỗi bước có một khung xanh. Chạy lệnh kiểm tra và so với <strong>Kết quả đúng</strong>. Chỉ tích ô hoàn thành khi đạt điều kiện. Các phần <code>...</code> hoặc <code>x</code> là giá trị thay đổi theo máy.</p></div><h3>Cách đọc một dòng lệnh</h3><p>Dưới mỗi khối lệnh có mục <strong>Giải thích từng lệnh</strong>. Mục của lệnh kiểm tra và script được thu gọn, bấm vào để mở. Bảng dưới là các ký hiệu shell gặp nhiều nhất.</p><div class="tw"><table><thead><tr><th>Cú pháp</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td><code>lệnh -a --tuy-chon gia-tri</code></td><td>Cấu trúc chung: tên lệnh, tuỳ chọn ngắn hoặc dài, rồi giá trị</td></tr><tr><td><code>-fsSL</code></td><td>Nhiều tuỳ chọn ngắn viết gộp, bằng -f -s -S -L</td></tr><tr><td><code>$BIEN, &quot;$BIEN&quot;</code></td><td>Lấy giá trị biến; nên đặt trong nháy kép để an toàn khi có khoảng trắng</td></tr><tr><td><code>$(lenh)</code></td><td>Chạy lệnh bên trong rồi thay bằng kết quả của nó</td></tr><tr><td><code>&#x27;...&#x27; và &quot;...&quot;</code></td><td>Nháy đơn giữ nguyên chữ; nháy kép vẫn thay biến và $(...)</td></tr><tr><td><code>a | b</code></td><td>Output của a thành input của b</td></tr><tr><td><code>a &amp;&amp; b</code></td><td>Chỉ chạy b nếu a thành công</td></tr><tr><td><code>a || b</code></td><td>Chỉ chạy b nếu a thất bại</td></tr><tr><td><code>a ; b</code></td><td>Chạy a rồi chạy b</td></tr><tr><td><code>&gt; file, &gt;&gt; file</code></td><td>Ghi đè file, hoặc ghi nối vào cuối file</td></tr><tr><td><code>2&gt;/dev/null</code></td><td>Bỏ thông báo lỗi</td></tr><tr><td><code>&lt;&lt;&#x27;EOF&#x27;</code></td><td>Heredoc: các dòng sau là nội dung đầu vào, tới dòng EOF</td></tr><tr><td><code>\ cuối dòng</code></td><td>Viết tiếp lệnh ở dòng sau</td></tr><tr><td><code># ghi chú</code></td><td>Phần sau dấu # không được chạy</td></tr><tr><td><code>~</code></td><td>Thư mục home của bạn</td></tr><tr><td><code>.  và  ..</code></td><td>Thư mục hiện tại và thư mục cha</td></tr><tr><td><code>for x in a b; do ...; done</code></td><td>Lặp qua từng giá trị</td></tr><tr><td><code>sudo lenh</code></td><td>Chạy với quyền quản trị</td></tr><tr><td><code>Ctrl+C</code></td><td>Dừng lệnh đang chạy trong terminal</td></tr></tbody></table></div></section><section id="s1"><h2><input type="checkbox" data-id="s1" aria-label="Đánh dấu xong bước 1">Bước 1. Tạo 3 VM trên laptop bằng KVM</h2><div class="note why"><b class="t">Vì sao dùng VM</b><p>Kubernetes chuẩn cần nhiều node. KVM biến laptop thành 3 máy ảo có IP riêng trong mạng <code>10.10.0.0/24</code>. Đĩa VM cấp phát động, nên ban đầu chỉ chiếm vài GB. <strong>Không chạy <code>hostnamectl</code> trên laptop</strong>, tên máy của từng VM được cloud-init đặt tự động.</p></div><div class="note warn"><b class="t">Trước khi chạy</b><p>Cần còn ít nhất 55 GB đĩa và khoảng 22 GB RAM trống. Đóng bớt tab Chrome và ứng dụng nặng. Dự kiến cả cụm dùng 45–55 GB đĩa.</p></div><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>cd ~/Documents/big_data/aiswatch
+git switch -c platform 2&gt;/dev/null || git switch platform
+df -h /
+free -g</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (5)</summary><ol class="xl"><li><code class="xc">cd ~/Documents/big_data/aiswatch</code><div class="xm">Chuyển sang thư mục khác</div></li><li><code class="xc">git switch -c platform 2&gt;/dev/null</code><div class="xm">Chuyển nhánh</div><dl><dt><code>-c</code></dt><dd>Tạo nhánh mới rồi chuyển sang</dd><dt><code>2&gt;/dev/null</code></dt><dd>Bỏ thông báo lỗi</dd></dl><div class="xop"><code>||</code> Chỉ chạy lệnh sau nếu lệnh này thất bại</div></li><li><code class="xc">git switch platform</code><div class="xm">Chuyển nhánh</div></li><li><code class="xc">df -h /</code><div class="xm">Xem dung lượng đĩa</div><dl><dt><code>-h</code></dt><dd>Hiện dung lượng dễ đọc (G, M)</dd></dl></li><li><code class="xc">free -g</code><div class="xm">Xem RAM và swap</div><dl><dt><code>-g</code></dt><dd>Hiện theo GB</dd></dl></li></ol></details><details class="file"><summary>Tạo file <code>deploy/cluster/create-vms.sh</code> (188 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/cluster
+cat &gt; deploy/cluster/create-vms.sh &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+#!/usr/bin/env bash
+# Tạo 3 VM Ubuntu 24.04 trên laptop bằng KVM. Chạy lại an toàn: VM đã có thì bỏ qua.
+# Cách chạy (trong thư mục aiswatch/):  bash deploy/cluster/create-vms.sh
+
+# -e: dừng ngay khi một lệnh lỗi
+# -u: báo lỗi khi dùng biến chưa gán
+# -o pipefail: trong &quot;a | b&quot;, nếu a lỗi thì cả dòng tính là lỗi
+set -euo pipefail
+
+# ---------------------------------------------------------------------------
+# 1. Các biến cấu hình
+# ---------------------------------------------------------------------------
+IMG_DIR=/var/lib/libvirt/images/aiswatch          # thư mục chứa đĩa của các VM
+BASE=noble-server-cloudimg-amd64.img              # tên file image gốc Ubuntu 24.04 (noble)
+URL=https://cloud-images.ubuntu.com/noble/current # nơi tải image gốc
+PUB=&quot;$HOME/.ssh/id_ed25519.pub&quot;                   # khoá SSH công khai của laptop, sẽ chép vào VM
+NET=aiswatch                                      # tên mạng ảo libvirt
+V=&quot;virsh -c qemu:///system&quot;                       # viết tắt: lệnh virsh nối tới libvirt cấp hệ thống
+
+# Mỗi phần tử mô tả 1 VM, cách nhau bằng dấu cách:
+#   tên      IP          vCPU  RAM(MB)  đĩa tối đa
+NODES=(
+  &quot;cp-1     10.10.0.10  2     3072     25G&quot;
+  &quot;worker-1 10.10.0.11  6     11264    50G&quot;
+  &quot;worker-2 10.10.0.12  4     8192     50G&quot;
+)
+
+# ---------------------------------------------------------------------------
+# 2. Kiểm tra điều kiện trước khi làm
+# ---------------------------------------------------------------------------
+# Chưa có khoá SSH thì dừng (tạo bằng: ssh-keygen -t ed25519)
+if [ ! -f &quot;$PUB&quot; ]; then
+  echo &quot;Không thấy $PUB&quot;
+  exit 1
+fi
+
+# Lấy số GB còn trống ở ổ &quot;/&quot;:
+#   df -BG --output=avail /  -&gt; in cột &quot;Avail&quot; theo đơn vị G (2 dòng: tiêu đề + số)
+#   tail -1                  -&gt; chỉ lấy dòng cuối (dòng có số)
+#   tr -dc 0-9               -&gt; xoá mọi ký tự không phải chữ số, ví dụ &quot;120G&quot; -&gt; &quot;120&quot;
+FREE=$(df -BG --output=avail / | tail -1 | tr -dc 0-9)
+
+# Cần ít nhất 55 GB trống (-lt: nhỏ hơn, tức &quot;less than&quot;)
+if [ &quot;$FREE&quot; -lt 55 ]; then
+  echo &quot;Đĩa chỉ còn ${FREE}G, cần ít nhất 55G&quot;
+  exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# 3. Tạo mạng ảo &quot;aiswatch&quot; 10.10.0.0/24 (nếu chưa có)
+# ---------------------------------------------------------------------------
+# &quot;net-info&quot; lỗi nghĩa là mạng chưa tồn tại; &gt;/dev/null 2&gt;&amp;1 giấu mọi output
+if ! $V net-info &quot;$NET&quot; &gt;/dev/null 2&gt;&amp;1; then
+  XML=$(mktemp)                 # tạo file tạm, lưu đường dẫn vào biến XML
+  # Ghi nội dung từ dòng sau tới dòng &quot;EOF&quot; vào file tạm.
+  # &lt;&lt;EOF (không có nháy) nên $NET vẫn được thay bằng giá trị thật.
+  cat &gt; &quot;$XML&quot; &lt;&lt;EOF
+&lt;network&gt;
+  &lt;name&gt;$NET&lt;/name&gt;
+  &lt;forward mode=&#x27;nat&#x27;/&gt;
+  &lt;bridge name=&#x27;virbr10&#x27; stp=&#x27;on&#x27; delay=&#x27;0&#x27;/&gt;
+  &lt;ip address=&#x27;10.10.0.1&#x27; netmask=&#x27;255.255.255.0&#x27;/&gt;
+&lt;/network&gt;
+EOF
+  $V net-define &quot;$XML&quot;          # đăng ký mạng với libvirt từ file XML
+  rm -f &quot;$XML&quot;                  # xoá file tạm
+fi
+
+# Nếu mạng chưa chạy (không có dòng &quot;Active: yes&quot;) thì bật nó lên
+if ! $V net-info &quot;$NET&quot; | grep -q &#x27;Active:.*yes&#x27;; then
+  $V net-start &quot;$NET&quot;
+fi
+
+# Tự bật mạng mỗi khi laptop khởi động
+$V net-autostart &quot;$NET&quot;
+
+# ---------------------------------------------------------------------------
+# 4. Tải image gốc Ubuntu (chỉ tải 1 lần)
+# ---------------------------------------------------------------------------
+# Tạo thư mục chứa đĩa VM, quyền 755 (chủ ghi được, người khác chỉ đọc)
+sudo install -d -m 755 &quot;$IMG_DIR&quot;
+
+if [ ! -f &quot;$IMG_DIR/$BASE&quot; ]; then
+  TMP=$(mktemp -d)                                    # thư mục tạm để tải về
+  curl -fL &quot;$URL/$BASE&quot; -o &quot;$TMP/$BASE&quot;               # tải image (~600 MB); -L đi theo chuyển hướng
+  curl -fsSL &quot;$URL/SHA256SUMS&quot; -o &quot;$TMP/SHA256SUMS&quot;   # tải file mã băm để kiểm tra
+
+  # Kiểm tra file tải về không bị hỏng:
+  #   grep lấy đúng dòng mã băm của file $BASE trong SHA256SUMS
+  #   sha256sum -c - đọc dòng đó và so với file thật; sai thì báo lỗi và script dừng
+  # Dấu ( ) chạy trong shell con, nên &quot;cd&quot; không ảnh hưởng phần sau của script.
+  (
+    cd &quot;$TMP&quot;
+    grep &quot; \*\?$BASE\$&quot; SHA256SUMS | sha256sum -c -
+  )
+
+  sudo install -m 644 &quot;$TMP/$BASE&quot; &quot;$IMG_DIR/$BASE&quot;   # chép image vào thư mục chung
+  rm -rf &quot;$TMP&quot;                                       # xoá thư mục tạm
+fi
+
+# ---------------------------------------------------------------------------
+# 5. Tạo từng VM
+# ---------------------------------------------------------------------------
+KEY=$(cat &quot;$PUB&quot;)    # nội dung khoá công khai, sẽ ghi vào cấu hình cloud-init
+
+for row in &quot;${NODES[@]}&quot;; do
+  # Tách 1 dòng trong NODES thành 5 biến theo dấu cách
+  read -r NAME IP CPU RAM SIZE &lt;&lt;&lt; &quot;$row&quot;
+
+  # VM đã tồn tại thì bỏ qua, sang VM tiếp theo
+  if $V dominfo &quot;$NAME&quot; &gt;/dev/null 2&gt;&amp;1; then
+    echo &quot;$NAME đã có, bỏ qua&quot;
+    continue
+  fi
+
+  W=$(mktemp -d)     # thư mục tạm chứa file cloud-init của VM này
+
+  # user-data: cloud-init đọc file này ở lần khởi động đầu để
+  #   đặt hostname, tạo user &quot;ubuntu&quot; có sudo, chép khoá SSH, ghi /etc/hosts
+  cat &gt; &quot;$W/user-data&quot; &lt;&lt;EOF
+#cloud-config
+hostname: $NAME
+manage_etc_hosts: false
+users:
+  - name: ubuntu
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - $KEY
+ssh_pwauth: false
+runcmd:
+  - printf &#x27;127.0.1.1 $NAME\n10.10.0.10 cp-1\n10.10.0.11 worker-1\n10.10.0.12 worker-2\n&#x27; &gt;&gt; /etc/hosts
+EOF
+
+  # network-config: đặt IP tĩnh cho card mạng có tên bắt đầu bằng &quot;en&quot;,
+  #   cổng ra Internet (gateway) và DNS đều là 10.10.0.1 (chính laptop)
+  cat &gt; &quot;$W/network-config&quot; &lt;&lt;EOF
+version: 2
+ethernets:
+  nic0:
+    match:
+      name: &quot;en*&quot;
+    dhcp4: false
+    addresses: [$IP/24]
+    routes:
+      - to: default
+        via: 10.10.0.1
+    nameservers:
+      addresses: [10.10.0.1]
+EOF
+
+  # Đóng gói 2 file trên thành một đĩa CD ảo (seed.iso) để VM đọc khi khởi động
+  cloud-localds --network-config=&quot;$W/network-config&quot; &quot;$W/seed.iso&quot; &quot;$W/user-data&quot;
+  sudo install -m 644 &quot;$W/seed.iso&quot; &quot;$IMG_DIR/$NAME-seed.iso&quot;
+  rm -rf &quot;$W&quot;
+
+  # Tạo đĩa của VM dạng qcow2 &quot;chồng lên&quot; image gốc (-b):
+  #   chỉ lưu phần khác biệt nên ban đầu rất nhỏ, tối đa $SIZE
+  sudo qemu-img create -q -f qcow2 -F qcow2 \
+    -b &quot;$IMG_DIR/$BASE&quot; \
+    &quot;$IMG_DIR/$NAME.qcow2&quot; &quot;$SIZE&quot;
+
+  # Tạo và bật VM:
+  #   --vcpus / --memory        : số CPU và RAM (MB)
+  #   --cpu host-passthrough    : VM dùng đúng loại CPU của laptop (nhanh hơn)
+  #   --import                  : khởi động thẳng từ đĩa có sẵn, không cài OS
+  #   --graphics none           : không có màn hình, chỉ dùng SSH
+  #   --noautoconsole           : không mở console, lệnh trả về ngay
+  #   --disk ...qcow2           : đĩa chính; discard=unmap trả lại dung lượng khi xoá file trong VM
+  #   --disk ...seed.iso        : đĩa CD chứa cấu hình cloud-init
+  #   --network network=$NET    : cắm VM vào mạng ảo aiswatch
+  virt-install --connect qemu:///system \
+    --name &quot;$NAME&quot; \
+    --vcpus &quot;$CPU&quot; \
+    --memory &quot;$RAM&quot; \
+    --cpu host-passthrough \
+    --osinfo detect=on,require=off \
+    --import \
+    --graphics none \
+    --noautoconsole \
+    --disk &quot;path=$IMG_DIR/$NAME.qcow2,format=qcow2,bus=virtio,discard=unmap&quot; \
+    --disk &quot;path=$IMG_DIR/$NAME-seed.iso,device=cdrom&quot; \
+    --network &quot;network=$NET,model=virtio&quot;
+done
+
+# In danh sách VM để kiểm tra
+$V list --all
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div><details class="explain"><summary>Giải thích từng lệnh trong script (58)</summary><ol class="xl"><li><code class="xc">set -euo pipefail</code><div class="xm">Bật chế độ an toàn cho script</div><dl><dt><code>-euo pipefail</code></dt><dd>Gộp <code>-e</code>, <code>-u</code>, <code>-o</code>: dừng khi lỗi, cấm biến chưa đặt; <code>pipefail</code> báo lỗi nếu một lệnh trong pipeline lỗi</dd></dl></li><li><code class="xc">IMG_DIR=/var/lib/libvirt/images/aiswatch</code><div class="xm">Đặt biến <code>IMG_DIR</code> để dùng lại bằng <code>$IMG_DIR</code></div></li><li><code class="xc">BASE=noble-server-cloudimg-amd64.img</code><div class="xm">Đặt biến <code>BASE</code> để dùng lại bằng <code>$BASE</code></div></li><li><code class="xc">URL=https://cloud-images.ubuntu.com/noble/current</code><div class="xm">Đặt biến <code>URL</code> để dùng lại bằng <code>$URL</code></div></li><li><code class="xc">PUB=&quot;$HOME/.ssh/id_ed25519.pub&quot;</code><div class="xm">Đặt biến <code>PUB</code> để dùng lại bằng <code>$PUB</code></div></li><li><code class="xc">NET=aiswatch</code><div class="xm">Đặt biến <code>NET</code> để dùng lại bằng <code>$NET</code></div></li><li><code class="xc">V=&quot;virsh -c qemu:///system&quot;</code><div class="xm">Đặt biến <code>V</code> để dùng lại bằng <code>$V</code></div></li><li><code class="xc">NODES=(&quot;cp-1 10.10.0.10 2 3072 25G&quot; &quot;worker-1 10.10.0.11 6 11264 50G&quot; &quot;worker-2 10.10.0.12 4 8192 50G&quot;)</code><div class="xm">Khai báo mảng cấu hình của 3 VM</div></li><li><code class="xc">[ -f &quot;$PUB&quot; ]</code><div class="xm">Kiểm tra điều kiện: file có tồn tại</div><div class="xop"><code>||</code> Chỉ chạy lệnh sau nếu lệnh này thất bại</div></li><li><code class="xc">{ echo &quot;Không thấy $PUB&quot;</code><div class="xm">Mở nhóm lệnh chạy khi lệnh trước lỗi, và in thông báo này</div><div class="xop"><code>;</code> Chạy lệnh sau dù lệnh này ra sao</div></li><li><code class="xc">exit 1</code><div class="xm">Thoát script với mã lỗi</div></li><li><code class="xc">}</code><div class="xm">Kết thúc hàm hoặc nhóm lệnh</div></li><li><code class="xc">FREE=$(df -BG --output=avail / | tail -1 | tr -dc 0-9)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>FREE</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">df -BG --output=avail /</code><div class="xm">Xem dung lượng đĩa</div><dl><dt><code>-BG</code></dt><dd>Tính theo đơn vị GB</dd><dt><code>--output=avail</code></dt><dd>Chỉ in cột được chọn</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">tail -1</code><div class="xm">Lấy phần cuối của output</div><dl><dt><code>-1</code></dt><dd>Lấy 1 dòng cuối</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">tr -dc 0-9</code><div class="xm">Xoá mọi ký tự không phải chữ số</div></li></ul></li><li><code class="xc">[ &quot;$FREE&quot; -ge 55 ]</code><div class="xm">Kiểm tra điều kiện: số có lớn hơn hoặc bằng ngưỡng</div><div class="xop"><code>||</code> Chỉ chạy lệnh sau nếu lệnh này thất bại</div></li><li><code class="xc">{ echo &quot;Đĩa chỉ còn ${FREE}G, cần ít nhất 55G&quot;</code><div class="xm">Mở nhóm lệnh chạy khi lệnh trước lỗi, và in thông báo này</div><div class="xop"><code>;</code> Chạy lệnh sau dù lệnh này ra sao</div></li><li><code class="xc">exit 1</code><div class="xm">Thoát script với mã lỗi</div></li><li><code class="xc">}</code><div class="xm">Kết thúc hàm hoặc nhóm lệnh</div></li><li><code class="xc">if ! $V net-info &quot;$NET&quot; &gt;/dev/null 2&gt;&amp;1</code><div class="xm">Xem thông tin mạng ảo</div><dl><dt><code>$V</code></dt><dd>Biến chứa <code>virsh -c qemu:///system</code></dd><dt><code>!</code></dt><dd>Đảo kết quả: thành công thành thất bại và ngược lại</dd><dt><code>if</code></dt><dd>Dùng kết quả của lệnh này làm điều kiện</dd><dt><code>&gt;/dev/null</code></dt><dd>Bỏ output bình thường</dd><dt><code>2&gt;&amp;1</code></dt><dd>Gộp lỗi vào output bình thường</dd></dl></li><li><code class="xc">then</code><div class="xm">Bắt đầu phần chạy khi điều kiện đúng</div></li><li><code class="xc">XML=$(mktemp)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>XML</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">mktemp</code><div class="xm">Tạo file hoặc thư mục tạm có tên ngẫu nhiên</div></li></ul></li><li><code class="xc">cat &gt; &quot;$XML&quot; &lt;&lt;EOF</code><div class="xm">Ghi nội dung heredoc vào file</div><dl><dt><code>&lt;&lt;</code></dt><dd>Heredoc: các dòng tiếp theo tới từ kết thúc là nội dung đầu vào</dd><dt><code>&gt;</code></dt><dd>Ghi output vào file, thay thế nội dung cũ</dd></dl></li><li><code class="xc">$V net-define &quot;$XML&quot;</code><div class="xm">Đăng ký mạng ảo từ file XML</div><dl><dt><code>$V</code></dt><dd>Biến chứa <code>virsh -c qemu:///system</code></dd></dl><div class="xop"><code>;</code> Chạy lệnh sau dù lệnh này ra sao</div></li><li><code class="xc">rm -f &quot;$XML&quot;</code><div class="xm">Xoá file hoặc thư mục</div><dl><dt><code>-f</code></dt><dd>Không hỏi, không báo lỗi nếu file không tồn tại</dd></dl></li><li><code class="xc">fi</code><div class="xm">Kết thúc khối <code>if</code></div></li><li><code class="xc">$V net-info &quot;$NET&quot;</code><div class="xm">Xem thông tin mạng ảo</div><dl><dt><code>$V</code></dt><dd>Biến chứa <code>virsh -c qemu:///system</code></dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">grep -q &#x27;Active:.*yes&#x27;</code><div class="xm">Lọc các dòng theo mẫu</div><dl><dt><code>-q</code></dt><dd>Im lặng, chỉ trả mã thành công hoặc thất bại</dd></dl><div class="xop"><code>||</code> Chỉ chạy lệnh sau nếu lệnh này thất bại</div></li><li><code class="xc">$V net-start &quot;$NET&quot;</code><div class="xm">Bật mạng ảo</div><dl><dt><code>$V</code></dt><dd>Biến chứa <code>virsh -c qemu:///system</code></dd></dl></li><li><code class="xc">$V net-autostart &quot;$NET&quot;</code><div class="xm">Tự bật mạng ảo khi khởi động máy</div><dl><dt><code>$V</code></dt><dd>Biến chứa <code>virsh -c qemu:///system</code></dd></dl></li><li><code class="xc">sudo install -d -m 755 &quot;$IMG_DIR&quot;</code><div class="xm">Tạo thư mục với quyền chỉ định</div><dl><dt><code>-d</code></dt><dd>Tạo thư mục</dd><dt><code>-m 755</code></dt><dd>Đặt quyền file</dd><dt><code>sudo</code></dt><dd>Chạy với quyền quản trị (root)</dd></dl></li><li><code class="xc">if [ ! -f &quot;$IMG_DIR/$BASE&quot; ]</code><div class="xm">Kiểm tra điều kiện: file CHƯA tồn tại</div><dl><dt><code>if</code></dt><dd>Dùng kết quả của lệnh này làm điều kiện</dd></dl></li><li><code class="xc">then</code><div class="xm">Bắt đầu phần chạy khi điều kiện đúng</div></li><li><code class="xc">TMP=$(mktemp -d)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>TMP</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">mktemp -d</code><div class="xm">Tạo file hoặc thư mục tạm có tên ngẫu nhiên</div><dl><dt><code>-d</code></dt><dd>Tạo thư mục thay vì file</dd></dl></li></ul></li><li><code class="xc">curl -fL &quot;$URL/$BASE&quot; -o &quot;$TMP/$BASE&quot;</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-f</code></dt><dd>Báo lỗi khi HTTP trả mã 4xx/5xx</dd><dt><code>-L</code></dt><dd>Tự đi theo chuyển hướng</dd><dt><code>-o &quot;$TMP/$BASE&quot;</code></dt><dd>Ghi nội dung vào file này</dd></dl></li><li><code class="xc">curl -fsSL &quot;$URL/SHA256SUMS&quot; -o &quot;$TMP/SHA256SUMS&quot;</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-f</code></dt><dd>Báo lỗi khi HTTP trả mã 4xx/5xx</dd><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>-S</code></dt><dd>Vẫn hiện lỗi khi đang im lặng</dd><dt><code>-L</code></dt><dd>Tự đi theo chuyển hướng</dd><dt><code>-o &quot;$TMP/SHA256SUMS&quot;</code></dt><dd>Ghi nội dung vào file này</dd></dl></li><li><code class="xc">(cd &quot;$TMP&quot;</code><div class="xm">Chuyển sang thư mục khác</div><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">grep &quot; \*\?$BASE\$&quot; SHA256SUMS</code><div class="xm">Lọc các dòng theo mẫu</div><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">sha256sum -c -)</code><div class="xm">Xác minh file tải về không bị sai hỏng</div><dl><dt><code>-c</code></dt><dd>Kiểm tra theo checksum đã cho</dd></dl></li><li><code class="xc">sudo install -m 644 &quot;$TMP/$BASE&quot; &quot;$IMG_DIR/$BASE&quot;</code><div class="xm">Sao chép file và đặt quyền trong một bước</div><dl><dt><code>-m 644</code></dt><dd>Đặt quyền file</dd><dt><code>sudo</code></dt><dd>Chạy với quyền quản trị (root)</dd></dl></li><li><code class="xc">rm -rf &quot;$TMP&quot;</code><div class="xm">Xoá file hoặc thư mục</div><dl><dt><code>-r</code></dt><dd>Xoá cả thư mục và nội dung</dd><dt><code>-f</code></dt><dd>Không hỏi, không báo lỗi nếu file không tồn tại</dd></dl></li><li><code class="xc">fi</code><div class="xm">Kết thúc khối <code>if</code></div></li><li><code class="xc">KEY=$(cat &quot;$PUB&quot;)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>KEY</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">cat &quot;$PUB&quot;</code><div class="xm">In nội dung file</div></li></ul></li><li><code class="xc">for row in &quot;${NODES[@]}&quot;</code><div class="xm">Lặp biến <code>row</code> lần lượt qua: ${NODES[@]}</div></li><li><code class="xc">do</code><div class="xm">Bắt đầu thân vòng lặp</div></li><li><code class="xc">read -r NAME IP CPU RAM SIZE &lt;&lt;&lt; &quot;$row&quot;</code><div class="xm">Tách chuỗi thành các biến</div><dl><dt><code>-r</code></dt><dd>Giữ nguyên dấu <code>\</code></dd><dt><code>&lt;&lt;&lt;</code></dt><dd>Đưa chuỗi này làm đầu vào của lệnh</dd></dl></li><li><code class="xc">if $V dominfo &quot;$NAME&quot; &gt;/dev/null 2&gt;&amp;1</code><div class="xm">Xem thông tin một VM</div><dl><dt><code>$V</code></dt><dd>Biến chứa <code>virsh -c qemu:///system</code></dd><dt><code>if</code></dt><dd>Dùng kết quả của lệnh này làm điều kiện</dd><dt><code>&gt;/dev/null</code></dt><dd>Bỏ output bình thường</dd><dt><code>2&gt;&amp;1</code></dt><dd>Gộp lỗi vào output bình thường</dd></dl></li><li><code class="xc">then echo &quot;$NAME đã có, bỏ qua&quot;</code><div class="xm">In nội dung ra màn hình hoặc truyền sang lệnh sau</div><div class="xop"><code>;</code> Chạy lệnh sau dù lệnh này ra sao</div></li><li><code class="xc">continue</code><div class="xm">Bỏ qua phần còn lại, sang vòng lặp kế tiếp</div></li><li><code class="xc">fi</code><div class="xm">Kết thúc khối <code>if</code></div></li><li><code class="xc">W=$(mktemp -d)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>W</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">mktemp -d</code><div class="xm">Tạo file hoặc thư mục tạm có tên ngẫu nhiên</div><dl><dt><code>-d</code></dt><dd>Tạo thư mục thay vì file</dd></dl></li></ul></li><li><code class="xc">cat &gt; &quot;$W/user-data&quot; &lt;&lt;EOF</code><div class="xm">Ghi nội dung heredoc vào file</div><dl><dt><code>&lt;&lt;</code></dt><dd>Heredoc: các dòng tiếp theo tới từ kết thúc là nội dung đầu vào</dd><dt><code>&gt;</code></dt><dd>Ghi output vào file, thay thế nội dung cũ</dd></dl></li><li><code class="xc">cat &gt; &quot;$W/network-config&quot; &lt;&lt;EOF</code><div class="xm">Ghi nội dung heredoc vào file</div><dl><dt><code>&lt;&lt;</code></dt><dd>Heredoc: các dòng tiếp theo tới từ kết thúc là nội dung đầu vào</dd><dt><code>&gt;</code></dt><dd>Ghi output vào file, thay thế nội dung cũ</dd></dl></li><li><code class="xc">cloud-localds --network-config=&quot;$W/network-config&quot; &quot;$W/seed.iso&quot; &quot;$W/user-data&quot;</code><div class="xm">Tạo đĩa seed chứa cấu hình cloud-init</div><dl><dt><code>--network-config=&quot;$W/network-config&quot;</code></dt><dd>File cấu hình mạng</dd></dl></li><li><code class="xc">sudo install -m 644 &quot;$W/seed.iso&quot; &quot;$IMG_DIR/$NAME-seed.iso&quot;</code><div class="xm">Sao chép file và đặt quyền trong một bước</div><dl><dt><code>-m 644</code></dt><dd>Đặt quyền file</dd><dt><code>sudo</code></dt><dd>Chạy với quyền quản trị (root)</dd></dl></li><li><code class="xc">rm -rf &quot;$W&quot;</code><div class="xm">Xoá file hoặc thư mục</div><dl><dt><code>-r</code></dt><dd>Xoá cả thư mục và nội dung</dd><dt><code>-f</code></dt><dd>Không hỏi, không báo lỗi nếu file không tồn tại</dd></dl></li><li><code class="xc">sudo qemu-img create -q -f qcow2 -F qcow2 -b &quot;$IMG_DIR/$BASE&quot; &quot;$IMG_DIR/$NAME.qcow2&quot; &quot;$SIZE&quot;</code><div class="xm">Tạo đĩa VM dạng cấp phát động</div><dl><dt><code>-q</code></dt><dd>Không in thông tin</dd><dt><code>-f qcow2</code></dt><dd>Định dạng đĩa mới</dd><dt><code>-F qcow2</code></dt><dd>Định dạng đĩa gốc</dd><dt><code>-b &quot;$IMG_DIR/$BASE&quot;</code></dt><dd>Đĩa gốc; đĩa mới chỉ lưu phần khác biệt</dd><dt><code>sudo</code></dt><dd>Chạy với quyền quản trị (root)</dd></dl></li><li><code class="xc">virt-install --connect qemu:///system --name &quot;$NAME&quot; --vcpus &quot;$CPU&quot; --memory &quot;$RAM&quot; --cpu host-passthrough --osinfo detect=on,r…</code><div class="xm">Tạo và khởi động VM</div><dl><dt><code>--connect qemu:///system</code></dt><dd>Kết nối libvirt</dd><dt><code>--name &quot;$NAME&quot;</code></dt><dd>Tên VM</dd><dt><code>--vcpus &quot;$CPU&quot;</code></dt><dd>Số vCPU</dd><dt><code>--memory &quot;$RAM&quot;</code></dt><dd>RAM (MB)</dd><dt><code>--cpu host-passthrough</code></dt><dd><code>host-passthrough</code>: dùng trực tiếp tính năng CPU thật</dd><dt><code>--osinfo detect=on,require=off</code></dt><dd>Khai báo hệ điều hành; ở đây tự nhận diện</dd><dt><code>--import</code></dt><dd>Boot từ đĩa có sẵn, không cài từ ISO</dd><dt><code>--graphics none</code></dt><dd><code>none</code>: không có màn hình đồ hoạ</dd><dt><code>--noautoconsole</code></dt><dd>Không mở console, chạy nền</dd><dt><code>--disk &quot;path=$IMG_DIR/$NAME.qcow2,format=qcow2,bus=virtio…</code></dt><dd>Gắn đĩa (đĩa VM hoặc seed cloud-init)</dd><dt><code>--disk &quot;path=$IMG_DIR/$NAME-seed.iso,device=cdrom&quot;</code></dt><dd>Gắn đĩa (đĩa VM hoặc seed cloud-init)</dd><dt><code>--network &quot;network=$NET,model=virtio&quot;</code></dt><dd>Gắn card mạng vào mạng ảo</dd></dl></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li><li><code class="xc">$V list --all</code><div class="xm">Liệt kê các VM</div><dl><dt><code>--all</code></dt><dd>Gồm cả VM đang tắt</dd><dt><code>$V</code></dt><dd>Biến chứa <code>virsh -c qemu:///system</code></dd></dl></li></ol></details></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>bash deploy/cluster/create-vms.sh
+
+# Chờ từng VM khởi động xong (lần đầu mất vài phút)
+for h in cp-1 worker-1 worker-2; do
+  # Thử SSH lặp lại tới khi vào được.
+  # Vào được rồi thì chờ cloud-init chạy xong, sau đó in tên máy.
+  until ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=5 &quot;$h&quot; &#x27;
+      cloud-init status --wait &gt;/dev/null
+      hostname&#x27;
+  do
+    sleep 5
+  done
+done</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (7)</summary><ol class="xl"><li><code class="xc">bash deploy/cluster/create-vms.sh</code><div class="xm">Chạy script bằng bash</div></li><li><code class="xc">for h in cp-1 worker-1 worker-2</code><div class="xm">Lặp biến <code>h</code> lần lượt qua: cp-1, worker-1, worker-2</div></li><li><code class="xc">until ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=5 &quot;$h&quot; &#x27;cloud-init status --wait &gt;/dev/null; hostname&#x27;</code><div class="xm">Kết nối tới <code>$h</code> và chạy lệnh ở đó</div><dl><dt><code>-o StrictHostKeyChecking=accept-new</code></dt><dd>Đặt một tuỳ chọn SSH</dd><dt><code>-o ConnectTimeout=5</code></dt><dd>Đặt một tuỳ chọn SSH</dd><dt><code>until</code></dt><dd>Lặp lại tới khi lệnh này thành công</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">cloud-init status --wait &gt;/dev/null</code><div class="xm">Chờ cloud-init cấu hình xong VM</div><dl><dt><code>--wait</code></dt><dd>Chờ tới khi hoàn tất</dd><dt><code>&gt;/dev/null</code></dt><dd>Bỏ output bình thường</dd></dl></li><li><code class="xc">hostname</code><div class="xm">In tên máy</div></li></ul></li><li><code class="xc">do</code><div class="xm">Bắt đầu thân vòng lặp</div></li><li><code class="xc">sleep 5</code><div class="xm">Chờ một khoảng thời gian (giây)</div></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li></ol></details><p><code>~/.ssh/config</code> của bạn đã có sẵn 3 host này nên <strong>không thêm lại</strong>. SSH key được cloud-init đưa vào VM nên cũng không cần <code>ssh-copy-id</code>.</p><div class="note err"><b class="t">Lỗi hay gặp</b><ul><li><code>REMOTE HOST IDENTIFICATION HAS CHANGED</code> sau khi tạo lại VM: chạy <code>ssh-keygen -R 10.10.0.10</code> (đổi IP tương ứng).</li><li><code>Network is unreachable</code>: chạy <code>virsh -c qemu:///system net-start aiswatch</code>.</li><li>Sau khi khởi động lại laptop: <code>for h in cp-1 worker-1 worker-2; do virsh -c qemu:///system start &quot;$h&quot;; done</code>.</li></ul></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 1</b><p><strong>Đầu ra:</strong> 3 VM đang chạy trên laptop, đúng hostname, SSH không cần mật khẩu, gọi được nhau bằng tên; laptop vẫn giữ tên <code>hoangnv-ROG</code>.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/3</span><button type="button">Chép</button></div><pre><code>hostname</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">hostname</code><div class="xm">In tên máy</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/3</span><button type="button">Chép</button></div><pre><code>hoangnv-ROG</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/3</span><button type="button">Chép</button></div><pre><code>virsh -c qemu:///system list --name</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">virsh -c qemu:///system list --name</code><div class="xm">Liệt kê VM</div><dl><dt><code>-c qemu:///system</code></dt><dd>Kết nối libvirt; <code>qemu:///system</code> là VM cấp hệ thống</dd><dt><code>--name</code></dt><dd>Chỉ in tên</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/3</span><button type="button">Chép</button></div><pre><code>cp-1
+worker-1
+worker-2</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/3</span><button type="button">Chép</button></div><pre><code># Trên mỗi VM: ping thử cả 3 node, ping được thì in chữ &quot;-ok&quot;
+for h in cp-1 worker-1 worker-2; do
+  ssh -o BatchMode=yes &quot;$h&quot; &#x27;
+    CP=$(ping -c1 -W2 cp-1 &gt;/dev/null &amp;&amp; echo cp-ok)
+    W1=$(ping -c1 -W2 worker-1 &gt;/dev/null &amp;&amp; echo w1-ok)
+    W2=$(ping -c1 -W2 worker-2 &gt;/dev/null &amp;&amp; echo w2-ok)
+    echo &quot;$(hostname): $CP $W1 $W2&quot;&#x27;
+done</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (5)</summary><ol class="xl"><li><code class="xc">for h in cp-1 worker-1 worker-2</code><div class="xm">Lặp biến <code>h</code> lần lượt qua: cp-1, worker-1, worker-2</div></li><li><code class="xc">ssh -o BatchMode=yes &quot;$h&quot; &#x27;…&#x27;</code><div class="xm">Đăng nhập VM <code>$h</code> và chạy các dòng trong dấu nháy đơn ở đó</div><dl><dt><code>-o BatchMode=yes</code></dt><dd>Không hỏi mật khẩu; không vào được bằng khoá SSH thì báo lỗi ngay</dd><dt><code>&#x27;…&#x27; nhiều dòng</code></dt><dd>Đoạn lệnh chạy trên VM. Nháy đơn giữ nguyên <code>$(...)</code> để VM tự tính, không phải laptop</dd></dl></li><li><code class="xc">CP=$(ping -c1 -W2 cp-1 &gt;/dev/null &amp;&amp; echo cp-ok)</code><div class="xm">Ping thử cp-1: được thì biến <code>CP</code> = <code>cp-ok</code>, không được thì rỗng</div><dl><dt><code>-c1</code></dt><dd>Chỉ gửi 1 gói</dd><dt><code>-W2</code></dt><dd>Chờ trả lời tối đa 2 giây</dd><dt><code>&amp;&amp;</code></dt><dd>Chỉ chạy <code>echo</code> khi ping thành công</dd></dl></li><li><code class="xc">echo &quot;$(hostname): $CP $W1 $W2&quot;</code><div class="xm">In một dòng kết quả cho VM này</div></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/3</span><button type="button">Chép</button></div><pre><code>cp-1: cp-ok w1-ok w2-ok
+worker-1: cp-ok w1-ok w2-ok
+worker-2: cp-ok w1-ok w2-ok</code></pre></div></div><p><strong>Đạt khi:</strong> Dòng đầu là tên laptop, có đủ 3 VM, và 3 dòng cuối đều có đủ 3 chữ <code>ok</code>.</p><p><strong>Nếu chưa đạt:</strong> VM chưa chạy: <code>virsh -c qemu:///system start &lt;tên&gt;</code>. <code>Connection refused</code>: đợi cloud-init thêm 1–2 phút.</p></div></section><section id="s2"><h2><input type="checkbox" data-id="s2" aria-label="Đánh dấu xong bước 2">Bước 2. Cài container runtime và kubeadm trên mọi node</h2><div class="note why"><b class="t">Vì sao cần các thiết lập này</b><p>Kubelet yêu cầu tắt swap để tính bộ nhớ chính xác. <code>br_netfilter</code> và <code>ip_forward</code> cho phép gói tin giữa các pod đi qua iptables. <code>SystemdCgroup</code> giúp kubelet và containerd dùng chung một bộ quản lý cgroup.</p></div><details class="file"><summary>Tạo file <code>deploy/cluster/prepare-node.sh</code> (85 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/cluster
+cat &gt; deploy/cluster/prepare-node.sh &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+#!/usr/bin/env bash
+# Chuẩn bị một node để chạy Kubernetes: tắt swap, bật module mạng,
+# cài containerd, kubelet, kubeadm, kubectl.
+# Chạy bằng sudo trên MỌI node:  sudo bash prepare-node.sh
+
+# Dừng ngay khi có lỗi (-e), khi dùng biến chưa gán (-u), hoặc khi một vế của &quot;a | b&quot; lỗi
+set -euo pipefail
+
+K8S_MINOR=v1.37              # phiên bản Kubernetes cần cài
+REGISTRY=10.10.0.10:30500    # registry nội bộ chứa image aiswatch (dựng ở bước 7)
+
+# ---------------------------------------------------------------------------
+# 1. Tắt swap: kubelet mặc định từ chối chạy khi swap đang bật
+# ---------------------------------------------------------------------------
+swapoff -a                                  # tắt swap ngay bây giờ
+# Thêm dấu &quot;#&quot; vào đầu dòng swap trong /etc/fstab để sau khi khởi động lại swap vẫn tắt.
+# -i.bak: sửa thẳng file và giữ bản sao lưu /etc/fstab.bak
+sed -i.bak &#x27;/\sswap\s/s/^/#/&#x27; /etc/fstab
+
+# ---------------------------------------------------------------------------
+# 2. Nạp 2 module kernel mà mạng của container cần
+# ---------------------------------------------------------------------------
+# Ghi tên module vào file này để chúng tự nạp mỗi lần khởi động
+cat &gt; /etc/modules-load.d/k8s.conf &lt;&lt;EOF
+overlay
+br_netfilter
+EOF
+modprobe overlay          # overlay: hệ thống file nhiều lớp của image container
+modprobe br_netfilter     # br_netfilter: cho iptables nhìn thấy gói tin đi qua bridge
+
+# ---------------------------------------------------------------------------
+# 3. Bật chuyển tiếp gói tin (để pod trên các node nói chuyện được với nhau)
+# ---------------------------------------------------------------------------
+cat &gt; /etc/sysctl.d/99-kubernetes.conf &lt;&lt;EOF
+net.bridge.bridge-nf-call-iptables  = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward                 = 1
+EOF
+sysctl --system &gt;/dev/null   # áp dụng ngay mọi file trong /etc/sysctl.d/
+
+# ---------------------------------------------------------------------------
+# 4. Cài containerd: phần mềm thật sự chạy container trên node
+# ---------------------------------------------------------------------------
+apt-get update
+apt-get install -y containerd apt-transport-https ca-certificates curl gpg
+
+mkdir -p /etc/containerd
+# Sinh file cấu hình mặc định
+containerd config default &gt; /etc/containerd/config.toml
+# Dùng systemd quản lý cgroup, cho khớp với kubelet
+sed -i &#x27;s/SystemdCgroup = false/SystemdCgroup = true/&#x27; /etc/containerd/config.toml
+# Chỉ cho containerd đọc cấu hình registry trong thư mục certs.d
+sed -i &quot;s|config_path = .*|config_path = &#x27;/etc/containerd/certs.d&#x27;|&quot; /etc/containerd/config.toml
+
+# Cho phép kéo image từ registry nội bộ bằng HTTP thường (registry này không có HTTPS)
+mkdir -p &quot;/etc/containerd/certs.d/$REGISTRY&quot;
+cat &gt; &quot;/etc/containerd/certs.d/$REGISTRY/hosts.toml&quot; &lt;&lt;EOF
+server = &quot;http://$REGISTRY&quot;
+[host.&quot;http://$REGISTRY&quot;]
+  capabilities = [&quot;pull&quot;, &quot;resolve&quot;]
+EOF
+
+systemctl restart containerd   # khởi động lại để nhận cấu hình mới
+systemctl enable containerd    # tự chạy khi node khởi động
+
+# ---------------------------------------------------------------------------
+# 5. Cài kubelet, kubeadm, kubectl từ kho apt chính thức của Kubernetes
+# ---------------------------------------------------------------------------
+mkdir -p -m 755 /etc/apt/keyrings
+
+# Tải khoá ký của kho apt, chuyển sang dạng nhị phân (--dearmor) và lưu lại.
+# apt dùng khoá này để kiểm tra gói tải về đúng là của Kubernetes.
+curl -fsSL &quot;https://pkgs.k8s.io/core:/stable:/$K8S_MINOR/deb/Release.key&quot; \
+  | gpg --dearmor --yes -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+# Thêm kho apt của Kubernetes v1.37
+echo &quot;deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/$K8S_MINOR/deb/ /&quot; \
+  &gt; /etc/apt/sources.list.d/kubernetes.list
+
+apt-get update
+apt-get install -y kubelet kubeadm kubectl   # kubelet: agent trên node; kubeadm: dựng cụm; kubectl: lệnh điều khiển
+apt-mark hold kubelet kubeadm kubectl        # khoá phiên bản, &quot;apt upgrade&quot; sẽ không tự nâng cấp
+systemctl enable kubelet                     # tự chạy kubelet khi node khởi động
+
+echo &quot;Node đã sẵn sàng: $(hostname)&quot;
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div><details class="explain"><summary>Giải thích từng lệnh trong script (29)</summary><ol class="xl"><li><code class="xc">set -euo pipefail</code><div class="xm">Bật chế độ an toàn cho script</div><dl><dt><code>-euo pipefail</code></dt><dd>Gộp <code>-e</code>, <code>-u</code>, <code>-o</code>: dừng khi lỗi, cấm biến chưa đặt; <code>pipefail</code> báo lỗi nếu một lệnh trong pipeline lỗi</dd></dl></li><li><code class="xc">K8S_MINOR=v1.37</code><div class="xm">Đặt biến <code>K8S_MINOR</code> để dùng lại bằng <code>$K8S_MINOR</code></div></li><li><code class="xc">REGISTRY=10.10.0.10:30500</code><div class="xm">Đặt biến <code>REGISTRY</code> để dùng lại bằng <code>$REGISTRY</code></div></li><li><code class="xc">swapoff -a</code><div class="xm">Tắt swap</div><dl><dt><code>-a</code></dt><dd>Áp dụng cho mọi vùng swap</dd></dl></li><li><code class="xc">sed -i.bak &#x27;/\sswap\s/s/^/#/&#x27; /etc/fstab</code><div class="xm">Đánh dấu dòng swap trong <code>/etc/fstab</code> thành comment để swap không bật lại</div><dl><dt><code>-i.bak</code></dt><dd>Sửa trực tiếp và lưu bản cũ với đuôi <code>.bak</code></dd></dl></li><li><code class="xc">cat &gt; /etc/modules-load.d/k8s.conf &lt;&lt;EOF</code><div class="xm">Ghi nội dung heredoc vào file</div><dl><dt><code>&lt;&lt;</code></dt><dd>Heredoc: các dòng tiếp theo tới từ kết thúc là nội dung đầu vào</dd><dt><code>&gt;</code></dt><dd>Ghi output vào file, thay thế nội dung cũ</dd></dl></li><li><code class="xc">modprobe overlay</code><div class="xm">Nạp module kernel</div></li><li><code class="xc">modprobe br_netfilter</code><div class="xm">Nạp module kernel</div></li><li><code class="xc">cat &gt; /etc/sysctl.d/99-kubernetes.conf &lt;&lt;EOF</code><div class="xm">Ghi nội dung heredoc vào file</div><dl><dt><code>&lt;&lt;</code></dt><dd>Heredoc: các dòng tiếp theo tới từ kết thúc là nội dung đầu vào</dd><dt><code>&gt;</code></dt><dd>Ghi output vào file, thay thế nội dung cũ</dd></dl></li><li><code class="xc">sysctl --system &gt;/dev/null</code><div class="xm">Áp dụng hoặc đọc tham số kernel</div><dl><dt><code>--system</code></dt><dd>Nạp lại mọi file cấu hình sysctl</dd><dt><code>&gt;/dev/null</code></dt><dd>Bỏ output bình thường</dd></dl></li><li><code class="xc">apt-get update</code><div class="xm">Cập nhật danh sách gói</div></li><li><code class="xc">apt-get install -y containerd apt-transport-https ca-certificates curl gpg</code><div class="xm">Cài các gói này</div><dl><dt><code>-y</code></dt><dd>Tự đồng ý, không hỏi</dd></dl></li><li><code class="xc">mkdir -p /etc/containerd</code><div class="xm">Tạo thư mục</div><dl><dt><code>-p</code></dt><dd>Tạo cả thư mục cha, không lỗi nếu đã có</dd></dl></li><li><code class="xc">containerd config default &gt; /etc/containerd/config.toml</code><div class="xm">In cấu hình mặc định của containerd</div><dl><dt><code>&gt;</code></dt><dd>Ghi output vào file, thay thế nội dung cũ</dd></dl></li><li><code class="xc">sed -i &#x27;s/SystemdCgroup = false/SystemdCgroup = true/&#x27; /etc/containerd/config.toml</code><div class="xm">Đổi <code>SystemdCgroup</code> thành <code>true</code></div><dl><dt><code>-i</code></dt><dd>Sửa trực tiếp trong file</dd></dl></li><li><code class="xc">sed -i &quot;s|config_path = .*|config_path = &#x27;/etc/containerd/certs.d&#x27;|&quot; /etc/containerd/config.toml</code><div class="xm">Chỉ cho containerd đọc cấu hình registry trong <code>certs.d</code></div><dl><dt><code>-i</code></dt><dd>Sửa trực tiếp trong file</dd></dl></li><li><code class="xc">mkdir -p &quot;/etc/containerd/certs.d/$REGISTRY&quot;</code><div class="xm">Tạo thư mục</div><dl><dt><code>-p</code></dt><dd>Tạo cả thư mục cha, không lỗi nếu đã có</dd></dl></li><li><code class="xc">cat &gt; &quot;/etc/containerd/certs.d/$REGISTRY/hosts.toml&quot; &lt;&lt;EOF</code><div class="xm">Ghi nội dung heredoc vào file</div><dl><dt><code>&lt;&lt;</code></dt><dd>Heredoc: các dòng tiếp theo tới từ kết thúc là nội dung đầu vào</dd><dt><code>&gt;</code></dt><dd>Ghi output vào file, thay thế nội dung cũ</dd></dl></li><li><code class="xc">systemctl restart containerd</code><div class="xm">Khởi động lại dịch vụ</div></li><li><code class="xc">systemctl enable containerd</code><div class="xm">Bật tự chạy khi khởi động máy</div></li><li><code class="xc">mkdir -p -m 755 /etc/apt/keyrings</code><div class="xm">Tạo thư mục</div><dl><dt><code>-p</code></dt><dd>Tạo cả thư mục cha, không lỗi nếu đã có</dd><dt><code>-m 755</code></dt><dd>Đặt quyền thư mục</dd></dl></li><li><code class="xc">curl -fsSL &quot;https://pkgs.k8s.io/core:/stable:/$K8S_MINOR/deb/Release.key&quot;</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-f</code></dt><dd>Báo lỗi khi HTTP trả mã 4xx/5xx</dd><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>-S</code></dt><dd>Vẫn hiện lỗi khi đang im lặng</dd><dt><code>-L</code></dt><dd>Tự đi theo chuyển hướng</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">gpg --dearmor --yes -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg</code><div class="xm">Xử lý khoá ký của kho gói</div><dl><dt><code>--dearmor</code></dt><dd>Chuyển khoá sang dạng nhị phân</dd><dt><code>--yes</code></dt><dd>Tự đồng ý ghi đè</dd><dt><code>-o /etc/apt/keyrings/kubernetes-apt-keyring.gpg</code></dt><dd>File đầu ra</dd></dl></li><li><code class="xc">echo &quot;deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/$K8S_MINOR/deb/ /&quot; &gt; /etc/…</code><div class="xm">In nội dung ra màn hình hoặc truyền sang lệnh sau</div><dl><dt><code>&gt;</code></dt><dd>Ghi output vào file, thay thế nội dung cũ</dd></dl></li><li><code class="xc">apt-get update</code><div class="xm">Cập nhật danh sách gói</div></li><li><code class="xc">apt-get install -y kubelet kubeadm kubectl</code><div class="xm">Cài các gói này</div><dl><dt><code>-y</code></dt><dd>Tự đồng ý, không hỏi</dd></dl></li><li><code class="xc">apt-mark hold kubelet kubeadm kubectl</code><div class="xm">Giữ nguyên phiên bản gói, không tự nâng cấp</div></li><li><code class="xc">systemctl enable kubelet</code><div class="xm">Bật tự chạy khi khởi động máy</div></li><li><code class="xc">echo &quot;Node đã sẵn sàng: $(hostname)&quot;</code><div class="xm">In nội dung ra màn hình hoặc truyền sang lệnh sau</div></li></ol></details></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>cd ~/Documents/big_data/aiswatch   # đổi theo nơi bạn clone repo
+for h in cp-1 worker-1 worker-2; do
+  scp deploy/cluster/prepare-node.sh &quot;$h&quot;:/tmp/
+  ssh -t &quot;$h&quot; &#x27;sudo bash /tmp/prepare-node.sh&#x27;
+done</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (6)</summary><ol class="xl"><li><code class="xc">cd ~/Documents/big_data/aiswatch</code><div class="xm">Chuyển sang thư mục khác</div></li><li><code class="xc">for h in cp-1 worker-1 worker-2</code><div class="xm">Lặp biến <code>h</code> lần lượt qua: cp-1, worker-1, worker-2</div></li><li><code class="xc">do</code><div class="xm">Bắt đầu thân vòng lặp</div></li><li><code class="xc">scp deploy/cluster/prepare-node.sh &quot;$h&quot;:/tmp/</code><div class="xm">Sao chép file qua SSH sang máy khác (<code>máy:đường-dẫn</code>)</div></li><li><code class="xc">ssh -t &quot;$h&quot; &#x27;sudo bash /tmp/prepare-node.sh&#x27;</code><div class="xm">Kết nối tới <code>$h</code> và chạy lệnh ở đó</div><dl><dt><code>-t</code></dt><dd>Cấp terminal cho lệnh từ xa</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">sudo bash /tmp/prepare-node.sh</code><div class="xm">Chạy script bằng bash</div><dl><dt><code>sudo</code></dt><dd>Chạy với quyền quản trị (root)</dd></dl></li></ul></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li></ol></details><div class="note done"><b class="t">Định nghĩa hoàn thành bước 2</b><p><strong>Đầu ra:</strong> Mọi node có containerd đang chạy, kubeadm 1.37, swap đã tắt.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra</span><button type="button">Chép</button></div><pre><code>for h in cp-1 worker-1 worker-2; do
+  ssh &quot;$h&quot; &#x27;
+    VER=$(kubeadm version -o short)          # phiên bản kubeadm
+    CTD=$(systemctl is-active containerd)    # containerd có đang chạy không
+    SWAP=$(swapon --noheadings | wc -l)      # số vùng swap đang bật (cần bằng 0)
+    FWD=$(sysctl -n net.ipv4.ip_forward)     # chuyển tiếp gói tin (cần bằng 1)
+    echo &quot;$(hostname) $VER containerd=$CTD swap=$SWAP forward=$FWD&quot;&#x27;
+done</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (8)</summary><ol class="xl"><li><code class="xc">for h in cp-1 worker-1 worker-2</code><div class="xm">Lặp biến <code>h</code> lần lượt qua: cp-1, worker-1, worker-2</div></li><li><code class="xc">ssh &quot;$h&quot; &#x27;…&#x27;</code><div class="xm">Đăng nhập VM <code>$h</code>, chạy các dòng trong dấu nháy đơn, mỗi dòng lưu một thông tin vào biến rồi in ra</div><dl><dt><code>&#x27;…&#x27; nhiều dòng</code></dt><dd>Đoạn lệnh chạy trên VM; <code>#</code> là chú thích</dd></dl></li><li><code class="xc">VER=$(kubeadm version -o short)</code><div class="xm">Lưu phiên bản kubeadm vào biến <code>VER</code></div><dl><dt><code>-o short</code></dt><dd>Chỉ in số phiên bản, ví dụ v1.37.2</dd></dl></li><li><code class="xc">CTD=$(systemctl is-active containerd)</code><div class="xm">In <code>active</code> nếu dịch vụ containerd đang chạy</div></li><li><code class="xc">SWAP=$(swapon --noheadings | wc -l)</code><div class="xm">Đếm số vùng swap đang bật</div><dl><dt><code>--noheadings</code></dt><dd>Bỏ dòng tiêu đề</dd><dt><code>wc -l</code></dt><dd>Đếm số dòng</dd></dl></li><li><code class="xc">FWD=$(sysctl -n net.ipv4.ip_forward)</code><div class="xm">Đọc tham số kernel ip_forward</div><dl><dt><code>-n</code></dt><dd>Chỉ in giá trị, không in tên</dd></dl></li><li><code class="xc">echo &quot;$(hostname) $VER containerd=$CTD swap=$SWAP forward=$FWD&quot;</code><div class="xm">In một dòng tổng hợp cho VM này</div></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng</span><button type="button">Chép</button></div><pre><code>cp-1 v1.37.x containerd=active swap=0 forward=1
+worker-1 v1.37.x containerd=active swap=0 forward=1
+worker-2 v1.37.x containerd=active swap=0 forward=1</code></pre></div></div><p><strong>Đạt khi:</strong> Cả 3 dòng có <code>containerd=active</code>, <code>swap=0</code>, <code>forward=1</code>.</p><p><strong>Nếu chưa đạt:</strong> Xem <code>journalctl -u containerd -n 30</code> trên node lỗi rồi chạy lại <code>prepare-node.sh</code>.</p></div></section><section id="s3"><h2><input type="checkbox" data-id="s3" aria-label="Đánh dấu xong bước 3">Bước 3. Khởi tạo control plane</h2><details class="file"><summary>Tạo file <code>deploy/cluster/kubeadm-config.yaml</code> (17 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/cluster
+cat &gt; deploy/cluster/kubeadm-config.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: InitConfiguration
+localAPIEndpoint:
+  advertiseAddress: 10.10.0.10
+  bindPort: 6443
+---
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+clusterName: aiswatch
+controlPlaneEndpoint: 10.10.0.10:6443
+networking:
+  podSubnet: 10.244.0.0/16
+  serviceSubnet: 10.96.0.0/12
+---
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+cgroupDriver: systemd
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>scp deploy/cluster/kubeadm-config.yaml cp-1:/tmp/
+ssh cp-1 &#x27;sudo kubeadm init --config /tmp/kubeadm-config.yaml&#x27;
+
+# Laptop chưa có kubectl: tải đúng phiên bản và kiểm tra checksum
+curl -fsSLo /tmp/kubectl https://dl.k8s.io/release/v1.37.2/bin/linux/amd64/kubectl
+SUM=$(curl -fsSL https://dl.k8s.io/release/v1.37.2/bin/linux/amd64/kubectl.sha256)
+echo &quot;$SUM  /tmp/kubectl&quot; | sha256sum -c -
+sudo install -m 755 /tmp/kubectl /usr/local/bin/kubectl
+rm /tmp/kubectl
+
+# Lấy quyền quản trị cụm về laptop
+install -d -m 700 ~/.kube
+(
+  umask 077    # file tạo trong ( ) chỉ chủ sở hữu đọc được
+  ssh cp-1 &#x27;sudo cat /etc/kubernetes/admin.conf&#x27; &gt; ~/.kube/config
+)
+kubectl get nodes</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (11)</summary><ol class="xl"><li><code class="xc">scp deploy/cluster/kubeadm-config.yaml cp-1:/tmp/</code><div class="xm">Sao chép file qua SSH sang máy khác (<code>máy:đường-dẫn</code>)</div></li><li><code class="xc">ssh cp-1 &#x27;sudo kubeadm init --config /tmp/kubeadm-config.yaml&#x27;</code><div class="xm">Kết nối tới <code>cp-1</code> và chạy lệnh ở đó</div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">sudo kubeadm init --config /tmp/kubeadm-config.yaml</code><div class="xm">Khởi tạo control plane</div><dl><dt><code>sudo</code></dt><dd>Chạy với quyền quản trị (root)</dd></dl></li></ul></li><li><code class="xc">curl -fsSLo /tmp/kubectl https://dl.k8s.io/release/v1.37.2/bin/linux/amd64/kubectl</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-f</code></dt><dd>Báo lỗi khi HTTP trả mã 4xx/5xx</dd><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>-S</code></dt><dd>Vẫn hiện lỗi khi đang im lặng</dd><dt><code>-L</code></dt><dd>Tự đi theo chuyển hướng</dd><dt><code>-o /tmp/kubectl</code></dt><dd>Ghi nội dung vào file này</dd></dl></li><li><code class="xc">SUM=$(curl -fsSL https://dl.k8s.io/release/v1.37.2/bin/linux/amd64/kubectl.sha256)</code><div class="xm">Tải mã băm SHA-256 chuẩn của kubectl và lưu vào biến <code>SUM</code></div></li><li><code class="xc">echo &quot;$SUM  /tmp/kubectl&quot; | sha256sum -c -</code><div class="xm">So mã băm của file đã tải với mã chuẩn; khác nhau thì báo lỗi</div><dl><dt><code>&quot;$SUM  file&quot;</code></dt><dd>Dòng theo định dạng của sha256sum: mã băm, 2 dấu cách, tên file</dd><dt><code>-c -</code></dt><dd>Kiểm tra (check) theo danh sách đọc từ stdin</dd></dl></li><li><code class="xc">sudo install -m 755 /tmp/kubectl /usr/local/bin/kubectl</code><div class="xm">Sao chép file và đặt quyền trong một bước</div><dl><dt><code>-m 755</code></dt><dd>Đặt quyền file</dd><dt><code>sudo</code></dt><dd>Chạy với quyền quản trị (root)</dd></dl><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">rm /tmp/kubectl</code><div class="xm">Xoá file hoặc thư mục</div></li><li><code class="xc">install -d -m 700 ~/.kube</code><div class="xm">Tạo thư mục với quyền chỉ định</div><dl><dt><code>-d</code></dt><dd>Tạo thư mục</dd><dt><code>-m 700</code></dt><dd>Đặt quyền file</dd></dl></li><li><code class="xc">(umask 077</code><div class="xm">Đặt quyền mặc định: file mới chỉ chủ sở hữu đọc được</div></li><li><code class="xc">ssh cp-1 &#x27;sudo cat /etc/kubernetes/admin.conf&#x27; &gt; ~/.kube/config)</code><div class="xm">Kết nối tới <code>cp-1</code> và chạy lệnh ở đó</div><dl><dt><code>&gt;</code></dt><dd>Ghi output vào file, thay thế nội dung cũ</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">sudo cat /etc/kubernetes/admin.conf</code><div class="xm">In nội dung file</div><dl><dt><code>sudo</code></dt><dd>Chạy với quyền quản trị (root)</dd></dl></li></ul></li><li><code class="xc">kubectl get nodes</code><div class="xm">Xem thông tin node</div></li></ol></details><div class="note warn"><b class="t">File admin.conf có toàn quyền trên cụm</b><p>Không commit, không gửi qua chat. Laptop hiện chưa có <code>~/.kube/config</code> nên lệnh trên không ghi đè gì. Nếu sau này đã có file này, hãy sao lưu trước.</p></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 3</b><p><strong>Đầu ra:</strong> Control plane chạy, <code>kubectl</code> trên máy làm việc kết nối được cụm.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/2</span><button type="button">Chép</button></div><pre><code>kubectl get nodes</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl get nodes</code><div class="xm">Xem thông tin node</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/2</span><button type="button">Chép</button></div><pre><code>NAME   STATUS     ROLES           AGE   VERSION
+cp-1   NotReady   control-plane   1m    v1.37.x</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/2</span><button type="button">Chép</button></div><pre><code>kubectl -n kube-system get pods -l tier=control-plane --no-headers</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n kube-system get pods -l tier=control-plane --no-headers</code><div class="xm">Xem thông tin pod</div><dl><dt><code>-n kube-system</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-l tier=control-plane</code></dt><dd>Chỉ lấy tài nguyên có nhãn này</dd><dt><code>--no-headers</code></dt><dd>Bỏ dòng tiêu đề, tiện để lọc hoặc đếm</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/2</span><button type="button">Chép</button></div><pre><code>etcd-cp-1                      1/1   Running
+kube-apiserver-cp-1            1/1   Running
+kube-controller-manager-cp-1   1/1   Running
+kube-scheduler-cp-1            1/1   Running</code></pre></div></div><p><strong>Đạt khi:</strong> Có 4 pod control plane <code>Running</code>. <code>NotReady</code> là <strong>đúng</strong> ở bước này.</p><p><strong>Nếu chưa đạt:</strong> Xem <code>sudo journalctl -u kubelet -n 50</code> trên <code>cp-1</code>. Làm lại từ đầu bằng <code>sudo kubeadm reset -f</code>.</p></div></section><section id="s4"><h2><input type="checkbox" data-id="s4" aria-label="Đánh dấu xong bước 4">Bước 4. Cài mạng pod Calico</h2><div class="note why"><b class="t">CNI là gì</b><p>Kubernetes không tự cung cấp mạng giữa các pod. CNI cấp IP cho pod và định tuyến giữa các node. Dải <code>10.244.0.0/16</code> phải khớp với <code>podSubnet</code> ở bước trước.</p></div><details class="file"><summary>Tạo file <code>deploy/cluster/calico.yaml</code> (19 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/cluster
+cat &gt; deploy/cluster/calico.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: operator.tigera.io/v1
+kind: Installation
+metadata:
+  name: default
+spec:
+  calicoNetwork:
+    ipPools:
+      - name: default-ipv4-ippool
+        cidr: 10.244.0.0/16
+        blockSize: 26
+        encapsulation: VXLANCrossSubnet
+        natOutgoing: Enabled
+        nodeSelector: all()
+---
+apiVersion: operator.tigera.io/v1
+kind: APIServer
+metadata:
+  name: default
+spec: {}
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/operator-crds.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/tigera-operator.yaml
+kubectl -n tigera-operator rollout status deploy/tigera-operator --timeout=180s
+kubectl apply -f deploy/cluster/calico.yaml
+watch kubectl get tigerastatus</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (5)</summary><ol class="xl"><li><code class="xc">kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/operator-crds.yaml</code><div class="xm">Tạo tài nguyên từ file YAML</div><dl><dt><code>-f https://raw.githubusercontent.com/projectcalico/calico…</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/tigera-operator.yaml</code><div class="xm">Tạo tài nguyên từ file YAML</div><dl><dt><code>-f https://raw.githubusercontent.com/projectcalico/calico…</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl -n tigera-operator rollout status deploy/tigera-operator --timeout=180s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n tigera-operator</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=180s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">kubectl apply -f deploy/cluster/calico.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/cluster/calico.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">watch kubectl get tigerastatus</code><div class="xm">Chạy lại lệnh sau mỗi 2 giây để theo dõi, nhấn Ctrl+C để thoát</div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">kubectl get tigerastatus</code><div class="xm">Xem thông tin trạng thái Calico</div></li></ul></li></ol></details><div class="note done"><b class="t">Định nghĩa hoàn thành bước 4</b><p><strong>Đầu ra:</strong> Mạng pod hoạt động, <code>cp-1</code> chuyển sang Ready.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/3</span><button type="button">Chép</button></div><pre><code>kubectl get tigerastatus</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl get tigerastatus</code><div class="xm">Xem thông tin trạng thái Calico</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/3</span><button type="button">Chép</button></div><pre><code>NAME        AVAILABLE   PROGRESSING   DEGRADED
+calico      True        False         False
+apiserver   True        False         False</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/3</span><button type="button">Chép</button></div><pre><code>kubectl get nodes</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl get nodes</code><div class="xm">Xem thông tin node</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/3</span><button type="button">Chép</button></div><pre><code>NAME   STATUS   ROLES           AGE   VERSION
+cp-1   Ready    control-plane   ...   v1.37.x</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/3</span><button type="button">Chép</button></div><pre><code>kubectl -n kube-system get pods -l k8s-app=kube-dns --no-headers</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n kube-system get pods -l k8s-app=kube-dns --no-headers</code><div class="xm">Xem thông tin pod</div><dl><dt><code>-n kube-system</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-l k8s-app=kube-dns</code></dt><dd>Chỉ lấy tài nguyên có nhãn này</dd><dt><code>--no-headers</code></dt><dd>Bỏ dòng tiêu đề, tiện để lọc hoặc đếm</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/3</span><button type="button">Chép</button></div><pre><code>coredns-...   1/1   Running
+coredns-...   1/1   Running</code></pre></div></div><p><strong>Đạt khi:</strong> <code>calico</code> có <code>AVAILABLE=True</code>, node <code>Ready</code>, CoreDNS <code>Running</code>.</p><p><strong>Nếu chưa đạt:</strong> <code>kubectl describe tigerastatus calico</code>. Kiểm tra <code>podSubnet</code> khớp <code>10.244.0.0/16</code>.</p></div></section><section id="s5"><h2><input type="checkbox" data-id="s5" aria-label="Đánh dấu xong bước 5">Bước 5. Thêm worker và gắn nhãn node</h2><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code># Lấy lệnh &quot;kubeadm join ...&quot; (kèm token mới) từ control plane
+JOIN=$(ssh cp-1 &#x27;sudo kubeadm token create --print-join-command&#x27;)
+
+# Chạy lệnh join trên từng worker
+for h in worker-1 worker-2; do
+  ssh -t &quot;$h&quot; &quot;sudo $JOIN&quot;
+done
+
+# Gắn nhãn vai trò cho node
+kubectl label node worker-1 aiswatch/role=compute --overwrite
+kubectl label node worker-2 aiswatch/role=storage --overwrite
+kubectl get nodes -L aiswatch/role -o wide</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (7)</summary><ol class="xl"><li><code class="xc">JOIN=$(ssh cp-1 &#x27;sudo kubeadm token create --print-join-command&#x27;)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>JOIN</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">ssh cp-1 &#x27;sudo kubeadm token create --print-join-command&#x27;</code><div class="xm">Kết nối tới <code>cp-1</code> và chạy lệnh ở đó</div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">sudo kubeadm token create --print-join-command</code><div class="xm">Tạo token và in lệnh join</div><dl><dt><code>sudo</code></dt><dd>Chạy với quyền quản trị (root)</dd></dl></li></ul></li></ul></li><li><code class="xc">for h in worker-1 worker-2</code><div class="xm">Lặp biến <code>h</code> lần lượt qua: worker-1, worker-2</div></li><li><code class="xc">ssh -t &quot;$h&quot; &quot;sudo $JOIN&quot;</code><div class="xm">Kết nối tới <code>$h</code> và chạy lệnh ở đó</div><dl><dt><code>-t</code></dt><dd>Cấp terminal cho lệnh từ xa</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">sudo $JOIN</code><div class="xm">Chạy lệnh join đã lưu trong biến để đưa worker vào cụm</div><dl><dt><code>sudo</code></dt><dd>Chạy với quyền quản trị (root)</dd></dl></li></ul></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li><li><code class="xc">kubectl label node worker-1 aiswatch/role=compute --overwrite</code><div class="xm">Gắn nhãn cho node</div><dl><dt><code>--overwrite</code></dt><dd>Cho phép ghi đè nhãn đã có</dd></dl></li><li><code class="xc">kubectl label node worker-2 aiswatch/role=storage --overwrite</code><div class="xm">Gắn nhãn cho node</div><dl><dt><code>--overwrite</code></dt><dd>Cho phép ghi đè nhãn đã có</dd></dl></li><li><code class="xc">kubectl get nodes -L aiswatch/role -o wide</code><div class="xm">Xem thông tin node</div><dl><dt><code>-L aiswatch/role</code></dt><dd>Thêm cột hiển thị giá trị của nhãn</dd><dt><code>-o wide</code></dt><dd>Chọn định dạng output</dd></dl></li></ol></details><div class="note why"><b class="t">Vì sao gắn nhãn</b><p>Dịch vụ lưu dữ liệu dùng volume <code>local-path</code>, tức ổ đĩa của một node cụ thể. <code>nodeSelector</code> giữ chúng luôn ở <code>worker-2</code>.</p></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 5</b><p><strong>Đầu ra:</strong> Cụm có 3 node và nhãn vai trò.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra</span><button type="button">Chép</button></div><pre><code>kubectl get nodes -L aiswatch/role</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl get nodes -L aiswatch/role</code><div class="xm">Xem thông tin node</div><dl><dt><code>-L aiswatch/role</code></dt><dd>Thêm cột hiển thị giá trị của nhãn</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng</span><button type="button">Chép</button></div><pre><code>NAME       STATUS   ROLES           VERSION   ROLE
+cp-1       Ready    control-plane   v1.37.x
+worker-1   Ready    &lt;none&gt;          v1.37.x   compute
+worker-2   Ready    &lt;none&gt;          v1.37.x   storage</code></pre></div></div><p><strong>Đạt khi:</strong> Cả 3 node <code>Ready</code>, nhãn đúng như trên.</p><p><strong>Nếu chưa đạt:</strong> Worker <code>NotReady</code>: xem <code>journalctl -u kubelet</code> trên node đó. Token hết hạn thì tạo lại lệnh join.</p></div></section><section id="s6"><h2><input type="checkbox" data-id="s6" aria-label="Đánh dấu xong bước 6">Bước 6. Cài Helm, storage, metrics, MetalLB và Traefik</h2><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code># Cài Helm: tải, kiểm tra checksum, giải nén, chép vào /usr/local/bin
+curl -fsSL https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz -o /tmp/helm.tgz
+SUM=$(curl -fsSL https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz.sha256sum | cut -d&#x27; &#x27; -f1)
+echo &quot;$SUM  /tmp/helm.tgz&quot; | sha256sum -c -
+tar -xzf /tmp/helm.tgz -C /tmp linux-amd64/helm
+sudo install -m 755 /tmp/linux-amd64/helm /usr/local/bin/helm
+helm version --short
+
+# local-path: cấp volume từ đĩa của node; đặt làm StorageClass mặc định
+kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.37/deploy/local-path-storage.yaml
+kubectl patch storageclass local-path \
+  -p &#x27;{&quot;metadata&quot;:{&quot;annotations&quot;:{&quot;storageclass.kubernetes.io/is-default-class&quot;:&quot;true&quot;}}}&#x27;
+
+# metrics-server: số liệu CPU/RAM cho &quot;kubectl top&quot;
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.1/components.yaml
+kubectl -n kube-system patch deploy metrics-server --type=json \
+  -p &#x27;[{&quot;op&quot;:&quot;add&quot;,&quot;path&quot;:&quot;/spec/template/spec/containers/0/args/-&quot;,&quot;value&quot;:&quot;--kubelet-insecure-tls&quot;}]&#x27;
+
+# MetalLB: cấp IP cho Service kiểu LoadBalancer
+kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.16.2/config/manifests/metallb-native.yaml
+kubectl -n metallb-system rollout status deploy/controller --timeout=180s</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (12)</summary><ol class="xl"><li><code class="xc">curl -fsSL https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz -o /tmp/helm.tgz</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-f</code></dt><dd>Báo lỗi khi HTTP trả mã 4xx/5xx</dd><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>-S</code></dt><dd>Vẫn hiện lỗi khi đang im lặng</dd><dt><code>-L</code></dt><dd>Tự đi theo chuyển hướng</dd><dt><code>-o /tmp/helm.tgz</code></dt><dd>Ghi nội dung vào file này</dd></dl></li><li><code class="xc">SUM=$(curl -fsSL https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz.sha256sum | cut -d&#x27; &#x27; -f1)</code><div class="xm">Tải file mã băm của Helm, chỉ giữ phần mã băm và lưu vào biến <code>SUM</code></div><dl><dt><code>cut -d&#x27; &#x27; -f1</code></dt><dd>Cắt theo dấu cách, lấy cột thứ nhất</dd></dl></li><li><code class="xc">echo &quot;$SUM  /tmp/helm.tgz&quot; | sha256sum -c -</code><div class="xm">So mã băm của file đã tải với mã chuẩn; khác nhau thì báo lỗi</div><dl><dt><code>&quot;$SUM  file&quot;</code></dt><dd>Dòng theo định dạng của sha256sum: mã băm, 2 dấu cách, tên file</dd><dt><code>-c -</code></dt><dd>Kiểm tra (check) theo danh sách đọc từ stdin</dd></dl></li><li><code class="xc">tar -xzf /tmp/helm.tgz -C /tmp linux-amd64/helm</code><div class="xm">Giải nén file</div><dl><dt><code>-x</code></dt><dd>Giải nén</dd><dt><code>-z</code></dt><dd>Định dạng gzip</dd><dt><code>-f /tmp/helm.tgz</code></dt><dd>File nén</dd><dt><code>-C /tmp</code></dt><dd>Giải nén vào thư mục này</dd></dl></li><li><code class="xc">sudo install -m 755 /tmp/linux-amd64/helm /usr/local/bin/helm</code><div class="xm">Sao chép file và đặt quyền trong một bước</div><dl><dt><code>-m 755</code></dt><dd>Đặt quyền file</dd><dt><code>sudo</code></dt><dd>Chạy với quyền quản trị (root)</dd></dl></li><li><code class="xc">helm version --short</code><div class="xm">In phiên bản Helm</div><dl><dt><code>--short</code></dt><dd>Chỉ in phiên bản ngắn gọn</dd></dl></li><li><code class="xc">kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.37/deploy/local-path-storage.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f https://raw.githubusercontent.com/rancher/local-path-p…</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl patch storageclass local-path -p &#x27;{&quot;metadata&quot;:{&quot;annotations&quot;:{&quot;storageclass.kubernetes.io/is-default-class&quot;:&quot;true&quot;}}}&#x27;</code><div class="xm">Sửa một phần storageclass đang chạy</div><dl><dt><code>-p &#x27;{&quot;metadata&quot;:{&quot;annotations&quot;:{&quot;storageclass.kubernetes.…</code></dt><dd>Nội dung bản vá dạng JSON</dd></dl></li><li><code class="xc">kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.1/components.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f https://github.com/kubernetes-sigs/metrics-server/rele…</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl -n kube-system patch deploy metrics-server --type=json -p &#x27;[{&quot;op&quot;:&quot;add&quot;,&quot;path&quot;:&quot;/spec/template/spec/containers/0/args/-…</code><div class="xm">Sửa một phần Deployment đang chạy</div><dl><dt><code>-n kube-system</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--type=json</code></dt><dd>Kiểu bản vá: <code>merge</code> hoặc <code>json</code></dd><dt><code>-p &#x27;[{&quot;op&quot;:&quot;add&quot;,&quot;path&quot;:&quot;/spec/template/spec/containers/0…</code></dt><dd>Nội dung bản vá dạng JSON</dd></dl></li><li><code class="xc">kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.16.2/config/manifests/metallb-native.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f https://raw.githubusercontent.com/metallb/metallb/v0.1…</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl -n metallb-system rollout status deploy/controller --timeout=180s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n metallb-system</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=180s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li></ol></details><details class="file"><summary>Tạo file <code>deploy/cluster/metallb-pool.yaml</code> (16 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/cluster
+cat &gt; deploy/cluster/metallb-pool.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: lab-pool
+  namespace: metallb-system
+spec:
+  addresses:
+    - 10.10.0.200-10.10.0.210
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: lab-l2
+  namespace: metallb-system
+spec:
+  ipAddressPools: [lab-pool]
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl apply -f deploy/cluster/metallb-pool.yaml
+helm repo add traefik https://traefik.github.io/charts
+helm repo update
+helm upgrade --install traefik traefik/traefik --version 42.4.1 -n traefik --create-namespace
+kubectl -n traefik get svc traefik</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (5)</summary><ol class="xl"><li><code class="xc">kubectl apply -f deploy/cluster/metallb-pool.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/cluster/metallb-pool.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">helm repo add traefik https://traefik.github.io/charts</code><div class="xm">Thêm kho chart Helm</div></li><li><code class="xc">helm repo update</code><div class="xm">Cập nhật danh sách chart mới nhất</div></li><li><code class="xc">helm upgrade --install traefik traefik/traefik --version 42.4.1 -n traefik --create-namespace</code><div class="xm">Cài mới hoặc nâng cấp release</div><dl><dt><code>--install</code></dt><dd>Nếu chưa có release thì cài mới</dd><dt><code>--version 42.4.1</code></dt><dd>Ghim đúng phiên bản chart</dd><dt><code>-n traefik</code></dt><dd>Namespace cài đặt</dd><dt><code>--create-namespace</code></dt><dd>Tự tạo namespace nếu chưa có</dd></dl></li><li><code class="xc">kubectl -n traefik get svc traefik</code><div class="xm">Xem thông tin Service</div><dl><dt><code>-n traefik</code></dt><dd>Làm việc trong namespace này</dd></dl></li></ol></details><div class="note why"><b class="t">Mỗi thành phần làm gì</b><p><code>local-path</code> tạo volume trên đĩa node. <code>metrics-server</code> cung cấp <code>kubectl top</code>. MetalLB cấp IP cho Service <code>LoadBalancer</code> khi không có cloud. Traefik nhận HTTP từ ngoài và chuyển vào đúng Service.</p></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 6</b><p><strong>Đầu ra:</strong> StorageClass mặc định, metrics, IP LoadBalancer và Traefik đều sẵn sàng.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/4</span><button type="button">Chép</button></div><pre><code>kubectl get sc</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl get sc</code><div class="xm">Xem thông tin StorageClass</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/4</span><button type="button">Chép</button></div><pre><code>local-path (default)   rancher.io/local-path</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/4</span><button type="button">Chép</button></div><pre><code>kubectl top nodes</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl top nodes</code><div class="xm">Xem CPU và RAM đang dùng của từng node</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/4</span><button type="button">Chép</button></div><pre><code>cp-1       ...%   ...%
+worker-1   ...%   ...%
+worker-2   ...%   ...%</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/4</span><button type="button">Chép</button></div><pre><code>kubectl -n traefik get svc traefik</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n traefik get svc traefik</code><div class="xm">Xem thông tin Service</div><dl><dt><code>-n traefik</code></dt><dd>Làm việc trong namespace này</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/4</span><button type="button">Chép</button></div><pre><code>traefik   LoadBalancer   10.x.x.x   10.10.0.200   80:...,443:...</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 4/4</span><button type="button">Chép</button></div><pre><code>kubectl -n metallb-system get ipaddresspool</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n metallb-system get ipaddresspool</code><div class="xm">Xem thông tin dải IP của MetalLB</div><dl><dt><code>-n metallb-system</code></dt><dd>Làm việc trong namespace này</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 4/4</span><button type="button">Chép</button></div><pre><code>lab-pool</code></pre></div></div><p><strong>Đạt khi:</strong> Có <code>(default)</code>, <code>top</code> có 3 node, <code>EXTERNAL-IP</code> thuộc <code>10.10.0.200-210</code>.</p><p><strong>Nếu chưa đạt:</strong> <code>EXTERNAL-IP</code> cứ <code>&lt;pending&gt;</code> mãi: chạy <code>kubectl -n metallb-system get ipaddresspool</code>. Nếu báo <code>No resources found</code> nghĩa là bạn chưa tạo dải IP. Mở khối <em>Tạo file <code>deploy/cluster/metallb-pool.yaml</code></em> ở trên (khối này đang thu gọn), chạy nó trong thư mục <code>aiswatch/</code>, rồi <code>kubectl apply -f deploy/cluster/metallb-pool.yaml</code>. Vài giây sau Traefik sẽ nhận IP <code>10.10.0.200</code>. Nếu đã có <code>lab-pool</code> mà vẫn <code>&lt;pending&gt;</code>: <code>kubectl -n metallb-system get pods</code> phải có <code>controller</code> và 3 <code>speaker</code> ở trạng thái <code>Running</code>, xem thêm bằng <code>kubectl -n metallb-system logs deploy/controller</code>.</p></div></section><section id="s7"><h2><input type="checkbox" data-id="s7" aria-label="Đánh dấu xong bước 7">Bước 7. Dựng registry nội bộ</h2><details class="file"><summary>Tạo file <code>deploy/cluster/registry.yaml</code> (58 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/cluster
+cat &gt; deploy/cluster/registry.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: registry
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: registry-data
+  namespace: registry
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 15Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: registry
+  namespace: registry
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: registry}
+  template:
+    metadata:
+      labels: {app: registry}
+    spec:
+      nodeSelector:
+        aiswatch/role: storage
+      containers:
+        - name: registry
+          image: registry:3
+          ports:
+            - containerPort: 5000
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/registry
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: registry-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: registry
+  namespace: registry
+spec:
+  type: NodePort
+  selector: {app: registry}
+  ports:
+    - port: 5000
+      targetPort: 5000
+      nodePort: 30500
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl apply -f deploy/cluster/registry.yaml
+kubectl -n registry rollout status deploy/registry --timeout=180s
+ssh -fNL 5000:10.10.0.10:30500 cp-1
+curl http://localhost:5000/v2/</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (4)</summary><ol class="xl"><li><code class="xc">kubectl apply -f deploy/cluster/registry.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/cluster/registry.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl -n registry rollout status deploy/registry --timeout=180s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n registry</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=180s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">ssh -fNL 5000:10.10.0.10:30500 cp-1</code><div class="xm">Mở tunnel SSH qua <code>cp-1</code></div><dl><dt><code>-f</code></dt><dd>Chạy nền sau khi kết nối</dd><dt><code>-N</code></dt><dd>Không chạy lệnh từ xa, chỉ giữ kết nối</dd><dt><code>-L 5000:10.10.0.10:30500</code></dt><dd>Chuyển tiếp cổng: <code>cổng-máy-này:đích:cổng-đích</code></dd></dl></li><li><code class="xc">curl http://localhost:5000/v2/</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div></li></ol></details><div class="note why"><b class="t">Vì sao dùng SSH tunnel</b><p>Docker cho phép push HTTP tới <code>localhost</code>. Tunnel giúp không phải sửa cấu hình và khởi động lại Docker trên laptop. Các node pull cùng registry qua <code>10.10.0.10:30500</code>.</p></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 7</b><p><strong>Đầu ra:</strong> Registry chạy trong cụm, máy làm việc truy cập được qua tunnel.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/3</span><button type="button">Chép</button></div><pre><code>kubectl -n registry get pods --no-headers</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n registry get pods --no-headers</code><div class="xm">Xem thông tin pod</div><dl><dt><code>-n registry</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--no-headers</code></dt><dd>Bỏ dòng tiêu đề, tiện để lọc hoặc đếm</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/3</span><button type="button">Chép</button></div><pre><code>registry-...   1/1   Running</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/3</span><button type="button">Chép</button></div><pre><code>kubectl -n registry get pvc registry-data --no-headers</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n registry get pvc registry-data --no-headers</code><div class="xm">Xem thông tin volume (PVC)</div><dl><dt><code>-n registry</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--no-headers</code></dt><dd>Bỏ dòng tiêu đề, tiện để lọc hoặc đếm</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/3</span><button type="button">Chép</button></div><pre><code>registry-data   Bound   ...   15Gi</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/3</span><button type="button">Chép</button></div><pre><code>curl -s -w &#x27; HTTP %{http_code}\n&#x27; http://localhost:5000/v2/</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">curl -s -w &#x27; HTTP %{http_code}\n&#x27; http://localhost:5000/v2/</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>-w &#x27; HTTP %{http_code}\n&#x27;</code></dt><dd>In thêm thông tin theo mẫu; <code>%{http_code}</code> là mã HTTP</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/3</span><button type="button">Chép</button></div><pre><code>{} HTTP 200</code></pre></div></div><p><strong>Đạt khi:</strong> Pod <code>Running</code>, PVC <code>Bound</code>, API trả <code>HTTP 200</code>.</p><p><strong>Nếu chưa đạt:</strong> <code>Connection refused</code>: mở lại tunnel <code>ssh -fNL 5000:10.10.0.10:30500 cp-1</code>.</p></div></section><section id="s8"><h2><input type="checkbox" data-id="s8" aria-label="Đánh dấu xong bước 8">Bước 8. Viết module storage và build image</h2><p>Image sau khi build khoảng <strong>5,4 GB</strong>. Sau khi push lên registry, xoá bản trên laptop để tiết kiệm đĩa.</p><details class="file"><summary>Tạo file <code>.dockerignore</code> (5 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>cat &gt; .dockerignore &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+.venv
+config.env
+__pycache__
+*.pyc
+docs
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>requirements-k8s.txt</code> (5 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>cat &gt; requirements-k8s.txt &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+boto3==1.42.0
+pymongo==4.20.1
+confluent-kafka==2.16.2
+great_expectations==1.25.0
+prometheus-client==0.23.1
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>Dockerfile</code> (16 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>cat &gt; Dockerfile &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+# bookworm vẫn có OpenJDK 17; bản Debian mới hơn không còn gói này.
+FROM python:3.12-slim-bookworm
+RUN apt-get update \
+ &amp;&amp; apt-get install -y --no-install-recommends openjdk-17-jre-headless procps curl \
+ &amp;&amp; rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/aiswatch
+COPY requirements.txt requirements-k8s.txt ./
+# run.sh và serve.sh gọi .venv/bin/python nên image cũng dùng đúng đường dẫn này.
+RUN python -m venv .venv \
+ &amp;&amp; .venv/bin/pip install --no-cache-dir -r requirements.txt -r requirements-k8s.txt
+COPY . .
+RUN useradd -u 10001 -m aiswatch &amp;&amp; mkdir -p /data &amp;&amp; chown -R aiswatch /data /opt/aiswatch
+USER 10001
+ENV PYTHONPATH=/opt/aiswatch:/opt/aiswatch/shims AISWATCH_DATA=/data PYTHONUNBUFFERED=1
+ENV PATH=/opt/aiswatch/.venv/bin:$PATH
+CMD [&quot;python&quot;, &quot;-c&quot;, &quot;print(&#x27;aiswatch image&#x27;)&quot;]
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>aiswatch/storage.py</code> (125 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p aiswatch
+cat &gt; aiswatch/storage.py &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+&quot;&quot;&quot;Đồng bộ giữa kho S3 (SeaweedFS) và đĩa tạm của pod.
+
+Code ETL dùng pathlib trên đĩa cục bộ. Thay vì sửa khoảng 70 chỗ, mỗi bước: pull -&gt; chạy -&gt; push.
+    python -m aiswatch.storage pull data/app/ web/
+    python -m aiswatch.storage push data/app/
+    python -m aiswatch.storage rm data/tmp/2026-03-31.zip
+    python -m aiswatch.storage watch 60 data/app/ data/predict_all.parquet web/
+&quot;&quot;&quot;
+import os, sys, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import boto3
+from botocore.config import Config
+from botocore.exceptions import ClientError
+
+ROOT = Path(os.environ.get(&#x27;AISWATCH_DATA&#x27;, &#x27;/data&#x27;)).resolve()
+BUCKET = os.environ.get(&#x27;S3_BUCKET&#x27;, &#x27;aiswatch&#x27;)
+
+
+def client():
+    return boto3.client(&#x27;s3&#x27;, endpoint_url=os.environ[&#x27;S3_ENDPOINT&#x27;],
+                        aws_access_key_id=os.environ[&#x27;S3_ACCESS_KEY&#x27;], aws_secret_access_key=os.environ[&#x27;S3_SECRET_KEY&#x27;],
+                        region_name=&#x27;us-east-1&#x27;,
+                        config=Config(s3={&#x27;addressing_style&#x27;: &#x27;path&#x27;}, retries={&#x27;max_attempts&#x27;: 5, &#x27;mode&#x27;: &#x27;standard&#x27;},
+                                      request_checksum_calculation=&#x27;when_required&#x27;, response_checksum_validation=&#x27;when_required&#x27;))
+
+
+def ensure_bucket():
+    s3 = client()
+    try:
+        s3.head_bucket(Bucket=BUCKET)
+    except ClientError:
+        s3.create_bucket(Bucket=BUCKET)
+
+
+def objects(prefix, s3=None):
+    s3 = s3 or client()
+    for page in s3.get_paginator(&#x27;list_objects_v2&#x27;).paginate(Bucket=BUCKET, Prefix=prefix):
+        yield from page.get(&#x27;Contents&#x27;, [])
+
+
+def exists(key):
+    return any(o[&#x27;Key&#x27;] == key for o in objects(key))
+
+
+def _pull_one(s3, o):
+    path = ROOT/o[&#x27;Key&#x27;]
+    stamp = o[&#x27;LastModified&#x27;].timestamp()
+    if path.exists() and path.stat().st_size == o[&#x27;Size&#x27;] and path.stat().st_mtime &gt;= stamp:
+        return 0
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f&#x27;.{path.name}.{os.getpid()}.part&#x27;)
+    s3.download_file(BUCKET, o[&#x27;Key&#x27;], str(tmp))
+    os.utime(tmp, (stamp, stamp))
+    tmp.replace(path)
+    return 1
+
+
+def pull(*prefixes):
+    s3 = client()
+    items = [o for p in prefixes for o in objects(p, s3) if not o[&#x27;Key&#x27;].endswith(&#x27;/&#x27;)]
+    with ThreadPoolExecutor(8) as pool:
+        return sum(pool.map(lambda o: _pull_one(s3, o), items))
+
+
+def _local(prefix):
+    path = ROOT/prefix
+    if path.is_file():
+        return [path]
+    return [p for p in path.rglob(&#x27;*&#x27;) if p.is_file() and not p.name.endswith((&#x27;.crc&#x27;, &#x27;.part&#x27;))] if path.exists() else []
+
+
+def push(*prefixes):
+    s3 = client()
+    remote = {o[&#x27;Key&#x27;]: o for p in prefixes for o in objects(p, s3)}
+
+    def one(path):
+        key = path.relative_to(ROOT).as_posix()
+        old = remote.get(key)
+        if old and old[&#x27;Size&#x27;] == path.stat().st_size and old[&#x27;LastModified&#x27;].timestamp() &gt;= path.stat().st_mtime:
+            return 0
+        s3.upload_file(str(path), BUCKET, key)
+        return 1
+    files = [f for p in prefixes for f in _local(p)]
+    with ThreadPoolExecutor(8) as pool:
+        return sum(pool.map(one, files))
+
+
+def rm(*prefixes):
+    s3 = client()
+    n = 0
+    for p in prefixes:
+        keys = [{&#x27;Key&#x27;: o[&#x27;Key&#x27;]} for o in objects(p, s3)]
+        for i in range(0, len(keys), 1000):
+            s3.delete_objects(Bucket=BUCKET, Delete={&#x27;Objects&#x27;: keys[i:i+1000]})
+            n += len(keys[i:i+1000])
+    return n
+
+
+def main():
+    cmd, *args = sys.argv[1:]
+    if cmd == &#x27;init&#x27;:
+        ensure_bucket()
+        print(&#x27;bucket sẵn sàng:&#x27;, BUCKET)
+    elif cmd == &#x27;pull&#x27;:
+        print(&#x27;đã tải&#x27;, pull(*args), &#x27;file&#x27;)
+    elif cmd == &#x27;push&#x27;:
+        print(&#x27;đã đẩy&#x27;, push(*args), &#x27;file&#x27;)
+    elif cmd == &#x27;rm&#x27;:
+        print(&#x27;đã xoá&#x27;, rm(*args), &#x27;file&#x27;)
+    elif cmd == &#x27;watch&#x27;:
+        every, *prefixes = args
+        while True:
+            try:
+                n = pull(*prefixes)
+                if n: print(&#x27;đồng bộ&#x27;, n, &#x27;file&#x27;, flush=True)
+            except Exception as exc:
+                print(&#x27;lỗi đồng bộ:&#x27;, type(exc).__name__, exc, flush=True)
+            time.sleep(int(every))
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>docker build -t localhost:5000/aiswatch:0.1.0 .
+docker run --rm localhost:5000/aiswatch:0.1.0 python -c &quot;import pyspark, xgboost, boto3; print(&#x27;image ok&#x27;)&quot;
+docker push localhost:5000/aiswatch:0.1.0
+curl -s http://localhost:5000/v2/aiswatch/tags/list
+docker rmi localhost:5000/aiswatch:0.1.0
+df -h /</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (6)</summary><ol class="xl"><li><code class="xc">docker build -t localhost:5000/aiswatch:0.1.0 .</code><div class="xm">Build image từ Dockerfile; dấu <code>.</code> là thư mục ngữ cảnh</div><dl><dt><code>-t localhost:5000/aiswatch:0.1.0</code></dt><dd>Đặt tên và tag cho image</dd></dl></li><li><code class="xc">docker run --rm localhost:5000/aiswatch:0.1.0 python -c &quot;import pyspark, xgboost, boto3; print(&#x27;image ok&#x27;)&quot;</code><div class="xm">Chạy một container từ image</div><dl><dt><code>--rm</code></dt><dd>Tự xoá container khi chạy xong</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">python -c &quot;import pyspark, xgboost, boto3; print(&#x27;image ok&#x27;)&quot;</code><div class="xm">Kiểm tra image có đủ thư viện Spark, XGBoost, boto3</div><dl><dt><code>-c &quot;...&quot;</code></dt><dd>Chạy đoạn Python viết ngay trong lệnh</dd></dl></li></ul></li><li><code class="xc">docker push localhost:5000/aiswatch:0.1.0</code><div class="xm">Đẩy image lên registry</div></li><li><code class="xc">curl -s http://localhost:5000/v2/aiswatch/tags/list</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd></dl></li><li><code class="xc">docker rmi localhost:5000/aiswatch:0.1.0</code><div class="xm">Xoá image khỏi laptop để tiết kiệm đĩa</div></li><li><code class="xc">df -h /</code><div class="xm">Xem dung lượng đĩa</div><dl><dt><code>-h</code></dt><dd>Hiện dung lượng dễ đọc (G, M)</dd></dl></li></ol></details><div class="note err"><b class="t">Lỗi hay gặp</b><p><code>Unable to locate package openjdk-17-jre-headless</code> nghĩa là base image không phải bookworm. Giữ đúng <code>python:3.12-slim-bookworm</code>.</p></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 8</b><p><strong>Đầu ra:</strong> Image <code>aiswatch:0.1.0</code> đã nằm trong registry và <strong>node trong cụm pull được</strong>.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/2</span><button type="button">Chép</button></div><pre><code>curl -s http://localhost:5000/v2/aiswatch/tags/list
+echo</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">curl -s http://localhost:5000/v2/aiswatch/tags/list</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd></dl></li><li><code class="xc">echo</code><div class="xm">In nội dung ra màn hình hoặc truyền sang lệnh sau</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/2</span><button type="button">Chép</button></div><pre><code>{&quot;name&quot;:&quot;aiswatch&quot;,&quot;tags&quot;:[&quot;0.1.0&quot;]}</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/2</span><button type="button">Chép</button></div><pre><code># Chạy thử image trong một pod tạm: in &quot;image ok&quot; rồi tự xoá pod
+kubectl run image-test \
+  --rm -i \
+  --restart=Never \
+  --pod-running-timeout=10m \
+  --image=10.10.0.10:30500/aiswatch:0.1.0 \
+  --command -- python -c &quot;import pyspark, xgboost, boto3; print(&#x27;image ok&#x27;)&quot;</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl run image-test --rm -i --restart=Never --pod-running-timeout=10m --image=10.10.0.10:30500/aiswatch:0.1.0 --command -- p…</code><div class="xm">Tạo nhanh một pod để thử</div><dl><dt><code>--rm</code></dt><dd>Tự xoá pod khi lệnh kết thúc</dd><dt><code>-i</code></dt><dd>Giữ stdin mở để truyền dữ liệu hoặc xem output</dd><dt><code>--restart=Never</code></dt><dd><code>Never</code>: pod chạy một lần, không khởi động lại</dd><dt><code>--pod-running-timeout=10m</code></dt><dd>Thời gian chờ pod khởi động, gồm cả kéo image</dd><dt><code>--image=10.10.0.10:30500/aiswatch:0.1.0</code></dt><dd>Image của container</dd><dt><code>--command</code></dt><dd>Coi phần sau <code>--</code> là lệnh cần chạy</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">python -c &quot;import pyspark, xgboost, boto3; print(&#x27;image ok&#x27;)&quot;</code><div class="xm">Kiểm tra image có đủ thư viện Spark, XGBoost, boto3</div><dl><dt><code>-c &quot;...&quot;</code></dt><dd>Chạy đoạn Python viết ngay trong lệnh</dd></dl></li></ul></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/2</span><button type="button">Chép</button></div><pre><code>image ok
+pod &quot;image-test&quot; deleted</code></pre></div></div><p><strong>Đạt khi:</strong> Có tag <code>0.1.0</code> và pod in <code>image ok</code>.</p><p><strong>Nếu chưa đạt:</strong> <code>ImagePullBackOff</code>: kiểm tra <code>/etc/containerd/certs.d/10.10.0.10:30500/hosts.toml</code> trên worker.</p></div></section><section id="s9"><h2><input type="checkbox" data-id="s9" aria-label="Đánh dấu xong bước 9">Bước 9. Tạo namespace và Secret</h2><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>(umask 077; cat &gt; ~/aiswatch-secrets.env &lt;&lt;EOF
+S3_ACCESS_KEY=$(openssl rand -hex 12)
+S3_SECRET_KEY=$(openssl rand -hex 24)
+WEB_PASSWORD=$(openssl rand -hex 10)
+GRAFANA_PASSWORD=$(openssl rand -hex 10)
+EOF
+)
+source ~/aiswatch-secrets.env</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (4)</summary><ol class="xl"><li><code class="xc">(umask 077</code><div class="xm">Đặt quyền mặc định: file mới chỉ chủ sở hữu đọc được</div><div class="xop"><code>;</code> Chạy lệnh sau dù lệnh này ra sao</div></li><li><code class="xc">cat &gt; ~/aiswatch-secrets.env &lt;&lt;EOF</code><div class="xm">Ghi nội dung heredoc vào file</div><dl><dt><code>&lt;&lt;</code></dt><dd>Heredoc: các dòng tiếp theo tới từ kết thúc là nội dung đầu vào</dd><dt><code>&gt;</code></dt><dd>Ghi output vào file, thay thế nội dung cũ</dd></dl></li><li><code class="xc">)</code><div class="xm">Kết thúc nhóm lệnh trong subshell</div></li><li><code class="xc">source ~/aiswatch-secrets.env</code><div class="xm">Nạp biến từ file vào terminal hiện tại</div></li></ol></details><details class="file"><summary>Tạo file <code>deploy/base/00-config.yaml</code> (24 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/base
+cat &gt; deploy/base/00-config.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aiswatch
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aiswatch-config
+  namespace: aiswatch
+data:
+  AISWATCH_DATA: /data
+  AISWATCH_MODE: demo
+  S3_ENDPOINT: http://seaweedfs:8333
+  S3_BUCKET: aiswatch
+  SPARK_CORES: &quot;2&quot;
+  SPARK_MEM: 3g
+  WATCH_K: &quot;30&quot;
+  BIND: 0.0.0.0
+  PORT_VIZ: &quot;8501&quot;
+  PORT_APP: &quot;8502&quot;
+  MONGO_DB: aiswatch
+  KAFKA_BOOTSTRAP: kafka:9092
+  PUSHGATEWAY_URL: http://pushgateway:9091
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl apply -f deploy/base/00-config.yaml
+source ~/aiswatch-secrets.env
+
+# Secret chứa khoá S3 cho các pod aiswatch
+kubectl -n aiswatch create secret generic aiswatch-secrets \
+  --from-literal=S3_ACCESS_KEY=&quot;$S3_ACCESS_KEY&quot; \
+  --from-literal=S3_SECRET_KEY=&quot;$S3_SECRET_KEY&quot; \
+  --dry-run=client -o yaml \
+  | kubectl apply -f -
+
+# File cấu hình người dùng S3 của SeaweedFS (JSON), điền khoá từ biến môi trường
+S3JSON=$(cat &lt;&lt;EOF
+{&quot;identities&quot;: [{
+  &quot;name&quot;: &quot;aiswatch&quot;,
+  &quot;credentials&quot;: [{&quot;accessKey&quot;: &quot;$S3_ACCESS_KEY&quot;, &quot;secretKey&quot;: &quot;$S3_SECRET_KEY&quot;}],
+  &quot;actions&quot;: [&quot;Admin&quot;, &quot;Read&quot;, &quot;Write&quot;, &quot;List&quot;, &quot;Tagging&quot;]
+}]}
+EOF
+)
+kubectl -n aiswatch create secret generic seaweedfs-s3 \
+  --from-literal=s3.json=&quot;$S3JSON&quot; \
+  --dry-run=client -o yaml \
+  | kubectl apply -f -
+
+# Mật khẩu basic auth cho Ingress (mã hoá bằng openssl)
+kubectl -n aiswatch create secret generic web-basic-auth \
+  --from-literal=users=&quot;admin:$(openssl passwd -apr1 &quot;$WEB_PASSWORD&quot;)&quot; \
+  --dry-run=client -o yaml \
+  | kubectl apply -f -
+
+# Namespace và mật khẩu admin cho Grafana
+kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
+kubectl -n monitoring create secret generic grafana-admin \
+  --from-literal=admin-user=admin \
+  --from-literal=admin-password=&quot;$GRAFANA_PASSWORD&quot; \
+  --dry-run=client -o yaml \
+  | kubectl apply -f -</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (13)</summary><ol class="xl"><li><code class="xc">kubectl apply -f deploy/base/00-config.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/base/00-config.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">source ~/aiswatch-secrets.env</code><div class="xm">Nạp biến từ file vào terminal hiện tại</div></li><li><code class="xc">kubectl -n aiswatch create secret generic aiswatch-secrets --from-literal=S3_ACCESS_KEY=&quot;$S3_ACCESS_KEY&quot; --from-literal=S3_SECR…</code><div class="xm">Tạo Secret</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--from-literal=S3_ACCESS_KEY=&quot;$S3_ACCESS_KEY&quot;</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd><dt><code>--from-literal=S3_SECRET_KEY=&quot;$S3_SECRET_KEY&quot;</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd><dt><code>--dry-run=client</code></dt><dd>Chỉ dựng YAML ở máy, chưa gửi lên cụm</dd><dt><code>-o yaml</code></dt><dd>Chọn định dạng output</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">kubectl apply -f -</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f -</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">S3JSON=$(cat &lt;&lt;EOF … EOF
+)</code><div class="xm">Ghi đoạn JSON ở giữa vào biến <code>S3JSON</code>; <code>$S3_ACCESS_KEY</code>, <code>$S3_SECRET_KEY</code> được thay bằng giá trị thật</div><dl><dt><code>&lt;&lt;EOF</code></dt><dd>Heredoc không có nháy nên shell vẫn thay biến</dd><dt><code>$( … )</code></dt><dd>Lấy toàn bộ output của lệnh bên trong làm giá trị biến</dd></dl></li><li><code class="xc">kubectl -n aiswatch create secret generic seaweedfs-s3 --from-literal=s3.json=&quot;$S3JSON&quot; --dry-run=client -o yaml</code><div class="xm">Tạo Secret</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--from-literal=s3.json=&quot;$S3JSON&quot;</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd><dt><code>--dry-run=client</code></dt><dd>Chỉ dựng YAML ở máy, chưa gửi lên cụm</dd><dt><code>-o yaml</code></dt><dd>Chọn định dạng output</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">kubectl apply -f -</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f -</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl -n aiswatch create secret generic web-basic-auth --from-literal=users=&quot;admin:$(openssl passwd -apr1 &quot;$WEB_PASSWORD&quot;)&quot; -…</code><div class="xm">Tạo Secret</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--from-literal=users=&quot;admin:$(openssl passwd -apr1 &quot;$WEB_…</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd><dt><code>--dry-run=client</code></dt><dd>Chỉ dựng YAML ở máy, chưa gửi lên cụm</dd><dt><code>-o yaml</code></dt><dd>Chọn định dạng output</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">kubectl apply -f -</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f -</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl create namespace monitoring --dry-run=client -o yaml</code><div class="xm">Tạo namespace</div><dl><dt><code>--dry-run=client</code></dt><dd>Chỉ dựng YAML ở máy, chưa gửi lên cụm</dd><dt><code>-o yaml</code></dt><dd>Chọn định dạng output</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">kubectl apply -f -</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f -</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl -n monitoring create secret generic grafana-admin --from-literal=admin-user=admin --from-literal=admin-password=&quot;$GRAFA…</code><div class="xm">Tạo Secret</div><dl><dt><code>-n monitoring</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--from-literal=admin-user=admin</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd><dt><code>--from-literal=admin-password=&quot;$GRAFANA_PASSWORD&quot;</code></dt><dd>Thêm một cặp khoá=giá trị vào Secret</dd><dt><code>--dry-run=client</code></dt><dd>Chỉ dựng YAML ở máy, chưa gửi lên cụm</dd><dt><code>-o yaml</code></dt><dd>Chọn định dạng output</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">kubectl apply -f -</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f -</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li></ol></details><div class="note warn"><b class="t">Giữ bí mật</b><p><code>~/aiswatch-secrets.env</code> chứa mật khẩu và nằm ngoài repo. Không commit vào git. <strong>Chỉ chạy khối tạo file này một lần</strong>: chạy lại sẽ sinh mật khẩu mới và lệch với Secret trong cụm.</p></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 9</b><p><strong>Đầu ra:</strong> Namespace, ConfigMap, 3 Secret ứng dụng và Secret Grafana; file mật khẩu chỉ chủ sở hữu đọc được.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/4</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch get configmap aiswatch-config -o name</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch get configmap aiswatch-config -o name</code><div class="xm">Xem thông tin ConfigMap</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-o name</code></dt><dd>Chọn định dạng output</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/4</span><button type="button">Chép</button></div><pre><code>configmap/aiswatch-config</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/4</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch get secret aiswatch-secrets seaweedfs-s3 web-basic-auth -o name</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch get secret aiswatch-secrets seaweedfs-s3 web-basic-auth -o name</code><div class="xm">Xem thông tin Secret</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-o name</code></dt><dd>Chọn định dạng output</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/4</span><button type="button">Chép</button></div><pre><code>secret/aiswatch-secrets
+secret/seaweedfs-s3
+secret/web-basic-auth</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/4</span><button type="button">Chép</button></div><pre><code>kubectl -n monitoring get secret grafana-admin -o name</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n monitoring get secret grafana-admin -o name</code><div class="xm">Xem thông tin Secret</div><dl><dt><code>-n monitoring</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-o name</code></dt><dd>Chọn định dạng output</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/4</span><button type="button">Chép</button></div><pre><code>secret/grafana-admin</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 4/4</span><button type="button">Chép</button></div><pre><code>stat -c &#x27;%a&#x27; ~/aiswatch-secrets.env</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">stat -c &#x27;%a&#x27; ~/aiswatch-secrets.env</code><div class="xm">Xem thông tin file</div><dl><dt><code>-c &#x27;%a&#x27;</code></dt><dd>Định dạng output; <code>%a</code> là quyền dạng số</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 4/4</span><button type="button">Chép</button></div><pre><code>600</code></pre></div></div><p><strong>Đạt khi:</strong> Đủ 5 tài nguyên và quyền file là <code>600</code>.</p><p><strong>Nếu chưa đạt:</strong> <code>NotFound</code>: chạy lại đúng lệnh tạo Secret đó. Sai quyền: <code>chmod 600 ~/aiswatch-secrets.env</code>.</p></div></section><section id="s10"><h2><input type="checkbox" data-id="s10" aria-label="Đánh dấu xong bước 10">Bước 10. Chạy kho S3 và nạp dữ liệu demo</h2><details class="file"><summary>Tạo file <code>deploy/base/10-seaweedfs.yaml</code> (54 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/base
+cat &gt; deploy/base/10-seaweedfs.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: seaweedfs
+  namespace: aiswatch
+spec:
+  serviceName: seaweedfs
+  replicas: 1
+  selector:
+    matchLabels: {app: seaweedfs}
+  template:
+    metadata:
+      labels: {app: seaweedfs}
+    spec:
+      nodeSelector:
+        aiswatch/role: storage
+      containers:
+        - name: seaweedfs
+          image: chrislusf/seaweedfs:4.55
+          args: [&quot;server&quot;, &quot;-dir=/data&quot;, &quot;-s3&quot;, &quot;-s3.port=8333&quot;, &quot;-s3.config=/etc/seaweedfs/s3.json&quot;, &quot;-volume.max=25&quot;, &quot;-master.volumeSizeLimitMB=1024&quot;]
+          ports:
+            - {name: s3, containerPort: 8333}
+          readinessProbe:
+            tcpSocket: {port: 8333}
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {memory: 1500Mi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: s3-config, mountPath: /etc/seaweedfs, readOnly: true}
+      volumes:
+        - name: s3-config
+          secret:
+            secretName: seaweedfs-s3
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 25Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: seaweedfs
+  namespace: aiswatch
+spec:
+  selector: {app: seaweedfs}
+  ports:
+    - {name: s3, port: 8333, targetPort: 8333}
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>deploy/base/20-toolbox.yaml</code> (31 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/base
+cat &gt; deploy/base/20-toolbox.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: toolbox
+  namespace: aiswatch
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: toolbox}
+  template:
+    metadata:
+      labels: {app: toolbox}
+    spec:
+      nodeSelector:
+        aiswatch/role: compute
+      containers:
+        - name: toolbox
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: [&quot;sleep&quot;, &quot;infinity&quot;]
+          envFrom:
+            - configMapRef: {name: aiswatch-config}
+            - secretRef: {name: aiswatch-secrets}
+          resources:
+            requests: {cpu: 250m, memory: 1Gi}
+            limits: {memory: 5Gi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          emptyDir:
+            sizeLimit: 12Gi
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl apply -f deploy/base/10-seaweedfs.yaml -f deploy/base/20-toolbox.yaml
+kubectl -n aiswatch rollout status statefulset/seaweedfs --timeout=300s
+kubectl -n aiswatch rollout status deploy/toolbox --timeout=600s
+POD=$(kubectl -n aiswatch get pod -l app=toolbox -o jsonpath=&#x27;{.items[0].metadata.name}&#x27;)
+kubectl -n aiswatch cp ../demo/aiswatch-demo-data.tar.gz &quot;$POD&quot;:/data/demo.tgz
+kubectl -n aiswatch exec &quot;$POD&quot; -- bash -c &#x27;
+  tar -xzf /data/demo.tgz -C /data &amp;&amp; rm /data/demo.tgz
+  python -m aiswatch.storage init
+  python -m aiswatch.storage push web/ data/app/ data/predict_all.parquet data/status.json&#x27;</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (6)</summary><ol class="xl"><li><code class="xc">kubectl apply -f deploy/base/10-seaweedfs.yaml -f deploy/base/20-toolbox.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/base/10-seaweedfs.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd><dt><code>-f deploy/base/20-toolbox.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl -n aiswatch rollout status statefulset/seaweedfs --timeout=300s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=300s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">kubectl -n aiswatch rollout status deploy/toolbox --timeout=600s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=600s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">POD=$(kubectl -n aiswatch get pod -l app=toolbox -o jsonpath=&#x27;{.items[0].metadata.name}&#x27;)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>POD</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">kubectl -n aiswatch get pod -l app=toolbox -o jsonpath=&#x27;{.items[0].metadata.name}&#x27;</code><div class="xm">Xem thông tin pod</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-l app=toolbox</code></dt><dd>Chỉ lấy tài nguyên có nhãn này</dd><dt><code>-o jsonpath=&#x27;{.items[0].metadata.name}&#x27;</code></dt><dd>Chọn định dạng output</dd></dl></li></ul></li><li><code class="xc">kubectl -n aiswatch cp ../demo/aiswatch-demo-data.tar.gz &quot;$POD&quot;:/data/demo.tgz</code><div class="xm">Sao chép file giữa laptop và pod</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd></dl></li><li><code class="xc">kubectl -n aiswatch exec &quot;$POD&quot; -- bash -c &#x27; tar -xzf /data/demo.tgz -C /data &amp;&amp; rm /data/demo.tgz python -m aiswatch.storage i…</code><div class="xm">Chạy lệnh bên trong container đang chạy</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">tar -xzf /data/demo.tgz -C /data</code><div class="xm">Giải nén file</div><dl><dt><code>-x</code></dt><dd>Giải nén</dd><dt><code>-z</code></dt><dd>Định dạng gzip</dd><dt><code>-f /data/demo.tgz</code></dt><dd>File nén</dd><dt><code>-C /data</code></dt><dd>Giải nén vào thư mục này</dd></dl><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">rm /data/demo.tgz</code><div class="xm">Xoá file hoặc thư mục</div></li><li><code class="xc">python -m aiswatch.storage init</code><div class="xm">Tạo bucket S3 nếu chưa có</div><dl><dt><code>-m aiswatch.storage</code></dt><dd>Chạy module Python theo tên</dd></dl></li><li><code class="xc">python -m aiswatch.storage push web/ data/app/ data/predict_all.parquet data/status.json</code><div class="xm">Đẩy các đường dẫn này từ đĩa tạm lên S3</div><dl><dt><code>-m aiswatch.storage</code></dt><dd>Chạy module Python theo tên</dd></dl></li></ul></li></ol></details><div class="note done"><b class="t">Định nghĩa hoàn thành bước 10</b><p><strong>Đầu ra:</strong> Bucket <code>aiswatch</code> chứa đủ <strong>191 file</strong> demo, gồm 182 file ngày.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;
+from aiswatch import storage as s
+web = sum(1 for _ in s.objects(&#x27;web/&#x27;))            # số file dưới web/
+data = sum(1 for _ in s.objects(&#x27;data/&#x27;))          # số file dưới data/
+day = sum(1 for _ in s.objects(&#x27;web/data/day/&#x27;))   # số file JSON theo ngày
+print(&#x27;tong&#x27;, web + data)
+print(&#x27;ngay&#x27;, day)
+EOF</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;&#x27;EOF&#x27;</code><div class="xm">Chạy đoạn Python ở các dòng bên dưới (tới dòng <code>EOF</code>) bên trong pod toolbox</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-i</code></dt><dd>Nối đầu vào (stdin) của laptop vào pod, để Python trong pod đọc được đoạn code bên dưới</dd><dt><code>python -</code></dt><dd>Python đọc code từ stdin thay vì từ file</dd><dt><code>&lt;&lt;&#x27;EOF&#x27; … EOF</code></dt><dd>Heredoc: các dòng ở giữa là đoạn code gửi vào. Nháy đơn quanh EOF giữ nguyên nội dung, shell của laptop không thay biến. Dòng bắt đầu bằng <code>#</code> là chú thích</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng</span><button type="button">Chép</button></div><pre><code>tong 191
+ngay 182</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng <code>191</code> và <code>182</code>.</p><p><strong>Nếu chưa đạt:</strong> Thiếu file: chạy lại lệnh <code>push</code>. <code>Could not connect</code>: kiểm tra pod <code>seaweedfs-0</code>.</p></div></section><section id="s11"><h2><input type="checkbox" data-id="s11" aria-label="Đánh dấu xong bước 11">Bước 11. Chạy 2 giao diện qua Ingress</h2><details class="file"><summary>Tạo file <code>deploy/base/30-web.yaml</code> (112 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/base
+cat &gt; deploy/base/30-web.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: viz
+  namespace: aiswatch
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: viz}
+  template:
+    metadata:
+      labels: {app: viz}
+    spec:
+      nodeSelector:
+        aiswatch/role: compute
+      initContainers:
+        - name: pull
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: [&quot;python&quot;, &quot;-m&quot;, &quot;aiswatch.storage&quot;, &quot;pull&quot;, &quot;web/&quot;]
+          envFrom: &amp;env
+            - configMapRef: {name: aiswatch-config}
+            - secretRef: {name: aiswatch-secrets}
+          volumeMounts: &amp;mount
+            - {name: data, mountPath: /data}
+      containers:
+        - name: web
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: [&quot;python&quot;, &quot;-m&quot;, &quot;http.server&quot;, &quot;8501&quot;, &quot;--bind&quot;, &quot;0.0.0.0&quot;, &quot;--directory&quot;, &quot;/data/web&quot;]
+          ports:
+            - containerPort: 8501
+          readinessProbe:
+            httpGet: {path: /, port: 8501}
+          livenessProbe:
+            httpGet: {path: /, port: 8501}
+            initialDelaySeconds: 15
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 1Gi}
+          volumeMounts: *mount
+        - name: sync
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: [&quot;python&quot;, &quot;-m&quot;, &quot;aiswatch.storage&quot;, &quot;watch&quot;, &quot;60&quot;, &quot;web/&quot;]
+          envFrom: *env
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          volumeMounts: *mount
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: viz
+  namespace: aiswatch
+spec:
+  selector: {app: viz}
+  ports:
+    - {port: 8501, targetPort: 8501}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: results
+  namespace: aiswatch
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: results}
+  template:
+    metadata:
+      labels: {app: results}
+    spec:
+      nodeSelector:
+        aiswatch/role: compute
+      initContainers:
+        - name: pull
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: [&quot;python&quot;, &quot;-m&quot;, &quot;aiswatch.storage&quot;, &quot;pull&quot;, &quot;data/app/&quot;, &quot;data/predict_all.parquet&quot;]
+          envFrom: &amp;env2
+            - configMapRef: {name: aiswatch-config}
+            - secretRef: {name: aiswatch-secrets}
+          volumeMounts: &amp;mount2
+            - {name: data, mountPath: /data}
+      containers:
+        - name: streamlit
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: [&quot;streamlit&quot;, &quot;run&quot;, &quot;app/app.py&quot;, &quot;--global.developmentMode&quot;, &quot;false&quot;, &quot;--server.address&quot;, &quot;0.0.0.0&quot;,
+                    &quot;--server.port&quot;, &quot;8502&quot;, &quot;--server.headless&quot;, &quot;true&quot;, &quot;--browser.gatherUsageStats&quot;, &quot;false&quot;]
+          ports:
+            - containerPort: 8502
+          readinessProbe:
+            httpGet: {path: /_stcore/health, port: 8502}
+            initialDelaySeconds: 10
+          resources:
+            requests: {cpu: 250m, memory: 1Gi}
+            limits: {memory: 3Gi}
+          volumeMounts: *mount2
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: results
+  namespace: aiswatch
+spec:
+  selector: {app: results}
+  ports:
+    - {port: 8502, targetPort: 8502}
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>deploy/base/40-ingress.yaml</code> (34 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/base
+cat &gt; deploy/base/40-ingress.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: basic-auth
+  namespace: aiswatch
+spec:
+  basicAuth:
+    secret: web-basic-auth
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: aiswatch
+  namespace: aiswatch
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.middlewares: aiswatch-basic-auth@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: monitor.aiswatch.lab
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: viz, port: {number: 8501}}
+    - host: results.aiswatch.lab
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: results, port: {number: 8502}}
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl apply -f deploy/base/30-web.yaml -f deploy/base/40-ingress.yaml
+kubectl -n aiswatch rollout status deploy/viz --timeout=300s
+kubectl -n aiswatch rollout status deploy/results --timeout=300s
+
+# IP mà MetalLB cấp cho Traefik
+LB=$(kubectl -n traefik get svc traefik -o jsonpath=&#x27;{.status.loadBalancer.ingress[0].ip}&#x27;)
+
+# Thêm 5 tên miền vào /etc/hosts của laptop (chỉ thêm nếu chưa có)
+NAMES=&quot;monitor.aiswatch.lab results.aiswatch.lab grafana.aiswatch.lab airflow.aiswatch.lab quality.aiswatch.lab&quot;
+if ! grep -q monitor.aiswatch.lab /etc/hosts; then
+  echo &quot;$LB $NAMES&quot; | sudo tee -a /etc/hosts
+fi
+
+# Thử truy cập: không mật khẩu phải ra 401, có mật khẩu phải ra 200
+source ~/aiswatch-secrets.env
+curl -s -o /dev/null -w &#x27;%{http_code}\n&#x27; http://monitor.aiswatch.lab/
+curl -s -o /dev/null -w &#x27;%{http_code}\n&#x27; -u &quot;admin:$WEB_PASSWORD&quot; http://monitor.aiswatch.lab/</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (11)</summary><ol class="xl"><li><code class="xc">kubectl apply -f deploy/base/30-web.yaml -f deploy/base/40-ingress.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/base/30-web.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd><dt><code>-f deploy/base/40-ingress.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li><li><code class="xc">kubectl -n aiswatch rollout status deploy/viz --timeout=300s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=300s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">kubectl -n aiswatch rollout status deploy/results --timeout=300s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=300s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">LB=$(kubectl -n traefik get svc traefik -o jsonpath=&#x27;{.status.loadBalancer.ingress[0].ip}&#x27;)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>LB</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">kubectl -n traefik get svc traefik -o jsonpath=&#x27;{.status.loadBalancer.ingress[0].ip}&#x27;</code><div class="xm">Xem thông tin Service</div><dl><dt><code>-n traefik</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-o jsonpath=&#x27;{.status.loadBalancer.ingress[0].ip}&#x27;</code></dt><dd>Chọn định dạng output</dd></dl></li></ul></li><li><code class="xc">NAMES=&quot;monitor.aiswatch.lab …&quot;</code><div class="xm">Danh sách tên miền cần trỏ về IP của Traefik</div></li><li><code class="xc">if ! grep -q monitor.aiswatch.lab /etc/hosts; then</code><div class="xm">Chỉ chạy phần bên trong khi /etc/hosts CHƯA có tên miền này</div><dl><dt><code>-q</code></dt><dd>Không in gì, chỉ trả về tìm thấy hay không</dd><dt><code>!</code></dt><dd>Đảo điều kiện</dd></dl></li><li><code class="xc">echo &quot;$LB $NAMES&quot; | sudo tee -a /etc/hosts</code><div class="xm">Ghi nối dòng "IP tên-miền…" vào cuối /etc/hosts</div><dl><dt><code>sudo tee -a</code></dt><dd>Ghi nối vào file cần quyền root (<code>sudo echo … &gt;&gt;</code> không làm được)</dd></dl></li><li><code class="xc">fi</code><div class="xm">Kết thúc khối if</div></li><li><code class="xc">source ~/aiswatch-secrets.env</code><div class="xm">Nạp biến từ file vào terminal hiện tại</div></li><li><code class="xc">curl -s -o /dev/null -w &#x27;%{http_code}\n&#x27; http://monitor.aiswatch.lab/</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>-o /dev/null</code></dt><dd>Ghi nội dung vào file này</dd><dt><code>-w &#x27;%{http_code}\n&#x27;</code></dt><dd>In thêm thông tin theo mẫu; <code>%{http_code}</code> là mã HTTP</dd></dl></li><li><code class="xc">curl -s -o /dev/null -w &#x27;%{http_code}\n&#x27; -u &quot;admin:$WEB_PASSWORD&quot; http://monitor.aiswatch.lab/</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>-o /dev/null</code></dt><dd>Ghi nội dung vào file này</dd><dt><code>-w &#x27;%{http_code}\n&#x27;</code></dt><dd>In thêm thông tin theo mẫu; <code>%{http_code}</code> là mã HTTP</dd><dt><code>-u &quot;admin:$WEB_PASSWORD&quot;</code></dt><dd>Tên đăng nhập:mật khẩu cho basic auth</dd></dl></li></ol></details><div class="note done"><b class="t">Định nghĩa hoàn thành bước 11</b><p><strong>Đầu ra:</strong> 2 giao diện chạy sau Ingress và được bảo vệ bằng basic auth.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra</span><button type="button">Chép</button></div><pre><code>source ~/aiswatch-secrets.env
+for u in monitor results; do
+  # Mã HTTP khi KHÔNG có mật khẩu (mong đợi 401)
+  KHONG_MK=$(curl -s -o /dev/null -w &#x27;%{http_code}&#x27; http://$u.aiswatch.lab/)
+  # Mã HTTP khi CÓ mật khẩu (mong đợi 200)
+  CO_MK=$(curl -s -o /dev/null -w &#x27;%{http_code}&#x27; -u admin:$WEB_PASSWORD http://$u.aiswatch.lab/)
+  echo &quot;$u khong-mk=$KHONG_MK co-mk=$CO_MK&quot;
+done</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (6)</summary><ol class="xl"><li><code class="xc">source ~/aiswatch-secrets.env</code><div class="xm">Nạp biến từ file vào terminal hiện tại</div></li><li><code class="xc">for u in monitor results</code><div class="xm">Lặp biến <code>u</code> lần lượt qua: monitor, results</div></li><li><code class="xc">KHONG_MK=$(curl -s -o /dev/null -w &#x27;%{http_code}&#x27; http://$u.aiswatch.lab/)</code><div class="xm">Gửi yêu cầu không kèm mật khẩu, lưu mã HTTP trả về</div><dl><dt><code>-s</code></dt><dd>Im lặng</dd><dt><code>-o /dev/null</code></dt><dd>Bỏ nội dung trang</dd><dt><code>-w &#x27;%{http_code}&#x27;</code></dt><dd>Chỉ in mã HTTP</dd></dl></li><li><code class="xc">CO_MK=$(curl … -u admin:$WEB_PASSWORD …)</code><div class="xm">Như trên nhưng kèm tài khoản</div><dl><dt><code>-u user:mật-khẩu</code></dt><dd>Đăng nhập basic auth</dd></dl></li><li><code class="xc">echo &quot;$u khong-mk=$KHONG_MK co-mk=$CO_MK&quot;</code><div class="xm">In một dòng kết quả cho tên miền này</div></li><li><code class="xc">done</code><div class="xm">Kết thúc vòng lặp</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng</span><button type="button">Chép</button></div><pre><code>monitor khong-mk=401 co-mk=200
+results khong-mk=401 co-mk=200</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng cả 2 dòng, và trang 8501 hiện được bản đồ.</p><p><strong>Nếu chưa đạt:</strong> <code>404</code>: kiểm tra <code>kubectl -n aiswatch get ingress</code>. <code>502/503</code>: xem pod <code>viz</code> hoặc <code>results</code>.</p></div></section><section id="s12"><h2><input type="checkbox" data-id="s12" aria-label="Đánh dấu xong bước 12">Bước 12. Cài Prometheus, Grafana và cảnh báo đĩa</h2><details class="file"><summary>Tạo file <code>deploy/base/monitoring-values.yaml</code> (36 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/base
+cat &gt; deploy/base/monitoring-values.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+grafana:
+  nodeSelector:
+    aiswatch/role: storage
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  persistence:
+    enabled: true
+    size: 2Gi
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hosts: [grafana.aiswatch.lab]
+alertmanager:
+  alertmanagerSpec:
+    nodeSelector:
+      aiswatch/role: storage
+prometheus:
+  prometheusSpec:
+    nodeSelector:
+      aiswatch/role: storage
+    retention: 3d
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests: {cpu: 200m, memory: 512Mi}
+      limits: {memory: 1500Mi}
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests:
+              storage: 5Gi
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><details class="file"><summary>Tạo file <code>deploy/base/50-alerts.yaml</code> (15 dòng)</summary><div class="cb"><div class="cbh"><span>Laptop, trong thư mục aiswatch/</span><button type="button">Chép</button></div><pre><code>mkdir -p deploy/base
+cat &gt; deploy/base/50-alerts.yaml &lt;&lt;&#x27;AISWATCH_EOF&#x27;
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: aiswatch-infra
+  namespace: aiswatch
+spec:
+  groups:
+    - name: aiswatch.infra
+      rules:
+        - alert: NodeDiskLow
+          expr: 100 * node_filesystem_avail_bytes{mountpoint=&quot;/&quot;,fstype!=&quot;tmpfs&quot;} / node_filesystem_size_bytes{mountpoint=&quot;/&quot;,fstype!=&quot;tmpfs&quot;} &lt; 15
+          for: 10m
+          labels: {severity: warning}
+          annotations:
+            summary: &quot;Node {{ $labels.instance }} còn dưới 15% dung lượng đĩa&quot;
+AISWATCH_EOF</code></pre></div><div class="filehow"><b>Cách khối này hoạt động:</b> <code>mkdir -p</code> tạo thư mục nếu chưa có. <code>cat &gt; file &lt;&lt;'AISWATCH_EOF'</code> ghi mọi dòng phía sau vào file, tới khi gặp dòng <code>AISWATCH_EOF</code>. Dấu nháy quanh từ kết thúc giữ nguyên nội dung, không để shell thay biến.</div></details><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm upgrade --install monitoring prometheus-community/kube-prometheus-stack --version 93.9.0 \
+  -n monitoring -f deploy/base/monitoring-values.yaml --wait --timeout 10m
+kubectl apply -f deploy/base/50-alerts.yaml</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (4)</summary><ol class="xl"><li><code class="xc">helm repo add prometheus-community https://prometheus-community.github.io/helm-charts</code><div class="xm">Thêm kho chart Helm</div></li><li><code class="xc">helm repo update</code><div class="xm">Cập nhật danh sách chart mới nhất</div></li><li><code class="xc">helm upgrade --install monitoring prometheus-community/kube-prometheus-stack --version 93.9.0 -n monitoring -f deploy/base/moni…</code><div class="xm">Cài mới hoặc nâng cấp release</div><dl><dt><code>--install</code></dt><dd>Nếu chưa có release thì cài mới</dd><dt><code>--version 93.9.0</code></dt><dd>Ghim đúng phiên bản chart</dd><dt><code>-n monitoring</code></dt><dd>Namespace cài đặt</dd><dt><code>-f deploy/base/monitoring-values.yaml</code></dt><dd>File cấu hình values</dd><dt><code>--wait</code></dt><dd>Chờ tới khi các pod sẵn sàng</dd><dt><code>--timeout 10m</code></dt><dd>Thời gian chờ tối đa</dd></dl></li><li><code class="xc">kubectl apply -f deploy/base/50-alerts.yaml</code><div class="xm">Tạo hoặc cập nhật tài nguyên cho đúng với file YAML</div><dl><dt><code>-f deploy/base/50-alerts.yaml</code></dt><dd>File YAML đầu vào; <code>-</code> nghĩa là đọc từ đầu ra của lệnh trước</dd></dl></li></ol></details><p>Vào <code>http://grafana.aiswatch.lab</code>, mở <strong>Dashboards</strong>, xem <code>Kubernetes / Compute Resources / Cluster</code> và <code>Node Exporter / Nodes</code>.</p><div class="note done"><b class="t">Định nghĩa hoàn thành bước 12</b><p><strong>Đầu ra:</strong> Prometheus, Grafana chạy; có rule cảnh báo đĩa; dashboard có số liệu.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/4</span><button type="button">Chép</button></div><pre><code>helm -n monitoring status monitoring | grep STATUS</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">helm -n monitoring status monitoring</code><div class="xm">Xem trạng thái release</div><dl><dt><code>-n monitoring</code></dt><dd>Namespace cài đặt</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">grep STATUS</code><div class="xm">Lọc các dòng theo mẫu</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/4</span><button type="button">Chép</button></div><pre><code>STATUS: deployed</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/4</span><button type="button">Chép</button></div><pre><code>kubectl -n monitoring get pods --no-headers | grep -Ev &#x27;Running|Completed&#x27; | wc -l</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (3)</summary><ol class="xl"><li><code class="xc">kubectl -n monitoring get pods --no-headers</code><div class="xm">Xem thông tin pod</div><dl><dt><code>-n monitoring</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--no-headers</code></dt><dd>Bỏ dòng tiêu đề, tiện để lọc hoặc đếm</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">grep -Ev &#x27;Running|Completed&#x27;</code><div class="xm">Lọc các dòng theo mẫu</div><dl><dt><code>-E</code></dt><dd>Dùng biểu thức chính quy mở rộng</dd><dt><code>-v</code></dt><dd>Đảo ngược: giữ dòng KHÔNG khớp</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">wc -l</code><div class="xm">Đếm</div><dl><dt><code>-l</code></dt><dd>Đếm số dòng</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/4</span><button type="button">Chép</button></div><pre><code>0</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/4</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch get prometheusrule aiswatch-infra -o name</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch get prometheusrule aiswatch-infra -o name</code><div class="xm">Xem thông tin rule cảnh báo</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-o name</code></dt><dd>Chọn định dạng output</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/4</span><button type="button">Chép</button></div><pre><code>prometheusrule.monitoring.coreos.com/aiswatch-infra</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 4/4</span><button type="button">Chép</button></div><pre><code>curl -s -o /dev/null -w &#x27;grafana %{http_code}\n&#x27; http://grafana.aiswatch.lab/login</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">curl -s -o /dev/null -w &#x27;grafana %{http_code}\n&#x27; http://grafana.aiswatch.lab/login</code><div class="xm">Gửi yêu cầu HTTP hoặc tải file</div><dl><dt><code>-s</code></dt><dd>Im lặng, không hiện thanh tiến trình</dd><dt><code>-o /dev/null</code></dt><dd>Ghi nội dung vào file này</dd><dt><code>-w &#x27;grafana %{http_code}\n&#x27;</code></dt><dd>In thêm thông tin theo mẫu; <code>%{http_code}</code> là mã HTTP</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 4/4</span><button type="button">Chép</button></div><pre><code>grafana 200</code></pre></div></div><p><strong>Đạt khi:</strong> Đúng 4 dòng, và dashboard <code>Node Exporter / Nodes</code> thấy đủ 3 node.</p><p><strong>Nếu chưa đạt:</strong> Pod <code>Pending</code>: <code>kubectl describe pod</code> để xem thiếu RAM hay volume.</p></div></section><section id="s13"><h2><input type="checkbox" data-id="s13" aria-label="Đánh dấu xong bước 13">Bước 13. Thử khả năng tự phục hồi</h2><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch delete pod -l app=viz
+kubectl -n aiswatch get pods -l app=viz -w</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch delete pod -l app=viz</code><div class="xm">Xoá pod</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-l app=viz</code></dt><dd>Chỉ lấy tài nguyên có nhãn này</dd></dl></li><li><code class="xc">kubectl -n aiswatch get pods -l app=viz -w</code><div class="xm">Xem thông tin pod</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-l app=viz</code></dt><dd>Chỉ lấy tài nguyên có nhãn này</dd><dt><code>-w</code></dt><dd>Theo dõi liên tục, nhấn Ctrl+C để thoát</dd></dl></li></ol></details><div class="note why"><b class="t">Điều đang diễn ra</b><p>Deployment thấy thiếu pod nên tạo pod mới. initContainer tải lại <code>web/</code> từ S3, nên trang vẫn đủ dữ liệu dù <code>emptyDir</code> của pod cũ đã mất.</p></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 13</b><p><strong>Đầu ra:</strong> Pod bị xoá được tạo lại và vẫn đủ dữ liệu.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/4</span><button type="button">Chép</button></div><pre><code>OLD=$(kubectl -n aiswatch get pod -l app=viz -o jsonpath=&#x27;{.items[0].metadata.name}&#x27;)
+kubectl -n aiswatch delete pod &quot;$OLD&quot;</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (2)</summary><ol class="xl"><li><code class="xc">OLD=$(kubectl -n aiswatch get pod -l app=viz -o jsonpath=&#x27;{.items[0].metadata.name}&#x27;)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>OLD</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">kubectl -n aiswatch get pod -l app=viz -o jsonpath=&#x27;{.items[0].metadata.name}&#x27;</code><div class="xm">Xem thông tin pod</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-l app=viz</code></dt><dd>Chỉ lấy tài nguyên có nhãn này</dd><dt><code>-o jsonpath=&#x27;{.items[0].metadata.name}&#x27;</code></dt><dd>Chọn định dạng output</dd></dl></li></ul></li><li><code class="xc">kubectl -n aiswatch delete pod &quot;$OLD&quot;</code><div class="xm">Xoá pod <code>"$OLD"</code></div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/4</span><button type="button">Chép</button></div><pre><code>pod &quot;viz-...&quot; deleted</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/4</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch rollout status deploy/viz --timeout=180s</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch rollout status deploy/viz --timeout=180s</code><div class="xm">Chờ và báo tiến trình triển khai</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>--timeout=180s</code></dt><dd>Thời gian chờ tối đa</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/4</span><button type="button">Chép</button></div><pre><code>deployment &quot;viz&quot; successfully rolled out</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/4</span><button type="button">Chép</button></div><pre><code>NEW=$(kubectl -n aiswatch get pod -l app=viz --field-selector=status.phase=Running -o jsonpath=&#x27;{.items[0].metadata.name}&#x27;)
+[ &quot;$OLD&quot; != &quot;$NEW&quot; ] &amp;&amp; echo &#x27;pod moi&#x27;</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (3)</summary><ol class="xl"><li><code class="xc">NEW=$(kubectl -n aiswatch get pod -l app=viz --field-selector=status.phase=Running -o jsonpath=&#x27;{.items[0].metadata.name}&#x27;)</code><div class="xm">Chạy lệnh trong <code>$(...)</code> và lưu kết quả vào biến <code>NEW</code></div><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">kubectl -n aiswatch get pod -l app=viz --field-selector=status.phase=Running -o jsonpath=&#x27;{.items[0].metadata.name}&#x27;</code><div class="xm">Xem thông tin pod</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-l app=viz</code></dt><dd>Chỉ lấy tài nguyên có nhãn này</dd><dt><code>--field-selector=status.phase=Running</code></dt><dd>Lọc theo trường của tài nguyên</dd><dt><code>-o jsonpath=&#x27;{.items[0].metadata.name}&#x27;</code></dt><dd>Chọn định dạng output</dd></dl></li></ul></li><li><code class="xc">[ &quot;$OLD&quot; != &quot;$NEW&quot; ]</code><div class="xm">Kiểm tra điều kiện: hai giá trị khác nhau</div><div class="xop"><code>&amp;&amp;</code> Chỉ chạy lệnh sau nếu lệnh này thành công</div></li><li><code class="xc">echo &#x27;pod moi&#x27;</code><div class="xm">In nội dung ra màn hình hoặc truyền sang lệnh sau</div></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/4</span><button type="button">Chép</button></div><pre><code>pod moi</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 4/4</span><button type="button">Chép</button></div><pre><code>kubectl -n aiswatch exec &quot;$NEW&quot; -c web -- sh -c &#x27;ls /data/web/data/day | wc -l&#x27;</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">kubectl -n aiswatch exec &quot;$NEW&quot; -c web -- sh -c &#x27;ls /data/web/data/day | wc -l&#x27;</code><div class="xm">Chạy lệnh bên trong container đang chạy</div><dl><dt><code>-n aiswatch</code></dt><dd>Làm việc trong namespace này</dd><dt><code>-c web</code></dt><dd>Chọn container trong pod</dd></dl><div class="xin">Lệnh bên trong:</div><ul class="xs"><li><code class="xc">ls /data/web/data/day</code><div class="xm">Liệt kê nội dung thư mục</div><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">wc -l</code><div class="xm">Đếm</div><dl><dt><code>-l</code></dt><dd>Đếm số dòng</dd></dl></li></ul></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 4/4</span><button type="button">Chép</button></div><pre><code>182</code></pre></div></div><p><strong>Đạt khi:</strong> Tên pod đổi và vẫn có <code>182</code> file ngày.</p><p><strong>Nếu chưa đạt:</strong> Xem <code>kubectl -n aiswatch logs &lt;pod&gt; -c pull</code>.</p></div></section><section id="s14"><h2><input type="checkbox" data-id="s14" aria-label="Đánh dấu xong bước 14">Bước 14. Bàn giao cho người B</h2><div class="cb"><div class="cbh"><span>Laptop</span><button type="button">Chép</button></div><pre><code>cd ..
+git status
+git add \
+  docs/bigdata.md \
+  aiswatch/docs/bigdata.md \
+  docs/huong-dan \
+  aiswatch/.dockerignore \
+  aiswatch/Dockerfile \
+  aiswatch/requirements-k8s.txt \
+  aiswatch/aiswatch/storage.py \
+  aiswatch/deploy
+git commit -m &quot;deploy: nền tảng Kubernetes cho aiswatch&quot;
+git tag handoff-A</code></pre></div><details class="explain" open><summary>Giải thích từng lệnh (5)</summary><ol class="xl"><li><code class="xc">cd ..</code><div class="xm">Chuyển sang thư mục khác</div></li><li><code class="xc">git status</code><div class="xm">Xem file nào đã thay đổi</div></li><li><code class="xc">git add docs/bigdata.md aiswatch/docs/bigdata.md docs/huong-dan aiswatch/.dockerignore aiswatch/Dockerfile aiswatch/requirement…</code><div class="xm">Chọn file đưa vào commit tiếp theo (staging)</div></li><li><code class="xc">git commit -m &quot;deploy: nền tảng Kubernetes cho aiswatch&quot;</code><div class="xm">Lưu các file đã chọn thành một commit</div><dl><dt><code>-m &quot;deploy: nền tảng Kubernetes cho aiswatch&quot;</code></dt><dd>Nội dung commit</dd></dl></li><li><code class="xc">git tag handoff-A</code><div class="xm">Gắn tag vào commit hiện tại, đánh dấu mốc bàn giao</div></li></ol></details><p>Cụm, kubeconfig và <code>~/aiswatch-secrets.env</code> đều nằm trên laptop này, nên B làm tiếp ngay trên máy. A chỉ cần ghi lại các lỗi đã gặp và demo nhanh hệ thống cho B. Tiếp theo: <a href="nguoi-b.html">hướng dẫn người B</a>.</p><div class="tw"><table><thead><tr><th>Tiêu chí bàn giao</th><th>Lệnh kiểm tra</th></tr></thead><tbody><tr><td>3 node Ready</td><td><code>kubectl get nodes</code></td></tr><tr><td>Pod ổn định</td><td><code>kubectl get pods -A</code> không có <code>CrashLoopBackOff</code></td></tr><tr><td>S3 có dữ liệu</td><td><code>python -m aiswatch.storage pull web/</code> trong toolbox</td></tr><tr><td>Web có xác thực</td><td><code>curl</code> trả <code>401</code>, rồi <code>200</code> khi có mật khẩu</td></tr><tr><td>Grafana có số liệu</td><td>Dashboard Node Exporter</td></tr></tbody></table></div><div class="note why"><b class="t">Tự kiểm tra trước khi bàn giao</b><p>Sau khi gắn tag, chạy <code>bash deploy/cluster/check-handoff-a.sh</code> trong thư mục <code>aiswatch/</code>. Đây cũng là lệnh đầu tiên B chạy ở bước 1 khi nhận bàn giao, nên phải báo <strong>0 lỗi</strong>. Script nằm trong <code>aiswatch/deploy</code> nên đã có trong commit ở trên.</p></div><div class="note done"><b class="t">Định nghĩa hoàn thành bước 14</b><p><strong>Đầu ra:</strong> Commit và tag <code>handoff-A</code>; B tự chạy lại được các kiểm tra của bước 5, 8, 10, 11.</p><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 1/3</span><button type="button">Chép</button></div><pre><code>git tag -l handoff-A</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">git tag -l handoff-A</code><div class="xm">Liệt kê tag</div><dl><dt><code>-l</code></dt><dd>Liệt kê theo mẫu</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 1/3</span><button type="button">Chép</button></div><pre><code>handoff-A</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 2/3</span><button type="button">Chép</button></div><pre><code>git log -1 --format=%s handoff-A</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (1)</summary><ol class="xl"><li><code class="xc">git log -1 --format=%s handoff-A</code><div class="xm">Xem lịch sử commit</div><dl><dt><code>-1</code></dt><dd>Chỉ lấy 1 commit</dd><dt><code>--format=%s</code></dt><dd>Định dạng output; <code>%s</code> là tiêu đề commit</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 2/3</span><button type="button">Chép</button></div><pre><code>deploy: nền tảng Kubernetes cho aiswatch</code></pre></div></div><div class="chk"><div class="cb"><div class="cbh"><span>Lệnh kiểm tra 3/3</span><button type="button">Chép</button></div><pre><code>git ls-files | grep -E &#x27;(^|/)(aiswatch-secrets\.env|config\.env|admin\.conf)$&#x27; | wc -l</code></pre></div><details class="explain"><summary>Giải thích từng lệnh (3)</summary><ol class="xl"><li><code class="xc">git ls-files</code><div class="xm">Liệt kê file git đang theo dõi</div><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">grep -E &#x27;(^|/)(aiswatch-secrets\.env|config\.env|admin\.conf)$&#x27;</code><div class="xm">Lọc các dòng theo mẫu</div><dl><dt><code>-E</code></dt><dd>Dùng biểu thức chính quy mở rộng</dd></dl><div class="xop"><code>|</code> Đưa output sang lệnh sau</div></li><li><code class="xc">wc -l</code><div class="xm">Đếm</div><dl><dt><code>-l</code></dt><dd>Đếm số dòng</dd></dl></li></ol></details><div class="cb"><div class="cbh"><span>Kết quả đúng 3/3</span><button type="button">Chép</button></div><pre><code>0</code></pre></div></div><p><strong>Đạt khi:</strong> Có tag, và số file bí mật trong git là <code>0</code>.</p><p><strong>Nếu chưa đạt:</strong> Nếu dòng cuối khác <code>0</code>: <strong>chưa push</strong>, gỡ file khỏi commit và đổi mật khẩu.</p></div></section></main></div><script>const key='aiswatch-guide-'+document.body.dataset.person;let st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+const boxes=[...document.querySelectorAll('section>h2 input')];function up(){let n=0;boxes.forEach(b=>{b.checked=!!st[b.dataset.id];n+=b.checked;document.querySelector(`nav li[data-id="${b.dataset.id}"]`).classList.toggle('done',b.checked)});document.querySelector('.bar i').style.width=(100*n/boxes.length)+'%';document.querySelector('.count').textContent=`Đã xong ${n}/${boxes.length} bước`}
+boxes.forEach(b=>b.onchange=()=>{st[b.dataset.id]=b.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}up()});up();
+document.getElementById('x-open').onclick=()=>document.querySelectorAll('details.explain').forEach(d=>d.open=true);document.getElementById('x-close').onclick=()=>document.querySelectorAll('details.explain').forEach(d=>d.open=false);
+document.querySelectorAll('.cbh button').forEach(b=>b.onclick=async()=>{const t=b.closest('.cb').querySelector('code').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent='Đã chép';setTimeout(()=>b.textContent='Chép',1200)});</script></body></html>
