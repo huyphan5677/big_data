@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: aiswatch-infra
+  namespace: aiswatch
+spec:
+  groups:
+    - name: aiswatch.infra
+      rules:
+        - alert: NodeDiskLow
+          expr: 100 * node_filesystem_avail_bytes{mountpoint="/",fstype!="tmpfs"} / node_filesystem_size_bytes{mountpoint="/",fstype!="tmpfs"} < 15
+          for: 10m
+          labels: {severity: warning}
+          annotations:
+            summary: "Node {{ $labels.instance }} còn dưới 15% dung lượng đĩa"

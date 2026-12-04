@@ -1,0 +1,112 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: viz
+  namespace: aiswatch
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: viz}
+  template:
+    metadata:
+      labels: {app: viz}
+    spec:
+      nodeSelector:
+        aiswatch/role: compute
+      initContainers:
+        - name: pull
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: ["python", "-m", "aiswatch.storage", "pull", "web/"]
+          envFrom: &env
+            - configMapRef: {name: aiswatch-config}
+            - secretRef: {name: aiswatch-secrets}
+          volumeMounts: &mount
+            - {name: data, mountPath: /data}
+      containers:
+        - name: web
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: ["python", "-m", "http.server", "8501", "--bind", "0.0.0.0", "--directory", "/data/web"]
+          ports:
+            - containerPort: 8501
+          readinessProbe:
+            httpGet: {path: /, port: 8501}
+          livenessProbe:
+            httpGet: {path: /, port: 8501}
+            initialDelaySeconds: 15
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 1Gi}
+          volumeMounts: *mount
+        - name: sync
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: ["python", "-m", "aiswatch.storage", "watch", "60", "web/"]
+          envFrom: *env
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          volumeMounts: *mount
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: viz
+  namespace: aiswatch
+spec:
+  selector: {app: viz}
+  ports:
+    - {port: 8501, targetPort: 8501}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: results
+  namespace: aiswatch
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: results}
+  template:
+    metadata:
+      labels: {app: results}
+    spec:
+      nodeSelector:
+        aiswatch/role: compute
+      initContainers:
+        - name: pull
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: ["python", "-m", "aiswatch.storage", "pull", "data/app/", "data/predict_all.parquet"]
+          envFrom: &env2
+            - configMapRef: {name: aiswatch-config}
+            - secretRef: {name: aiswatch-secrets}
+          volumeMounts: &mount2
+            - {name: data, mountPath: /data}
+      containers:
+        - name: streamlit
+          image: 10.10.0.10:30500/aiswatch:0.1.0
+          command: ["streamlit", "run", "app/app.py", "--global.developmentMode", "false", "--server.address", "0.0.0.0",
+                    "--server.port", "8502", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+          ports:
+            - containerPort: 8502
+          readinessProbe:
+            httpGet: {path: /_stcore/health, port: 8502}
+            initialDelaySeconds: 10
+          resources:
+            requests: {cpu: 250m, memory: 1Gi}
+            limits: {memory: 3Gi}
+          volumeMounts: *mount2
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: results
+  namespace: aiswatch
+spec:
+  selector: {app: results}
+  ports:
+    - {port: 8502, targetPort: 8502}
