@@ -5,7 +5,7 @@ After=network-online.target
 [Service]
 Type=oneshot
 WorkingDirectory=%h/aiswatch
-ExecStart=%h/aiswatch/run.sh --no-label-download
+ExecStart=%h/aiswatch/run.sh
 Nice=10
 IOSchedulingClass=idle
 MemoryMax=8G
