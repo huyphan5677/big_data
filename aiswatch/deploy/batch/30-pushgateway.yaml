@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pushgateway
+  namespace: aiswatch
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: pushgateway}
+  template:
+    metadata:
+      labels: {app: pushgateway}
+    spec:
+      nodeSelector:
+        aiswatch/role: storage
+      containers:
+        - name: pushgateway
+          image: prom/pushgateway:v1.11.2
+          ports:
+            - {name: metrics, containerPort: 9091}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pushgateway
+  namespace: aiswatch
+  labels: {app: pushgateway}
+spec:
+  selector: {app: pushgateway}
+  ports:
+    - {name: metrics, port: 9091, targetPort: 9091}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: pushgateway
+  namespace: aiswatch
+spec:
+  selector:
+    matchLabels: {app: pushgateway}
+  endpoints:
+    - port: metrics
+      honorLabels: true
+      interval: 30s
