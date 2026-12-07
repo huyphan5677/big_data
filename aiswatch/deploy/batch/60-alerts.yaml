@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: aiswatch-batch
+  namespace: aiswatch
+spec:
+  groups:
+    - name: aiswatch.batch
+      rules:
+        - alert: GxHardLayerFailed
+          expr: aiswatch_gx_success{layer=~"bronze|silver"} == 0
+          labels: {severity: critical}
+          annotations:
+            summary: "Great Expectations không đạt ở tầng {{ $labels.layer }}"
+        - alert: FeatureDrift
+          expr: aiswatch_feature_psi > 0.25
+          for: 1h
+          labels: {severity: warning}
+          annotations:
+            summary: "Feature {{ $labels.feature }} có PSI {{ $value }}"
+        - alert: NoFreshData
+          expr: time() - push_time_seconds{job="aiswatch_quality",layer="predict"} > 172800
+          labels: {severity: warning}
+          annotations:
+            summary: "Quá 2 ngày chưa có kết quả chấm điểm mới"

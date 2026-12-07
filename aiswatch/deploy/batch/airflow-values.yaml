@@ -1,0 +1,33 @@
+executor: KubernetesExecutor
+nodeSelector:
+  aiswatch/role: compute
+images:
+  airflow:
+    repository: 10.10.0.10:30500/aiswatch-airflow
+    tag: "0.1.0"
+    pullPolicy: IfNotPresent
+postgresql:
+  enabled: false
+redis:
+  enabled: false
+data:
+  metadataSecretName: airflow-metadata
+fernetKeySecretName: airflow-keys
+apiSecretKeySecretName: airflow-keys
+jwtSecretName: airflow-keys
+statsd:
+  enabled: true
+triggerer:
+  persistence:
+    enabled: false
+config:
+  core:
+    load_examples: "False"
+  scheduler:
+    catchup_by_default: "False"
+ingress:
+  apiServer:
+    enabled: true
+    ingressClassName: traefik
+    hosts:
+      - name: airflow.aiswatch.lab
