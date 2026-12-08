@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: stream-checkpoint
+  namespace: aiswatch
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stream
+  namespace: aiswatch
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: stream}
+  template:
+    metadata:
+      labels: {app: stream}
+    spec:
+      nodeSelector:
+        aiswatch/role: compute
+      securityContext:
+        fsGroup: 10001
+      containers:
+        - name: stream
+          image: 10.10.0.10:30500/aiswatch:0.3.0
+          command: ["python", "-m", "aiswatch.stream"]
+          env:
+            - {name: SPARK_MEM, value: 2g}
+            - {name: SPARK_LOCAL_IP, value: 127.0.0.1}
+            - {name: STREAM_CHECKPOINT, value: /checkpoint/stream}
+            - {name: IVY_DIR, value: /checkpoint/ivy}
+          envFrom:
+            - configMapRef: {name: aiswatch-config}
+            - secretRef: {name: aiswatch-secrets}
+          resources:
+            requests: {cpu: "1", memory: 2Gi}
+            limits: {memory: 3Gi}
+          volumeMounts:
+            - {name: checkpoint, mountPath: /checkpoint}
+      volumes:
+        - name: checkpoint
+          persistentVolumeClaim:
+            claimName: stream-checkpoint
