@@ -105,6 +105,7 @@ svg text { fill:var(--muted); font-size:10px; }
 </div></div>
 
 <script>
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 const $ = s => document.querySelector(s);
 const fmtT = m => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(Math.floor(m%60)).padStart(2,'0')}`;
 let META, HIST, DAY = null, tMin = 0, playing = false, last = 0, sel = null, answer = false, follow = false, shown = new Set();
@@ -178,8 +179,8 @@ function pushAlert(e) {
   const s = sev(e); if (s === 'low' && !$('#allev').checked) return;
   const v = META.vessels[e.id] || {n:e.id}; const r = rankOf(e.id);
   const txt = e.type === 'gate'
-    ? `${e.dir === 'out' ? '⬆️' : '⬇️'} <b>${v.n}</b>${r && r <= 30 ? ` <span class="tag r">hạng ${r}</span>` : ''} vừa qua <b>${e.gate}</b> → ${e.dir === 'out' ? '<b>RA</b> Biển Bắc' : '<b>VÀO</b> Baltic'}${e.draught ? `, mớn nước <b>${e.draught.toFixed(1)} m</b>` : ''}`
-    : `📡 <b>${v.n}</b>${r && r <= 30 ? ` <span class="tag r">hạng ${r}</span>` : ''} xuất hiện lại sau <b>${e.hours} giờ</b> mất tín hiệu`;
+    ? `${e.dir === 'out' ? '⬆️' : '⬇️'} <b>${esc(v.n)}</b>${r && r <= 30 ? ` <span class="tag r">hạng ${r}</span>` : ''} vừa qua <b>${e.gate}</b> → ${e.dir === 'out' ? '<b>RA</b> Biển Bắc' : '<b>VÀO</b> Baltic'}${e.draught ? `, mớn nước <b>${e.draught.toFixed(1)} m</b>` : ''}`
+    : `📡 <b>${esc(v.n)}</b>${r && r <= 30 ? ` <span class="tag r">hạng ${r}</span>` : ''} xuất hiện lại sau <b>${e.hours} giờ</b> mất tín hiệu`;
   const ans = answer && v.l ? `<div class="ans">bị EU/UK cấm ${v.l}</div>` : '';
   const div = document.createElement('div'); div.className = `al ${s}`;
   div.innerHTML = `<div class="tm">${fmtT((e.t - DAY.t0)/60)}</div>${txt}${ans}`;
@@ -191,7 +192,7 @@ function renderWatch() {
   const n = META.watch_k; const w = DAY.watch.filter(x => x.rank <= n);
   $('#wl-info').innerHTML = `${DAY.date}: ${DAY.n_present} tàu dầu vừa đi qua (3 ngày) → mô hình chọn <b>${n}</b> tàu. <span class="dot live" style="display:inline-block"></span> = đang trong vùng lúc này.`;
   $('#watch').innerHTML = w.map(x => { const v = META.vessels[x.id];
-    return `<div class="row ${x.id === sel ? 'sel' : ''}" data-id="${x.id}"><div class="top"><span class="rk">${x.rank}</span><span class="dot"></span><span class="nm">${v.n}</span><span class="hint">${(x.score*100).toFixed(0)}</span></div>
+    return `<div class="row ${x.id === sel ? 'sel' : ''}" data-id="${x.id}"><div class="top"><span class="rk">${x.rank}</span><span class="dot"></span><span class="nm">${esc(v.n)}</span><span class="hint">${(x.score*100).toFixed(0)}</span></div>
       <div class="bar"><i style="width:${Math.min(100, x.score*100*1.2)}%"></i></div><div class="why">${x.why.join(' · ')}</div>
       ${answer && v.l ? `<div class="ans">${x.y ? '🚨 ' : ''}bị EU/UK cấm ${v.l}${x.y ? ' (trong 6 tháng)' : ''}</div>` : ''}</div>`; }).join('');
   document.querySelectorAll('#watch .row').forEach(r => r.onclick = () => select(r.dataset.id, true));
@@ -228,7 +229,7 @@ function draughtChart(h) {
 function renderDetail(id) {
   const v = META.vessels[id] || {n:id}; const h = HIST[id] || {s:[]}; const curIdx = META.dates.indexOf(DAY.date);
   const li = answer && v.l ? META.dates.indexOf(v.l) : -1; const w = DAY.watch.find(x => x.id === id);
-  $('#detail').innerHTML = `<div class="name">${v.n}</div><div class="hint">${id}</div>
+  $('#detail').innerHTML = `<div class="name">${esc(v.n)}</div><div class="hint">${id}</div>
     <div class="kv"><div><span class="hint">hạng hôm nay</span><b>${rankOf(id) ?? '—'}</b></div><div><span class="hint">điểm</span><b>${DAY.score[id] != null ? (DAY.score[id]*100).toFixed(0) : '—'}</b></div>
     <div><button id="follow">${follow ? 'Đang bám theo' : '🎯 Bám theo'}</button></div></div>
     ${w ? `<div class="hint" style="margin-bottom:6px">Vì sao: ${w.why.join(' · ')}</div>` : ''}
@@ -269,6 +270,20 @@ function jump(d) { tMin = 0; loadDay(d); }
   if (demo && !q) select('IMO9297541', false);
   requestAnimationFrame(tick);
 })();
+</script>
+<div id="live-alerts" style="position:fixed;right:396px;top:68px;width:300px;max-height:40vh;overflow:auto;z-index:20;background:rgba(22,29,44,.95);border:1px solid #26304a;border-radius:8px;padding:8px 10px;font-size:12px"><b>Cảnh báo trực tiếp (Kafka → Spark → MongoDB)</b><div id="live-list" class="hint">Đang chờ…</div></div>
+<script>
+async function pollLive() {
+  try {
+    if (typeof DAY === 'undefined' || !DAY) return;
+    const rows = await (await fetch(`/api/alerts?day=${encodeURIComponent(DAY.date)}`)).json(); const box = document.getElementById('live-list');
+    box.replaceChildren(...rows.slice(0, 30).map(a => { const d = document.createElement('div'); d.style.margin = '4px 0';
+      const when = new Date(a.t*1000).toISOString().slice(11, 16); const what = a.type === 'gate' ? `qua ${a.gate} (${a.dir === 'out' ? 'ra' : 'vào'})` : `mất tín hiệu ${a.hours} giờ`;
+      d.textContent = `${when} · #${a.rank} ${a.name}: ${what}`; return d; }));
+    if (!rows.length) box.textContent = 'Chưa có cảnh báo cho ngày này';
+  } catch (e) { console.warn('Không đọc được cảnh báo', e); }
+}
+setInterval(pollLive, 3000); pollLive();
 </script>
 </body>
 </html>
