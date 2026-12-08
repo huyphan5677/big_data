@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: aiswatch-speed
+  namespace: aiswatch
+spec:
+  groups:
+    - name: aiswatch.speed
+      rules:
+        - alert: StreamLagGrowing
+          expr: deriv(aiswatch_stream_offsets_behind[10m]) > 0 and aiswatch_stream_offsets_behind > 1000
+          for: 10m
+          labels: {severity: warning}
+          annotations:
+            summary: "Spark Streaming đang chậm dần so với Kafka"
