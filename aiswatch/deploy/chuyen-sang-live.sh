@@ -7,7 +7,7 @@
 set -euo pipefail
 
 # Phiên bản image mới: có /api/live và trang web đọc MongoDB
-TAG=0.4.0
+TAG=0.4.1
 
 # --- 1. Build image và đẩy lên registry của cụm ---------------------------------
 # Build từ Dockerfile ở thư mục hiện tại
