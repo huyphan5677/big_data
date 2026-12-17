@@ -30,7 +30,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: stream
-          image: 10.10.0.10:30500/aiswatch:0.3.0
+          image: 10.10.0.10:30500/aiswatch:0.4.0
           command: ["python", "-m", "aiswatch.stream"]
           env:
             - {name: SPARK_MEM, value: 2g}

@@ -81,6 +81,7 @@ svg text { fill:var(--muted); font-size:10px; }
       <div><b style="background:#5b6b8c"></b> tàu dầu khác</div>
       <div><b style="background:var(--green)"></b> cửa kiểm soát: Skagen · Great Belt · Øresund</div>
       <div><b style="background:var(--yellow)"></b> tàu đang chọn</div>
+      <div><b style="background:transparent;border:2px solid #e6f7ff"></b> vị trí trực tiếp (Kafka → Spark → MongoDB)</div>
     </div>
   </div>
 
@@ -98,7 +99,7 @@ svg text { fill:var(--muted); font-size:10px; }
     <li><b>Mỗi sáng</b>, mô hình đọc hành vi AIS của mọi tàu dầu vừa qua eo biển và chấm <b>điểm rủi ro bị EU/UK trừng phạt trong 6 tháng tới</b>. Danh sách bên <b>trái</b> là 30 tàu đáng để mắt nhất, kèm lý do.</li>
     <li><b>Bản đồ</b> phát lại vị trí thật (mỗi 10 phút). Tàu <span class="tag r">đỏ</span> là tàu đang bị theo dõi, để lại vệt 6 giờ.</li>
     <li><b>Trong ngày</b>, luật theo phút bắn <b>cảnh báo</b> (bên phải) khi tàu bị theo dõi đi qua cửa Skagen / Great Belt / Øresund: đây là lúc có thể lên tàu kiểm tra.</li>
-    <li>Nút <b>Đáp án</b> cho biết tàu nào sau đó bị cấm thật (dữ liệu là quá khứ 10/2025–03/2026, mô hình chưa từng thấy khi học).</li>
+    <li>Nút <b>Đáp án</b> cho biết tàu nào sau đó bị cấm thật (dữ liệu <span id="range"></span>, mô hình chưa từng thấy khi học).</li>
   </ol>
   <p class="hint" id="demo-hint">Gợi ý: đang mở sẵn ngày <b>29/10/2025</b> và chọn tàu <b>DOVE</b> (hạng 9). Bấm <b>▶ Phát</b>: khoảng <b>02:09</b> DOVE đi ra qua <b>Great Belt</b>, khoảng <b>17:10</b> qua <b>Skagen</b>, mớn nước <b>14,8 m</b> (đầy dầu; lúc đi vào chỉ khoảng 7,8 m). Bật <b>Đáp án</b>: DOVE bị EU/UK cấm ngày 24/04/2026.</p>
   <button id="go" class="on">Bắt đầu</button>
@@ -108,7 +109,7 @@ svg text { fill:var(--muted); font-size:10px; }
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 const $ = s => document.querySelector(s);
 const fmtT = m => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(Math.floor(m%60)).padStart(2,'0')}`;
-let META, HIST, DAY = null, tMin = 0, playing = false, last = 0, sel = null, answer = false, follow = false, shown = new Set();
+let META, HIST, LIVE = null, DAY = null, tMin = 0, playing = false, last = 0, sel = null, answer = false, follow = false, shown = new Set();
 const cache = {};
 
 const map = new maplibregl.Map({ container:'mapgl', style:'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
@@ -120,11 +121,23 @@ function getTooltip({object, layer}) {
   if (!object || !layer) return null;
   if (layer.id === 'heads') { const r = DAY.rank[object.id]; return `${META.vessels[object.id]?.n || object.id}${r && r <= 30 ? ` · hạng ${r}` : ''}\n${object.sog != null ? object.sog.toFixed(1)+' kn' : ''}`; }
   if (layer.id === 'gates') return object.name;
+  if (layer.id === 'live') return `${META.vessels[object.id]?.n || object.id} · trực tiếp ${new Date(object.t*1000).toISOString().slice(11, 16)}`;
   return null;
 }
 
+async function watchFromMongo(x) {
+  // Top 30 do batch ghi vào MongoDB (collection watchlist). Lỗi hoặc rỗng thì giữ bảng trong file tĩnh.
+  try {
+    const r = await fetch(`/api/watchlist?day=${encodeURIComponent(x.date)}`); const rows = r.ok ? await r.json() : [];
+    if (!rows.length) { x.src = 'file tĩnh'; return; }
+    const old = Object.fromEntries(x.watch.map(w => [w.id, w]));
+    x.watch = rows.map(w => ({id:w.vessel_id, rank:w.rank, score:w.score, why:w.why, y:old[w.vessel_id]?.y}));
+    for (const w of x.watch) x.rank[w.id] = w.rank;               // màu trên bản đồ theo đúng hạng trong MongoDB
+    x.src = 'MongoDB';
+  } catch (e) { console.warn('Không đọc được /api/watchlist', e); x.src = 'file tĩnh'; }
+}
 async function loadDay(d) {
-  if (!cache[d]) cache[d] = await (await fetch(`data/day/${d}.json`)).json();
+  if (!cache[d]) { const x = await (await fetch(`data/day/${d}.json`)).json(); await watchFromMongo(x); cache[d] = x; }
   DAY = cache[d]; shown = new Set(); $('#feed').innerHTML = ''; $('#day').value = d;
   for (const tr of DAY.tracks) { tr.path = []; for (let i = 0; i < tr.p.length; i += 2) tr.path.push([tr.p[i], tr.p[i+1]]); }
   const byId = Object.fromEntries(DAY.tracks.map(t => [t.id, t]));
@@ -164,6 +177,9 @@ function render() {
     new deck.ScatterplotLayer({ id:'heads', data:heads, getPosition:d => d.position, getFillColor:d => colorOf(d.id),
       getRadius:d => d.id === sel ? 9 : ((rankOf(d.id)||99) <= 30 ? 6 : 3.5), radiusUnits:'pixels', stroked:true, getLineColor:[15,20,32], lineWidthMinPixels:1,
       pickable:true, onClick:({object}) => select(object.id, true), updateTriggers:{getFillColor:[sel, DAY.date], getRadius:[sel, DAY.date]} }),
+    LIVE ? new deck.ScatterplotLayer({ id:'live', data:LIVE.vessels, getPosition:v => [v.lon, v.lat], getFillColor:v => colorOf(v.id, 200),
+      getRadius:v => (rankOf(v.id)||99) <= 30 ? 8 : 4, radiusUnits:'pixels', stroked:true, getLineColor:[230,247,255], lineWidthMinPixels:2,
+      pickable:true, onClick:({object}) => select(object.id, true), updateTriggers:{getFillColor:[sel, LIVE.t], getRadius:[DAY.date, LIVE.t]} }) : null,
   ].filter(Boolean) });
   $('#clock').textContent = `${DAY.date} ${fmtT(tMin)}`; $('#slider').value = Math.floor(tMin);
   // cảnh báo tới hạn
@@ -190,7 +206,7 @@ function pushAlert(e) {
 
 function renderWatch() {
   const n = META.watch_k; const w = DAY.watch.filter(x => x.rank <= n);
-  $('#wl-info').innerHTML = `${DAY.date}: ${DAY.n_present} tàu dầu vừa đi qua (3 ngày) → mô hình chọn <b>${n}</b> tàu. <span class="dot live" style="display:inline-block"></span> = đang trong vùng lúc này.`;
+  $('#wl-info').innerHTML = `${DAY.date}: ${DAY.n_present} tàu dầu vừa đi qua (3 ngày) → mô hình chọn <b>${n}</b> tàu (nguồn: ${DAY.src}). <span class="dot live" style="display:inline-block"></span> = đang trong vùng lúc này.`;
   $('#watch').innerHTML = w.map(x => { const v = META.vessels[x.id];
     return `<div class="row ${x.id === sel ? 'sel' : ''}" data-id="${x.id}"><div class="top"><span class="rk">${x.rank}</span><span class="dot"></span><span class="nm">${esc(v.n)}</span><span class="hint">${(x.score*100).toFixed(0)}</span></div>
       <div class="bar"><i style="width:${Math.min(100, x.score*100*1.2)}%"></i></div><div class="why">${x.why.join(' · ')}</div>
@@ -252,6 +268,7 @@ function jump(d) { tMin = 0; loadDay(d); }
   META = await (await fetch('data/meta.json')).json();
   HIST = await (await fetch('data/history.json')).json();
   const avail = []; for (const d of META.dates) avail.push(d);
+  $('#range').textContent = `từ ${META.dates[0]} tới ${META.dates[META.dates.length-1]}`;
   $('#day').innerHTML = avail.map(d => `<option>${d}</option>`).join('');
   $('#day').onchange = e => jump(e.target.value);
   $('#prev').onclick = () => { const i = META.dates.indexOf(DAY.date); if (i > 0) jump(META.dates[i-1]); };
@@ -271,7 +288,7 @@ function jump(d) { tMin = 0; loadDay(d); }
   requestAnimationFrame(tick);
 })();
 </script>
-<div id="live-alerts" style="position:fixed;right:396px;top:68px;width:300px;max-height:40vh;overflow:auto;z-index:20;background:rgba(22,29,44,.95);border:1px solid #26304a;border-radius:8px;padding:8px 10px;font-size:12px"><b>Cảnh báo trực tiếp (Kafka → Spark → MongoDB)</b><div id="live-list" class="hint">Đang chờ…</div></div>
+<div id="live-alerts" style="position:fixed;right:396px;top:68px;width:300px;max-height:40vh;overflow:auto;z-index:20;background:rgba(22,29,44,.95);border:1px solid #26304a;border-radius:8px;padding:8px 10px;font-size:12px"><b>Cảnh báo trực tiếp (Kafka → Spark → MongoDB)</b><div id="live-pos" class="hint" style="margin:4px 0">Đang chờ vị trí…</div><div id="live-list" class="hint">Đang chờ…</div></div>
 <script>
 async function pollLive() {
   try {
@@ -282,6 +299,14 @@ async function pollLive() {
       d.textContent = `${when} · #${a.rank} ${a.name}: ${what}`; return d; }));
     if (!rows.length) box.textContent = 'Chưa có cảnh báo cho ngày này';
   } catch (e) { console.warn('Không đọc được cảnh báo', e); }
+  try {
+    const x = await (await fetch('/api/live')).json(); const box = document.getElementById('live-pos');
+    if (!x.t) { LIVE = null; box.textContent = 'Chưa có vị trí trực tiếp'; return; }
+    const at = new Date(x.t*1000).toISOString(), day = at.slice(0, 10);
+    LIVE = day === DAY.date ? x : null;                              // chỉ vẽ khi bản đồ đang mở đúng ngày của luồng
+    box.textContent = `Vị trí trực tiếp: ${x.vessels.length} tàu, bản tin mới nhất ${day} ${at.slice(11, 16)}`
+      + (LIVE ? '' : ' (mở ngày này để thấy trên bản đồ)');
+  } catch (e) { console.warn('Không đọc được vị trí trực tiếp', e); }
 }
 setInterval(pollLive, 3000); pollLive();
 </script>

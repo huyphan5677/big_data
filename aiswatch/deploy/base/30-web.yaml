@@ -15,7 +15,7 @@ spec:
         aiswatch/role: compute
       initContainers:
         - name: pull
-          image: 10.10.0.10:30500/aiswatch:0.1.0
+          image: 10.10.0.10:30500/aiswatch:0.4.0
           command: ["python", "-m", "aiswatch.storage", "pull", "web/"]
           envFrom: &env
             - configMapRef: {name: aiswatch-config}
@@ -24,21 +24,22 @@ spec:
             - {name: data, mountPath: /data}
       containers:
         - name: web
-          image: 10.10.0.10:30500/aiswatch:0.1.0
-          command: ["python", "-m", "http.server", "8501", "--bind", "0.0.0.0", "--directory", "/data/web"]
+          image: 10.10.0.10:30500/aiswatch:0.4.0
+          command: ["python", "-m", "aiswatch.api"]        # phục vụ /data/web + /api/watchlist, /api/alerts, /api/live
+          envFrom: *env                                    # cần MONGO_URI, MONGO_DB
           ports:
             - containerPort: 8501
           readinessProbe:
-            httpGet: {path: /, port: 8501}
+            httpGet: {path: /healthz, port: 8501}
           livenessProbe:
-            httpGet: {path: /, port: 8501}
+            httpGet: {path: /healthz, port: 8501}
             initialDelaySeconds: 15
           resources:
             requests: {cpu: 100m, memory: 256Mi}
             limits: {memory: 1Gi}
           volumeMounts: *mount
         - name: sync
-          image: 10.10.0.10:30500/aiswatch:0.1.0
+          image: 10.10.0.10:30500/aiswatch:0.4.0
           command: ["python", "-m", "aiswatch.storage", "watch", "60", "web/"]
           envFrom: *env
           resources:
@@ -76,7 +77,7 @@ spec:
         aiswatch/role: compute
       initContainers:
         - name: pull
-          image: 10.10.0.10:30500/aiswatch:0.1.0
+          image: 10.10.0.10:30500/aiswatch:0.4.0
           command: ["python", "-m", "aiswatch.storage", "pull", "data/app/", "data/predict_all.parquet"]
           envFrom: &env2
             - configMapRef: {name: aiswatch-config}
@@ -85,7 +86,7 @@ spec:
             - {name: data, mountPath: /data}
       containers:
         - name: streamlit
-          image: 10.10.0.10:30500/aiswatch:0.1.0
+          image: 10.10.0.10:30500/aiswatch:0.4.0
           command: ["streamlit", "run", "app/app.py", "--global.developmentMode", "false", "--server.address", "0.0.0.0",
                     "--server.port", "8502", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
           ports:
