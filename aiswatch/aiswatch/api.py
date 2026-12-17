@@ -10,12 +10,16 @@ LIVE_WINDOW_S = 3600   # /api/live: bỏ tàu im lặng quá 1 giờ (giờ củ
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Không để trình duyệt giữ bản cũ: file dữ liệu đổi nội dung nhưng giữ nguyên tên
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
     def send_json(self, value, code=200):
         body = json.dumps(value, ensure_ascii=False).encode()
         self.send_response(code)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Content-Length', str(len(body)))
-        self.send_header('Cache-Control', 'no-store')
         self.end_headers()
         self.wfile.write(body)
 

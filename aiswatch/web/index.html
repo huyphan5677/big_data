@@ -137,7 +137,7 @@ async function watchFromMongo(x) {
   } catch (e) { console.warn('Không đọc được /api/watchlist', e); x.src = 'file tĩnh'; }
 }
 async function loadDay(d) {
-  if (!cache[d]) { const x = await (await fetch(`data/day/${d}.json`)).json(); await watchFromMongo(x); cache[d] = x; }
+  if (!cache[d]) { const x = await (await fetch(`data/day/${d}.json`, {cache:'no-store'})).json(); await watchFromMongo(x); cache[d] = x; }
   DAY = cache[d]; shown = new Set(); $('#feed').innerHTML = ''; $('#day').value = d;
   for (const tr of DAY.tracks) { tr.path = []; for (let i = 0; i < tr.p.length; i += 2) tr.path.push([tr.p[i], tr.p[i+1]]); }
   const byId = Object.fromEntries(DAY.tracks.map(t => [t.id, t]));
@@ -265,8 +265,8 @@ function setPlay(p) { playing = p; $('#play').textContent = p ? '⏸ Dừng' : '
 function jump(d) { tMin = 0; loadDay(d); }
 
 (async () => {
-  META = await (await fetch('data/meta.json')).json();
-  HIST = await (await fetch('data/history.json')).json();
+  META = await (await fetch('data/meta.json', {cache:'no-store'})).json();
+  HIST = await (await fetch('data/history.json', {cache:'no-store'})).json();
   const avail = []; for (const d of META.dates) avail.push(d);
   $('#range').textContent = `từ ${META.dates[0]} tới ${META.dates[META.dates.length-1]}`;
   $('#day').innerHTML = avail.map(d => `<option>${d}</option>`).join('');
