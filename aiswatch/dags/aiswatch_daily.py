@@ -11,7 +11,7 @@ START = pendulum.datetime(2026, 2, 26, tz='UTC')
 END = pendulum.datetime(2026, 4, 1, 12, tz='UTC')  # lần chạy cuối 01/04 06:00 xử lý ngày 31/03; đặt None khi chạy thật hằng ngày
 ENV = [k8s.V1EnvFromSource(config_map_ref=k8s.V1ConfigMapEnvSource(name='aiswatch-config')),
        k8s.V1EnvFromSource(secret_ref=k8s.V1SecretEnvSource(name='aiswatch-secrets'))]
-# Tách khỏi bucket demo: publish gộp lại toàn bộ kết quả nên không được ghi đè dữ liệu demo.
+# ConfigMap đã trỏ sang bộ live; ghi rõ ở đây để DAG không bao giờ ghi nhầm vào bucket/db demo cũ (giữ lại để quay lui).
 LIVE = {'S3_BUCKET': 'aiswatch-live', 'MONGO_DB': 'aiswatch_live', 'AISWATCH_MODE': 'live'}
 VOL = k8s.V1Volume(name='scratch', empty_dir=k8s.V1EmptyDirVolumeSource(size_limit='12Gi'))
 MOUNT = k8s.V1VolumeMount(name='scratch', mount_path='/data')

@@ -9,7 +9,7 @@ WEB = DATA/'web/data'
 
 
 def db():
-    return MongoClient(os.environ['MONGO_URI'], serverSelectionTimeoutMS=10000)[os.environ.get('MONGO_DB', 'aiswatch')]
+    return MongoClient(os.environ['MONGO_URI'], serverSelectionTimeoutMS=10000)[os.environ.get('MONGO_DB', 'aiswatch_live')]
 
 
 def ensure_indexes(d=None):
@@ -19,6 +19,7 @@ def ensure_indexes(d=None):
     d.alerts.create_index([('date', ASCENDING), ('t', DESCENDING)])
     d.positions.create_index([('loc', '2dsphere')])
     d.positions.create_index('ingested_at', expireAfterSeconds=7*86400)
+    d.vessel_state.create_index([('ts', DESCENDING)])     # /api/live tìm bản tin mới nhất
 
 
 def load_web_day(day, d=None):
