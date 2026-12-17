@@ -1,0 +1,123 @@
+# Giao diện xem trực quan các kho dữ liệu trong namespace aiswatch:
+# Kafka UI, mongo-express, SeaweedFS (filer + master), docker-registry-ui.
+# Tất cả đi qua Traefik với cùng mật khẩu basic-auth của trang monitor.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: kafka-ui, namespace: aiswatch, labels: {app: kafka-ui}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: kafka-ui}}
+  template:
+    metadata: {labels: {app: kafka-ui}}
+    spec:
+      nodeSelector: {aiswatch/role: compute}
+      containers:
+        - name: kafka-ui
+          image: provectuslabs/kafka-ui:v0.7.2
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: KAFKA_CLUSTERS_0_NAME, value: aiswatch}
+            - {name: KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS, value: "kafka:9092"}
+            - {name: JAVA_OPTS, value: "-Xmx256m"}       # giới hạn heap Java cho nhẹ
+          resources:
+            requests: {cpu: 50m, memory: 256Mi}
+            limits: {memory: 512Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: kafka-ui, namespace: aiswatch}
+spec:
+  selector: {app: kafka-ui}
+  ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: mongo-express, namespace: aiswatch, labels: {app: mongo-express}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: mongo-express}}
+  template:
+    metadata: {labels: {app: mongo-express}}
+    spec:
+      nodeSelector: {aiswatch/role: compute}
+      containers:
+        - name: mongo-express
+          image: mongo-express:1.0.2
+          ports: [{containerPort: 8081}]
+          env:
+            - name: ME_CONFIG_MONGODB_URL               # dùng lại chuỗi kết nối của ứng dụng
+              valueFrom: {secretKeyRef: {name: aiswatch-secrets, key: MONGO_URI}}
+            - {name: ME_CONFIG_BASICAUTH, value: "false"} # Traefik đã hỏi mật khẩu
+            - {name: ME_CONFIG_MONGODB_ENABLE_ADMIN, value: "true"}
+          resources:
+            requests: {cpu: 20m, memory: 64Mi}
+            limits: {memory: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: mongo-express, namespace: aiswatch}
+spec:
+  selector: {app: mongo-express}
+  ports: [{port: 8081, targetPort: 8081}]
+---
+# SeaweedFS đã có sẵn giao diện filer (8888) và master (9333), chỉ cần thêm Service
+apiVersion: v1
+kind: Service
+metadata: {name: seaweedfs-ui, namespace: aiswatch}
+spec:
+  selector: {app: seaweedfs}
+  ports:
+    - {name: filer, port: 8888, targetPort: 8888}
+    - {name: master, port: 9333, targetPort: 9333}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: registry-ui, namespace: aiswatch, labels: {app: registry-ui}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: registry-ui}}
+  template:
+    metadata: {labels: {app: registry-ui}}
+    spec:
+      nodeSelector: {aiswatch/role: compute}
+      containers:
+        - name: registry-ui
+          image: joxit/docker-registry-ui:2.5.7
+          ports: [{containerPort: 80}]
+          env:
+            - {name: SINGLE_REGISTRY, value: "true"}
+            - {name: REGISTRY_TITLE, value: "aiswatch registry"}
+            - {name: NGINX_PROXY_PASS_URL, value: "http://registry.registry.svc.cluster.local:5000"}
+            - {name: DELETE_IMAGES, value: "false"}     # chỉ xem, không cho xoá image
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {memory: 128Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: registry-ui, namespace: aiswatch}
+spec:
+  selector: {app: registry-ui}
+  ports: [{port: 80, targetPort: 80}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tools
+  namespace: aiswatch
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.middlewares: aiswatch-basic-auth@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: kafka.aiswatch.lab
+      http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: kafka-ui, port: {number: 8080}}}}]}
+    - host: mongo.aiswatch.lab
+      http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: mongo-express, port: {number: 8081}}}}]}
+    - host: s3.aiswatch.lab
+      http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: seaweedfs-ui, port: {number: 8888}}}}]}
+    - host: seaweed.aiswatch.lab
+      http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: seaweedfs-ui, port: {number: 9333}}}}]}
+    - host: registry.aiswatch.lab
+      http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: registry-ui, port: {number: 80}}}}]}
