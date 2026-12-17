@@ -10,15 +10,15 @@ metadata:
   namespace: aiswatch
 data:
   AISWATCH_DATA: /data
-  AISWATCH_MODE: demo
+  AISWATCH_MODE: live
   S3_ENDPOINT: http://seaweedfs:8333
-  S3_BUCKET: aiswatch
+  S3_BUCKET: aiswatch-live
   SPARK_CORES: "2"
   SPARK_MEM: 3g
   WATCH_K: "30"
   BIND: 0.0.0.0
   PORT_VIZ: "8501"
   PORT_APP: "8502"
-  MONGO_DB: aiswatch
+  MONGO_DB: aiswatch_live
   KAFKA_BOOTSTRAP: kafka:9092
   PUSHGATEWAY_URL: http://pushgateway:9091

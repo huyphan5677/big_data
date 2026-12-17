@@ -14,7 +14,7 @@ from botocore.config import Config
 from botocore.exceptions import ClientError
 
 ROOT = Path(os.environ.get('AISWATCH_DATA', '/data')).resolve()
-BUCKET = os.environ.get('S3_BUCKET', 'aiswatch')
+BUCKET = os.environ.get('S3_BUCKET', 'aiswatch-live')
 
 
 def client():

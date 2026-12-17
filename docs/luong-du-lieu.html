@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aiswatch – Đường đi của dữ liệu</title>
+<style>
+  :root {
+    --ink: #0E1B2B; --paper: #FAFAF7; --muted: #5A6472; --line: #D8D3C8; --tint: #F0EDE6;
+    --teal: #1F6F80; --h: #7B5A9C; --a: #B5473F; --b: #3B6FB0; --c: #C7860A;
+    --b-bg: #E8EFF8; --c-bg: #FBF1DE; --a-bg: #F7E9E7; --h-bg: #EFE9F5; --g-bg: #E6F1F3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--paper); }
+  header { background: var(--ink); color: #F5F3EE; padding: 40px 24px 32px; }
+  header .wrap { max-width: 1080px; margin: 0 auto; }
+  header p.eyebrow { color: #7FB8C4; letter-spacing: .15em; font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+  header h1 { margin: 0 0 8px; font-size: 36px; }
+  header p { margin: 0; color: #C9D1DA; }
+  nav { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+  nav .wrap { max-width: 1080px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+  nav a { color: var(--teal); text-decoration: none; white-space: nowrap; }
+  nav a:hover { text-decoration: underline; }
+  main { max-width: 1080px; margin: 0 auto; padding: 8px 24px 80px; }
+  h2 { margin: 56px 0 12px; font-size: 26px; padding-top: 8px; }
+  h2 .n { display: inline-block; width: 36px; height: 36px; line-height: 36px; text-align: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: 17px; margin-right: 10px; vertical-align: 3px; }
+  h3 { margin: 28px 0 8px; font-size: 19px; }
+  p, li { max-width: 860px; }
+  code { font: 14px/1.4 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; background: var(--tint); padding: 1px 5px; border-radius: 4px; }
+  pre { font: 13.5px/1.5 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; background: #0F1A28; color: #E3E8EE; padding: 16px 18px; border-radius: 10px; overflow-x: auto; }
+  pre code { background: none; padding: 0; color: inherit; }
+  pre .k { color: #8FD3E0; } pre .s { color: #F2C879; } pre .c { color: #7D8A99; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 8px; background: #fff; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--tint); font-weight: 600; }
+  .note { border-radius: 10px; padding: 14px 18px; margin: 16px 0; background: var(--g-bg); }
+  .note.warn { background: #FDF0E6; }
+  .note b:first-child { display: block; margin-bottom: 4px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; vertical-align: 2px; }
+  .tag.h { background: var(--h); } .tag.a { background: var(--a); } .tag.b { background: var(--b); } .tag.c { background: var(--c); }
+
+  /* Sơ đồ tổng quan */
+  .flow { display: grid; gap: 14px; margin: 20px 0; }
+  .lane { border-radius: 14px; padding: 14px 16px 16px; }
+  .lane > .title { font-size: 13px; font-weight: 700; letter-spacing: .08em; margin-bottom: 10px; }
+  .lane.src { background: #fff; border: 1px dashed var(--muted); }
+  .lane.bat { background: var(--b-bg); } .lane.bat > .title { color: var(--b); }
+  .lane.srv { background: var(--g-bg); } .lane.srv > .title { color: var(--teal); }
+  .lane.spd { background: var(--c-bg); } .lane.spd > .title { color: #A06A00; }
+  .lane.web { background: var(--h-bg); } .lane.web > .title { color: var(--h); }
+  .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; flex: 1 1 0; font-size: 13.5px; }
+  .box b { display: block; font-size: 14.5px; overflow-wrap: normal; }
+  @media (min-width: 900px) { .chain { flex-wrap: nowrap; } }
+  @media (max-width: 899px) { .box { flex: 1 1 140px; } }
+  .box small { color: var(--muted); }
+  .arrow { align-self: center; color: var(--muted); font-size: 20px; flex: 0 0 auto; }
+  .down { text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* Dòng thời gian */
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 16px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+  .timeline div { padding: 12px 14px; border-right: 1px solid var(--line); font-size: 14.5px; }
+  .timeline div:last-child { border-right: 0; }
+  .timeline b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .timeline .now { background: var(--c-bg); }
+  .timeline .run { background: var(--b-bg); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  @media (max-width: 760px) { .two, .timeline { grid-template-columns: 1fr; } .timeline div { border-right: 0; border-bottom: 1px solid var(--line); } }
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">AISWATCH · TÀI LIỆU HỌC</p>
+    <h1>Đường đi của dữ liệu</h1>
+    <p>Từ hai nguồn trên internet, qua lớp batch và lớp speed, tới trang giám sát. Số liệu trong tài liệu lấy từ cụm đang chạy ngày 16/12/2026.</p>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#tong-quan">0. Tổng quan</a>
+  <a href="#nguon">1. Nguồn</a>
+  <a href="#hai-bo">2. Hai bộ dữ liệu</a>
+  <a href="#batch">3. Batch</a>
+  <a href="#publish">4. Publish</a>
+  <a href="#producer">5. Producer</a>
+  <a href="#spark">6. Kafka → Spark</a>
+  <a href="#mongo">7. MongoDB</a>
+  <a href="#web">8. Trang monitor</a>
+  <a href="#s3-mongo">9. S3 và MongoDB</a>
+  <a href="#xem">10. Tự xem</a>
+  <a href="#ton-dong">11. Đã xử lý</a>
+</div></nav>
+
+<main>
+
+<!-- ================================================================ -->
+<h2 id="tong-quan"><span class="n">0</span>Bức tranh tổng quan</h2>
+<p>Hệ thống theo kiến trúc <b>Lambda</b>: lớp <b>batch</b> chạy mỗi ngày một lần để trả lời <i>"tàu nào đáng ngờ?"</i>, lớp <b>speed</b> chạy liên tục để trả lời <i>"tàu đáng ngờ đó đang làm gì ngay lúc này?"</i>. Hai lớp gặp nhau ở MongoDB.</p>
+
+<div class="flow">
+  <div class="lane src">
+    <div class="title">NGUỒN · INTERNET</div>
+    <div class="chain">
+      <div class="box"><b>aisdata.ais.dk</b><small>Vị trí tàu, 1 zip/ngày ~650 MB</small></div>
+      <div class="box"><b>data.opensanctions.org</b><small>Danh sách tàu bị cấm vận EU/UK</small></div>
+    </div>
+  </div>
+  <div class="down">▼ Airflow tải về mỗi ngày</div>
+  <div class="lane bat">
+    <div class="title">LỚP BATCH · Airflow · mỗi ngày 06:00 UTC · lưu trên S3 bucket aiswatch-live</div>
+    <div class="chain">
+      <div class="box"><b>tmp / labels</b><small>thô</small></div><span class="arrow">→</span>
+      <div class="box"><b>bronze</b><small>CSV → Parquet</small></div><span class="arrow">→</span>
+      <div class="box"><b>silver</b><small>sạch, bỏ trùng</small></div><span class="arrow">→</span>
+      <div class="box"><b>features_<wbr>day</b><small>hành vi 1 ngày</small></div><span class="arrow">→</span>
+      <div class="box"><b>features_<wbr>rolling</b><small>cửa sổ 30 ngày</small></div><span class="arrow">→</span>
+      <div class="box"><b>predict</b><small>điểm XGBoost</small></div><span class="arrow">→</span>
+      <div class="box"><b>publish</b><small>D.json + watchlist</small></div>
+    </div>
+  </div>
+  <div class="down">▼ publish ghi kết quả cuối</div>
+  <div class="lane srv">
+    <div class="title">KHO PHỤC VỤ · MongoDB</div>
+    <div class="chain">
+      <div class="box"><b>watchlist</b><small>top 30 mỗi ngày · batch ghi</small></div>
+      <div class="box"><b>positions</b><small>mọi vị trí · Spark ghi</small></div>
+      <div class="box"><b>vessel_state</b><small>vị trí mới nhất · Spark ghi</small></div>
+      <div class="box"><b>alerts</b><small>cảnh báo · Spark ghi</small></div>
+    </div>
+  </div>
+  <div class="lane spd">
+    <div class="title">LỚP SPEED · liên tục · vài giây</div>
+    <div class="chain">
+      <div class="box"><b>producer</b><small>phát lại D.json (demo)</small></div><span class="arrow">→</span>
+      <div class="box"><b>Kafka</b><small>ais.positions</small></div><span class="arrow">→</span>
+      <div class="box"><b>Spark Streaming</b><small>tra watchlist D−1, áp 2 luật</small></div><span class="arrow">→</span>
+      <div class="box"><b>MongoDB</b><small>positions, vessel_state, alerts</small></div>
+    </div>
+  </div>
+  <div class="down">▼</div>
+  <div class="lane web">
+    <div class="title">HIỂN THỊ · monitor.aiswatch.lab</div>
+    <div class="chain">
+      <div class="box"><b>Bản đồ</b><small>đọc file D.json từ S3</small></div>
+      <div class="box"><b>Top 30</b><small>MongoDB watchlist</small></div>
+      <div class="box"><b>Trực tiếp</b><small>MongoDB alerts + vessel_state mỗi 3 giây</small></div>
+    </div>
+  </div>
+</div>
+
+<p><b>Một câu tóm tắt:</b> Internet → S3 (xử lý dần qua từng tầng) → MongoDB (kết quả cuối) → lớp speed dùng kết quả đó để cảnh báo → trang web hiển thị.</p>
+
+<!-- ================================================================ -->
+<h2 id="nguon"><span class="n">1</span>Hai nguồn dữ liệu trên internet</h2>
+
+<div class="two">
+  <div class="card">
+    <h4>Nguồn 1 · AIS Đan Mạch · <i>tàu đã đi đâu</i></h4>
+    <p>Mọi tàu lớn bắt buộc bật AIS, một máy phát vô tuyến báo vị trí vài giây một lần. Cục Hàng hải Đan Mạch thu lại và đăng mỗi ngày một file <code>aisdk-YYYY-MM-DD.zip</code> (~650 MB, hàng triệu dòng CSV).</p>
+    <p>Task tải: <code>download</code> · code <code>aiswatch/pipeline.py</code></p>
+  </div>
+  <div class="card">
+    <h4>Nguồn 2 · OpenSanctions · <i>tàu nào đã bị cấm</i></h4>
+    <p>Kho tổng hợp danh sách trừng phạt. Hệ thống tải 4 bộ: <code>eu_fsf</code>, <code>eu_sanctions_map</code>, <code>eu_journal_sanctions</code>, <code>gb_fcdo_sanctions</code>.</p>
+    <p>Task tải: <code>refresh_labels</code> · code <code>aiswatch/labels.py</code></p>
+  </div>
+</div>
+
+<h3>Các cột chính của AIS</h3>
+<table>
+  <tr><th>Nhóm</th><th>Cột</th><th>Ý nghĩa</th></tr>
+  <tr><td>Tàu nào</td><td><code>MMSI</code></td><td>Số nhận dạng máy phát, như "số điện thoại" của tàu</td></tr>
+  <tr><td></td><td><code>IMO</code>, <code>Name</code>, <code>Callsign</code></td><td>Số đăng kiểm cố định, tên tàu, hô hiệu</td></tr>
+  <tr><td></td><td><code>Ship type</code>, <code>Length</code>, <code>Width</code></td><td>Loại tàu (chở dầu, chở hàng…) và kích thước</td></tr>
+  <tr><td>Ở đâu, lúc nào</td><td><code># Timestamp</code>, <code>Latitude</code>, <code>Longitude</code></td><td>Thời điểm và tọa độ</td></tr>
+  <tr><td>Đang làm gì</td><td><code>SOG</code>, <code>COG</code>, <code>Heading</code>, <code>Navigational status</code></td><td>Tốc độ, hướng đi, hướng mũi, trạng thái (chạy, neo, cập cảng)</td></tr>
+  <tr><td></td><td><code>Draught</code>, <code>Destination</code></td><td>Mớn nước (lớn = chở đầy), cảng đến</td></tr>
+</table>
+
+<h3>Thông tin lấy từ OpenSanctions</h3>
+<p>Với mỗi tàu bị cấm: <code>imoNumber</code>, <code>mmsi</code> (để khớp với AIS), <code>name</code> và <b><code>listingDate</code> – ngày bị đưa vào danh sách</b>. Kết quả gộp thành <code>data/labels/vessels_first_listed.parquet</code>.</p>
+
+<table>
+  <tr><th></th><th>AIS</th><th>OpenSanctions</th></tr>
+  <tr><td>Tải gì</td><td>File của <b>đúng ngày D</b></td><td><b>Bản mới nhất</b>, không theo ngày</td></tr>
+  <tr><td>Lưu thế nào</td><td>Mỗi ngày 1 file riêng (tạm, xử lý xong thì xoá)</td><td><b>Ghi đè</b> bản cũ trong <code>data/labels/</code></td></tr>
+  <tr><td>Tải lỗi</td><td>Thử lại 3 lần, mỗi lần cách 30 phút; vẫn lỗi thì DAG dừng</td><td>Dùng tạm bản cũ, DAG chạy tiếp</td></tr>
+</table>
+
+<div class="note">
+  <b>Vì sao cần cả hai nguồn</b>
+  AIS cho biết <i>hành vi</i>, OpenSanctions cho biết <i>ai đã bị bắt</i>. Mô hình học "những tàu đã bị cấm từng hành xử thế nào" rồi tìm tàu <b>chưa bị cấm</b> nhưng hành xử giống vậy. Nhờ có <code>listingDate</code>, khi chấm ngày D hệ thống chỉ coi tàu là "đã bị cấm" nếu ngày bị cấm ≤ D, nên chạy lại ngày cũ không bị "nhìn trước tương lai".
+</div>
+
+<!-- ================================================================ -->
+<h2 id="hai-bo"><span class="n">2</span>Hai bộ dữ liệu: <code>aiswatch</code> và <code>aiswatch-live</code></h2>
+<p>Chỉ có <b>một hệ thống, một bộ code</b>, nhưng đã chạy ở hai nơi nên có hai bộ kết quả, cất ở hai ngăn riêng để không ghi đè nhau. <b>Hiện cả hệ thống chỉ dùng bộ <code>aiswatch-live</code></b>; bộ demo <code>aiswatch</code> được giữ lại để quay lui, không pod nào đọc nữa.</p>
+
+<table>
+  <tr><th></th><th><code>aiswatch</code> – bộ demo</th><th><code>aiswatch-live</code> – bộ chạy thật</th></tr>
+  <tr><td>Ai tạo</td><td><span class="tag h">Huy</span> chạy <code>run.sh</code> trên 1 máy</td><td><span class="tag b">B</span> Airflow trên K8s</td></tr>
+  <tr><td>Lên S3 bằng cách</td><td><span class="tag a">A</span> đẩy nguyên bộ lên (bước 10 của A)</td><td>Mỗi task Airflow tự đẩy kết quả</td></tr>
+  <tr><td>Khoảng ngày</td><td>182 ngày: 01/10/2025 → 31/03/2026</td><td>35 ngày xử lý: 25/02 → 31/03/2026<br>6 ngày có kết quả: 26/03 → 31/03/2026</td></tr>
+  <tr><td>MongoDB đi kèm</td><td><code>aiswatch</code> · watchlist 5.460 dòng</td><td><code>aiswatch_live</code> · watchlist 180 dòng</td></tr>
+  <tr><td>Dung lượng S3</td><td>92 MB</td><td>132 MB (66 MB là danh sách cấm vận)</td></tr>
+  <tr><td>Ai đang dùng</td><td>Không ai (giữ để quay lui)</td><td>Mọi pod: monitor, results, producer, Spark, Airflow</td></tr>
+</table>
+
+<p>Pod nào dùng bộ nào là do <b>ConfigMap <code>aiswatch-config</code></b> quyết định (hiện đặt <code>S3_BUCKET=aiswatch-live</code>, <code>MONGO_DB=aiswatch_live</code>, <code>AISWATCH_MODE=live</code>). Các pod Airflow còn ghi cứng biến <code>LIVE</code> trong <code>dags/aiswatch_daily.py</code> để không bao giờ ghi nhầm vào bộ demo. Muốn quay lại bộ demo: sửa 3 dòng đó trong <code>deploy/base/00-config.yaml</code> rồi chạy lại <code>deploy/chuyen-sang-live.sh</code>.</p>
+
+<div class="note">
+  <b>Vì sao 35 ngày chỉ ra 6 ngày kết quả</b>
+  Chấm điểm ngày D cần hành vi 30 ngày trước đó (D−29 → D). Ngày 26/03 là ngày đầu tiên có đủ 30 ngày lịch sử phía trước. Lớp speed lại cần watchlist của ngày hôm trước, nên chỉ phát lại được 5 ngày (27/03 → 31/03).
+</div>
+
+<p>Các phần sau mô tả luồng theo <b>bộ live</b>.</p>
+
+<!-- ================================================================ -->
+<h2 id="batch"><span class="n">3</span>Lớp batch: Airflow xử lý một ngày</h2>
+
+<p>DAG <code>aiswatch_daily</code> chạy <b>06:00 UTC (13:00 giờ Việt Nam)</b> mỗi ngày (<code>schedule='0 6 * * *'</code>), và <b>xử lý ngày hôm qua</b> (<code>DAY = ds − 1</code>) vì file AIS của một ngày chỉ có sau khi ngày đó kết thúc. Mỗi task là <b>một pod riêng</b> (KubernetesExecutor), xong thì bị xoá. Vì pod không giữ được file, mỗi task làm theo nhịp:</p>
+<pre><code>pull (kéo file cần từ S3 về pod) → chạy → push (đẩy kết quả lên S3) → pod bị xoá</code></pre>
+
+<table>
+  <tr><th>#</th><th>Task</th><th>Đọc</th><th>Ghi (bucket <code>aiswatch-live</code>)</th><th>Ý nghĩa</th></tr>
+  <tr><td>1</td><td><code>refresh_labels</code></td><td>Internet: opensanctions.org</td><td><code>data/labels/</code></td><td>Danh sách cấm vận mới nhất</td></tr>
+  <tr><td>2</td><td><code>download</code></td><td>Internet: aisdata.ais.dk</td><td><code>data/tmp/D.zip</code></td><td>Zip AIS thô ~650 MB</td></tr>
+  <tr><td>3</td><td><code>bronze</code> + GX</td><td><code>tmp/D.zip</code></td><td><code>data/bronze/date=D/</code>, <code>data/vessel_day/</code></td><td>CSV → Parquet đúng kiểu dữ liệu; tóm tắt từng tàu trong ngày</td></tr>
+  <tr><td>4</td><td><code>silver</code> + GX</td><td><code>bronze/</code></td><td><code>data/silver/date=D/</code></td><td>Bỏ bản tin trùng (~40%), đánh dấu tọa độ sai, MMSI sai</td></tr>
+  <tr><td>5</td><td><code>features_day</code> + GX</td><td><code>silver/</code></td><td><code>data/features_day/date=D/</code></td><td>Hành vi 1 ngày: tắt AIS, gặp tàu khác, qua cửa eo biển…</td></tr>
+  <tr><td>6a</td><td><code>tracks</code></td><td><code>silver/</code>, <code>labels/</code></td><td><code>data/app/tracks/date=D.parquet</code></td><td>Đường đi tàu dầu, 10 phút 1 điểm</td></tr>
+  <tr><td>6b</td><td><code>rolling</code> + GX</td><td><code>features_day/</code> của 30 ngày</td><td><code>data/features_rolling/date=D/</code></td><td>Đặc trưng cửa sổ 30 ngày (D−29 → D)</td></tr>
+  <tr><td>7</td><td><code>predict</code> + GX</td><td><code>features_rolling/</code></td><td><code>data/predict/date=D/</code></td><td>Điểm nghi ngờ (XGBoost) của từng tàu</td></tr>
+  <tr><td>8</td><td><code>publish</code></td><td><code>predict/</code>, <code>app/</code></td><td><code>web/data/day/D.json</code>, <code>data/app/</code> + <b>MongoDB <code>watchlist</code></b></td><td>Gói kết quả cho web và kho phục vụ</td></tr>
+  <tr><td>9</td><td><code>cleanup</code></td><td></td><td>Xoá <code>tmp/D.zip</code>, <code>bronze/</code>, <code>silver/</code></td><td>Giữ kho nhỏ: chỉ ~2 MB/ngày ở lại</td></tr>
+</table>
+
+<p>Các bước <code>gx_*</code> (Great Expectations) kiểm tra chất lượng; dữ liệu sai thì DAG dừng. Kết quả ghi vào <code>data/gx/</code> và đẩy metric lên Prometheus qua Pushgateway.</p>
+
+<div class="note">
+  <b>Tên bronze, silver</b>
+  Lấy từ cách đặt tên "medallion" trong big data: đồng là dữ liệu thô vừa đổi định dạng, bạc là đã làm sạch, tầng vàng là đặc trưng và kết quả.
+</div>
+
+<div class="note">
+  <b><code>date=D</code> nghĩa là "tính đến hết ngày D"</b>
+  <code>predict/date=D</code> dùng dữ liệu D−29 → D, <i>gồm cả ngày D</i>. Vì vậy nó chỉ có vào sáng D+1, và lớp speed khi canh ngày D phải dùng watchlist của D−1.
+</div>
+
+<div class="timeline">
+  <div><b>28/10</b>Ngày D−1 kết thúc. Sáng 29/10 có watchlist <code>date=2025-10-28</code>.</div>
+  <div class="now"><b>29/10 (ngày D)</b>Tàu chạy, phát AIS. Lớp speed canh bằng <b>watchlist 28/10</b>.</div>
+  <div class="run"><b>30/10 06:00 UTC</b>DAG tải zip 29/10, chấm cửa sổ 30/09 → 29/10, ghi <code>predict/date=2025-10-29</code>.</div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="publish"><span class="n">4</span>Publish: file <code>D.json</code> và watchlist</h2>
+
+<p>Task <code>publish</code> (<code>aiswatch/publish.py</code>, hàm <code>web()</code>) gộp <b>đường đi</b> và <b>kết quả chấm</b> của <b>cùng ngày D</b> vào một file, để trang monitor chỉ cần tải 1 file khi chọn một ngày.</p>
+
+<pre><code>zip AIS ngày D → bronze → silver ─┬─▶ tracks → data/app/tracks/date=D.parquet ─┐
+                                  └─▶ features → predict → data/predict/ ──────┤
+OpenSanctions ──────────────────────────────▲                                  ▼
+                                                                  publish.web()
+                                                         ├─▶ S3 web/data/day/D.json
+                                                         └─▶ MongoDB watchlist (top 30)</code></pre>
+
+<table>
+  <tr><th>Khoá trong D.json</th><th>Lấy từ</th><th>Nội dung</th></tr>
+  <tr><td><code>date</code>, <code>t0</code></td><td></td><td>Ngày D và mốc 00:00 UTC (giây)</td></tr>
+  <tr><td><code>tracks</code></td><td><code>tracks/date=D.parquet</code></td><td>Mỗi tàu: <code>id</code>, <code>p</code> = [lon, lat, lon, lat…], <code>t</code> = phút từ 00:00, <code>dr</code> = mớn nước</td></tr>
+  <tr><td><code>watch</code></td><td><code>predict/</code></td><td>Top 40: hạng, điểm, lý do</td></tr>
+  <tr><td><code>score</code>, <code>rank</code></td><td><code>predict/</code></td><td>Điểm, hạng của mọi tàu được chấm</td></tr>
+  <tr><td><code>events</code></td><td>tính từ <code>tracks</code></td><td>Các lượt qua cửa eo biển, tính sẵn để vẽ bản đồ</td></tr>
+</table>
+
+<p>Watchlist được chép thêm vào MongoDB (<code>serving.load_web_day</code>): chỉ lấy top 30, không tính lại gì. Mỗi dòng có <code>date</code>, <code>vessel_id</code>, <code>name</code>, <code>rank</code>, <code>score</code>, <code>why</code>.</p>
+
+<table>
+  <tr><th>Ai dùng D.json</th><th>Dùng phần</th></tr>
+  <tr><td>Producer</td><td><b>Chỉ</b> <code>tracks</code> và <code>t0</code></td></tr>
+  <tr><td>Trang monitor</td><td><code>tracks</code> (vẽ đường), <code>watch</code> (bảng top), <code>events</code> (lượt qua cửa)</td></tr>
+  <tr><td><code>serving.load_web_day</code></td><td><code>watch</code> → MongoDB</td></tr>
+</table>
+
+<div class="note warn">
+  <b>Hai thứ tên na ná nhau</b>
+  <b>publish</b> là task Airflow của batch: đọc parquet, ghi <code>D.json</code> và watchlist.<br>
+  <b>producer</b> là chương trình demo của lớp speed: đọc <code>D.json</code>, gửi vào Kafka.
+</div>
+
+<!-- ================================================================ -->
+<h2 id="producer"><span class="n">5</span>Producer: bơm bản tin vào Kafka</h2>
+
+<p>Producer (<code>aiswatch/producer.py</code>, 44 dòng) là bất cứ chương trình nào <b>gửi</b> dữ liệu vào Kafka. Ở đây nó chạy <b>trong pod <code>toolbox</code></b>, chỉ khi có người gõ lệnh, gửi xong một ngày thì dừng.</p>
+
+<pre><code><span class="c"># ① kéo web/ từ S3 về đĩa pod toolbox, ② phát lại ngày 29/10/2025 nhanh gấp 50 lần</span>
+kubectl -n aiswatch exec deploy/toolbox -- bash -c '
+  python -m aiswatch.storage pull web/
+  python -m aiswatch.producer --day 2025-10-29 --speed 50'</code></pre>
+
+<h3>Producer làm 3 việc</h3>
+<ol>
+  <li><b>Đọc file và rã thành từng bản tin</b>: mỗi điểm trên đường đi của mỗi tàu thành một bản tin, xếp theo thời gian.</li>
+  <li><b>Kết nối Kafka</b> (<code>kafka:9092</code>), <code>acks=all</code> (chờ Kafka ghi xuống ổ), <code>enable.idempotence</code> (gửi lại không bị trùng).</li>
+  <li><b>Gửi đúng nhịp thời gian</b>: hai điểm cách nhau 10 phút ngoài đời thì chờ 10 phút ÷ 50 = 12 giây. Một ngày 24 giờ thành ~29 phút. <code>key = vessel_id</code> để mọi bản tin của một tàu vào cùng partition, giữ đúng thứ tự.</li>
+</ol>
+
+<h3>Một bản tin thật trong Kafka</h3>
+<pre><code>key: IMO9378163
+value: {<span class="k">"vessel_id"</span>: <span class="s">"IMO9378163"</span>, <span class="k">"ts"</span>: 1761696420, <span class="k">"lat"</span>: 57.6777, <span class="k">"lon"</span>: 10.6635, 
+       <span class="k">"draught"</span>: 5.9, <span class="k">"sent_at"</span>: 1797422141.27}</code></pre>
+<table>
+  <tr><th>Trường</th><th>Ý nghĩa</th><th>Gốc từ cột AIS</th></tr>
+  <tr><td><code>vessel_id</code></td><td>Tàu nào</td><td><code>IMO</code> (hoặc <code>MMSI</code>), đã chuẩn hoá</td></tr>
+  <tr><td><code>ts</code></td><td><b>Thời gian sự kiện</b>: lúc tàu phát (29/10/2025 00:07 UTC)</td><td><code># Timestamp</code></td></tr>
+  <tr><td><code>lat</code>, <code>lon</code></td><td>Ở đâu</td><td><code>Latitude</code>, <code>Longitude</code></td></tr>
+  <tr><td><code>draught</code></td><td>Mớn nước</td><td><code>Draught</code></td></tr>
+  <tr><td><code>sent_at</code></td><td><b>Thời gian xử lý</b>: lúc producer gửi, chỉ để đo độ trễ</td><td>không có</td></tr>
+</table>
+
+<h3>Vì sao từ hàng triệu bản tin chỉ còn ~17.500</h3>
+<p>Bản tin vào Kafka không phải bản tin gốc: nó đã qua silver và <code>tracks</code>, <b>chỉ giữ tàu chở dầu</b> và <b>10 phút 1 điểm</b>. Đủ để biết tàu qua cửa eo biển, và lớn hơn nhiều so với ngưỡng mất tín hiệu 2 giờ. OpenSanctions không đi vào Kafka.</p>
+
+<h3>Demo và ngoài đời</h3>
+<table>
+  <tr><th></th><th>Producer demo (bây giờ)</th><th>Producer thật</th></tr>
+  <tr><td>Đầu vào</td><td>File <code>D.json</code> của một ngày cũ trên S3</td><td>WebSocket tới nhà cung cấp AIS trực tiếp (vd. aisstream.io)</td></tr>
+  <tr><td>Thời gian chạy</td><td>~29 phút rồi dừng</td><td>Chạy mãi, thành một Deployment riêng</td></tr>
+  <tr><td>Nhịp</td><td>Tự giả lập, tăng tốc ×50</td><td>Tàu phát lúc nào, nhận lúc đó</td></tr>
+  <tr><td>Đầu ra</td><td colspan="2" style="text-align:center"><b>Giống hệt</b>: <code>p.produce('ais.positions', …)</code> với 5 trường như trên</td></tr>
+</table>
+
+<div class="note">
+  <b>Vì sao demo dùng dữ liệu cũ</b>
+  (1) Đan Mạch chỉ công bố file theo ngày, không có luồng trực tiếp miễn phí. (2) Dữ liệu cũ biết trước đáp án nên kiểm chứng được. (3) Trình bày cần chủ động, không thể chờ tàu đáng ngờ tình cờ đi qua.
+</div>
+
+<div class="note">
+  <b>Vì sao cần Kafka ở giữa, không cho Spark nghe thẳng WebSocket</b>
+  Kafka giữ bản tin 24 giờ: Spark chết rồi sống lại vẫn đọc tiếp, không mất. Kafka là bể chứa khi dữ liệu dồn về nhanh hơn Spark xử lý. Nhiều chương trình đọc chung một topic được. Đổi nguồn AIS chỉ sửa producer, Spark không cần biết.
+</div>
+
+<!-- ================================================================ -->
+<h2 id="spark"><span class="n">6</span>Kafka → Spark Streaming → MongoDB</h2>
+
+<p>Kafka <b>không tự đọc và không tự ghi đi đâu</b>. Nó chỉ nhận bản tin từ producer và giữ lại chờ <b>Spark</b> (pod <code>stream</code>, code <code>aiswatch/stream.py</code>) đến lấy. Spark mới là bên ghi vào MongoDB.</p>
+
+<pre><code>Kafka ais.positions
+  │ ① cứ 5 giây lấy một mẻ (tối đa 20.000 bản tin)
+  ▼
+② đọc JSON, kiểm tra hợp lệ ─── bản tin lỗi ──▶ Kafka ais.dlq
+  ▼
+③ bỏ trùng (cùng tàu + cùng ts), nhớ trong 3 giờ (watermark)
+  ▼
+④ với từng bản tin: ghi positions; tàu có trong watchlist D−1?
+     có → so với điểm trước (vessel_state) → áp 2 luật
+  ▼
+⑤ ghi MongoDB theo thứ tự: alerts → positions → vessel_state
+  ▼
+⑥ ghi offset đã đọc vào checkpoint (PVC) + đẩy metric lên Grafana</code></pre>
+
+<h3>Hai luật cảnh báo (chỉ áp cho 30 tàu trong watchlist D−1)</h3>
+<table>
+  <tr><th>Luật</th><th>Điều kiện</th></tr>
+  <tr><td><b>gate</b> – qua cửa eo biển</td><td>Đoạn nối 2 điểm liên tiếp cắt qua đường ranh Great Belt, Øresund hoặc Skagen. Chiều cắt cho biết <b>vào</b> hay <b>ra</b> Baltic.</td></tr>
+  <tr><td><b>gap</b> – mất tín hiệu</td><td>2 điểm liên tiếp cách nhau ≥ 2 giờ, và cả hai đều trong vùng theo dõi quanh Đan Mạch.</td></tr>
+</table>
+
+<p>Spark lấy watchlist bằng truy vấn <code>{'date': {'$lt': day}}</code>: ngày gần nhất <b>nhỏ hơn</b> ngày của bản tin. Đã kiểm tra trên cụm: <b>11/11 cảnh báo</b> ngày 29/10/2025 mang đúng hạng của watchlist 28/10. Tàu YILDIZ có 2 cảnh báo dù đã rơi khỏi top 30 ngày 29/10, chứng tỏ hệ thống không nhìn trước tương lai.</p>
+
+<h3>Ví dụ thật: tàu DOVE ra khỏi Baltic qua Great Belt</h3>
+<div class="two">
+  <div class="card">
+    <h4>Đầu vào – 2 bản tin trong Kafka</h4>
+<pre><code>① ts 01:59:00  lat 55.3111  lon 11.0425  <span class="c">← nam ranh 55.34</span>
+② ts 02:09:00  lat 55.3423  lon 11.0385  <span class="c">← bắc ranh 55.34</span></code></pre>
+    <p>Watchlist 28/10: DOVE hạng 5, điểm 0.1447. Lý do: "ra sâu hơn vào 7.2 m", "khai cảng Nga (53%)", "đi ra đầy hàng (100% mớn tối đa)".</p>
+  </div>
+  <div class="card">
+    <h4>Spark xử lý</h4>
+    <p>Vĩ độ đi từ 55.3111 lên 55.3423, nên tàu cắt ranh 55.34. Kinh độ điểm cắt ≈ 11.039, nằm trong khoảng của Great Belt. Đi lên phía bắc nghĩa là <b>ra</b> khỏi Baltic. Nội suy thời điểm cắt: <b>02:08:15</b>.</p>
+  </div>
+</div>
+
+<h3>Đầu ra – 3 collection</h3>
+<pre><code><span class="c">// positions: mỗi bản tin 1 dòng, mọi tàu</span>
+{<span class="k">"_id"</span>: <span class="s">"IMO9297541|1761703740"</span>, <span class="k">"vessel_id"</span>: <span class="s">"IMO9297541"</span>, <span class="k">"t"</span>: 1761703740, <span class="k">"date"</span>: <span class="s">"2025-10-29"</span>,
+ <span class="k">"loc"</span>: {<span class="k">"type"</span>: <span class="s">"Point"</span>, <span class="k">"coordinates"</span>: [11.0385, 55.3423]}, <span class="k">"draught"</span>: 14.8, <span class="k">"ingested_at"</span>: <span class="s">"2026-12-16 11:58:11"</span>}
+
+<span class="c">// alerts: chỉ khi tàu trong watchlist vi phạm luật</span>
+{<span class="k">"_id"</span>: <span class="s">"gate|IMO9297541|1761703695|Great Belt"</span>, <span class="k">"type"</span>: <span class="s">"gate"</span>, <span class="k">"gate"</span>: <span class="s">"Great Belt"</span>, <span class="k">"dir"</span>: <span class="s">"out"</span>,
+ <span class="k">"t"</span>: 1761703695, <span class="k">"lat"</span>: 55.34, <span class="k">"lon"</span>: 11.0388, <span class="k">"name"</span>: <span class="s">"DOVE"</span>, <span class="k">"rank"</span>: 5, <span class="k">"date"</span>: <span class="s">"2025-10-29"</span>,
+ <span class="k">"sent_at"</span>: 1797422287.67, <span class="k">"detected_at"</span>: 1797422291.70}   <span class="c">// phát hiện sau ~4 giây</span>
+
+<span class="c">// vessel_state: mỗi tàu 1 dòng, luôn bị ghi đè bằng vị trí mới nhất</span>
+{<span class="k">"_id"</span>: <span class="s">"IMO9297541"</span>, <span class="k">"ts"</span>: 1761782340, <span class="k">"lat"</span>: 57.4708, <span class="k">"lon"</span>: 8.5626}   <span class="c">// 23:59, đã ra tới Skagerrak</span></code></pre>
+
+<div class="note">
+  <b>Vì sao ghi theo thứ tự alerts → positions → vessel_state</b>
+  Nếu pod chết sau khi ghi alert mà trước khi cập nhật vessel_state, lần chạy lại xử lý lại mẻ đó và ra đúng cảnh báo cũ. <code>_id</code> của cảnh báo cố định (loại + tàu + thời điểm + cửa), nên ghi lại không bị trùng. Checkpoint trên PVC nhớ đã đọc tới offset nào trong Kafka, nên pod mới đọc tiếp đúng chỗ.
+</div>
+
+<table>
+  <tr><th>Ngày 29/10/2025</th><th>Số lượng</th></tr>
+  <tr><td>Kafka <code>ais.positions</code></td><td>17.502 bản tin</td></tr>
+  <tr><td>MongoDB <code>positions</code></td><td>17.502 dòng: không mất, không trùng</td></tr>
+  <tr><td>MongoDB <code>vessel_state</code></td><td>198 dòng (mỗi tàu 1)</td></tr>
+  <tr><td>MongoDB <code>alerts</code></td><td>11 cảnh báo, đều là qua cửa eo biển</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h2 id="mongo"><span class="n">7</span>Bốn collection trong MongoDB</h2>
+
+<table>
+  <tr><th>Collection</th><th>Trả lời câu hỏi</th><th>Mỗi dòng là</th><th>Ai ghi</th><th>Ai đọc</th></tr>
+  <tr><td><code>watchlist</code></td><td>Ngày D, 30 tàu nào đáng ngờ nhất?</td><td>1 tàu trong top 30 của 1 ngày</td><td>Batch (publish)</td><td>Spark, trang monitor (<code>/api/watchlist</code>)</td></tr>
+  <tr><td><code>positions</code></td><td>Tàu X đã ở đâu, lúc nào?</td><td>1 vị trí của 1 tàu</td><td>Spark</td><td>Chưa trang nào; dùng để kiểm chứng</td></tr>
+  <tr><td><code>vessel_state</code></td><td>Lần cuối thấy tàu X ở đâu?</td><td>1 tàu, vị trí mới nhất</td><td>Spark</td><td>Spark (so với bản tin kế tiếp), trang monitor (<code>/api/live</code>)</td></tr>
+  <tr><td><code>alerts</code></td><td>Tàu đáng ngờ nào vừa làm gì đáng báo động?</td><td>1 cảnh báo</td><td>Spark</td><td>Trang monitor (<code>/api/alerts</code>)</td></tr>
+</table>
+
+<ul>
+  <li><b>watchlist</b> là cầu nối duy nhất từ batch sang speed.</li>
+  <li><b>alerts</b> là thành phẩm cuối của lớp speed.</li>
+  <li><b>vessel_state</b> là "trí nhớ" của Spark, cất ở MongoDB để pod chết không mất.</li>
+  <li><b>positions</b> có chỉ mục địa lý (<code>2dsphere</code>) và <b>tự xoá sau 7 ngày</b> (TTL trên <code>ingested_at</code>). Dữ liệu phát lại hôm 16/12 sẽ biến mất khoảng 23/12.</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="web"><span class="n">8</span>Trang monitor đọc gì</h2>
+
+<p>Trang <code>monitor.aiswatch.lab</code> là pod <code>viz</code>, gồm 2 container: <code>sync</code> cứ 60 giây kéo <code>web/</code> từ S3 về đĩa pod; <code>web</code> (<code>api.py</code>) trả file tĩnh và API. Đường vào: trình duyệt → Traefik <code>10.10.0.200</code> (hỏi mật khẩu) → Service <code>viz:8501</code>.</p>
+
+<table>
+  <tr><th>Phần trên trang</th><th>Đọc từ</th></tr>
+  <tr><td>Bản đồ + nút ▶ Phát</td><td>File <code>data/day/D.json</code> (<code>tracks</code>, <code>events</code>) — trình duyệt tự cho tàu chạy lại, <b>không</b> dính Kafka/Spark</td></tr>
+  <tr><td>Bảng top 30</td><td><b>MongoDB <code>watchlist</code></b> qua <code>/api/watchlist</code> (dòng đầu bảng ghi "nguồn: MongoDB"); nếu API lỗi thì dùng tạm <code>watch</code> trong file D.json</td></tr>
+  <tr><td>Tên tàu, lịch sử điểm</td><td>File <code>data/meta.json</code>, <code>data/history.json</code></td></tr>
+  <tr><td><b>Ô "Cảnh báo trực tiếp (Kafka → Spark → MongoDB)"</b></td><td><b>MongoDB <code>alerts</code></b> qua <code>/api/alerts</code>, hỏi lại mỗi 3 giây </td></tr>
+  <tr><td><b>Chấm viền trắng trên bản đồ</b></td><td><b>MongoDB <code>vessel_state</code></b> qua <code>/api/live</code>, hỏi lại mỗi 3 giây: vị trí mới nhất Spark vừa nhận. Chỉ vẽ khi bản đồ đang mở đúng ngày đang phát lại</td></tr>
+</table>
+
+<div class="note warn">
+  <b>Khi demo</b>
+  Bước "phát lại ×50, cảnh báo hiện dần" phải nhìn vào <b>ô Cảnh báo trực tiếp</b>, không phải bản đồ. Muốn thấy hai phần tách nhau: chạy bước 9 của C để xoá alerts (ô cảnh báo trống, bản đồ vẫn đầy đủ), rồi chạy producer (ô cảnh báo đầy dần).
+</div>
+
+<p>Trang <code>results.aiswatch.lab</code> kéo <code>data/app/</code> và <code>predict_all.parquet</code> từ S3 lúc khởi động.</p>
+
+<!-- ================================================================ -->
+<h2 id="s3-mongo"><span class="n">9</span>S3 và MongoDB khác nhau thế nào</h2>
+
+<table>
+  <tr><th></th><th>S3 (SeaweedFS)</th><th>MongoDB</th></tr>
+  <tr><td>Giống như</td><td><b>Nhà kho / ổ cứng chung</b>: chứa nguyên file</td><td><b>Quầy giao hàng / sổ tra cứu</b>: chứa từng dòng</td></tr>
+  <tr><td>Dạng dữ liệu</td><td>Zip, Parquet, JSON (KB → hàng trăm MB)</td><td>Bản ghi nhỏ: 1 tàu, 1 vị trí, 1 cảnh báo</td></tr>
+  <tr><td>Cách đọc</td><td>Tải cả file về rồi xử lý</td><td>Hỏi đúng thứ cần ("cảnh báo ngày D")</td></tr>
+  <tr><td>Hợp với</td><td>Batch: đọc cả ngày, tính nặng</td><td>Speed và web: ghi, đọc liên tục, nhanh</td></tr>
+</table>
+
+<table>
+  <tr><th>Thành phần</th><th>Đọc từ</th><th>Ghi vào</th></tr>
+  <tr><td>Task Airflow (bronze → predict)</td><td>S3</td><td>S3</td></tr>
+  <tr><td>Task publish</td><td>S3</td><td>S3 <code>web/</code>, <code>data/app/</code> + MongoDB <code>watchlist</code></td></tr>
+  <tr><td>Producer</td><td>S3 <code>web/data/day/D.json</code></td><td>Kafka</td></tr>
+  <tr><td>Spark</td><td>Kafka + MongoDB <code>watchlist</code></td><td>MongoDB <code>positions</code>, <code>vessel_state</code>, <code>alerts</code></td></tr>
+  <tr><td>viz (monitor)</td><td>S3 <code>web/</code> + MongoDB <code>alerts</code></td><td></td></tr>
+  <tr><td>results</td><td>S3 <code>data/app/</code>, <code>predict_all.parquet</code></td><td></td></tr>
+</table>
+
+<p>Watchlist có ở <b>cả hai</b> nơi: trong S3 nó nằm trong file <code>D.json</code> chung với đường đi; trong MongoDB được chép riêng ra vì Spark phải tra "tàu này có trong watchlist không?" cho từng bản tin, tải cả file mỗi lần thì quá chậm.</p>
+
+<h3>Các kho khác trong cụm</h3>
+<table>
+  <tr><th>Kho</th><th>Dạng</th><th>Lưu gì</th></tr>
+  <tr><td>Kafka</td><td>Log / hàng đợi</td><td>Bản tin <code>ais.positions</code>, <code>ais.dlq</code>, giữ 24 giờ</td></tr>
+  <tr><td>PostgreSQL</td><td>CSDL quan hệ</td><td>Metadata Airflow: lần chạy, trạng thái task</td></tr>
+  <tr><td>Prometheus</td><td>Chuỗi thời gian</td><td>Metric node, pod, GX, streaming</td></tr>
+  <tr><td>Registry</td><td>Kho image</td><td><code>aiswatch</code>, <code>aiswatch-airflow</code></td></tr>
+  <tr><td>PVC <code>stream-checkpoint</code></td><td>Ổ đĩa</td><td>Offset Kafka mà Spark đã đọc</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h2 id="xem"><span class="n">10</span>Tự xem từng chặng</h2>
+<p>Mọi trang đăng nhập <code>admin</code> / <code>WEB_PASSWORD</code> (trong <code>~/aiswatch-secrets.env</code>); Airflow và Grafana có mật khẩu riêng (<code>AIRFLOW_PASSWORD</code>, <code>GRAFANA_PASSWORD</code>).</p>
+
+<table>
+  <tr><th>Chặng</th><th>Trang</th><th>Xem gì</th></tr>
+  <tr><td>Nguồn + các tầng S3</td><td><code>s3.aiswatch.lab</code></td><td><code>buckets/aiswatch-live/data/</code>: labels, vessel_day, features_*, predict, app, gx</td></tr>
+  <tr><td>D.json</td><td><code>s3.aiswatch.lab</code></td><td><code>buckets/aiswatch-live/web/data/day/2026-03-30.json</code></td></tr>
+  <tr><td>Batch</td><td><code>airflow.aiswatch.lab</code></td><td>DAG <code>aiswatch_daily</code>, lưới 35 lần chạy</td></tr>
+  <tr><td>Chất lượng</td><td><code>grafana.aiswatch.lab</code></td><td>Metric của 5 bộ Great Expectations (qua Pushgateway)</td></tr>
+  <tr><td>Kafka</td><td><code>kafka.aiswatch.lab</code></td><td>Topics → <code>ais.positions</code> → Messages; Consumers: Spark đọc tới đâu</td></tr>
+  <tr><td>Spark</td><td>terminal</td><td><code>kubectl -n aiswatch logs -f deploy/stream</code> → <code>batch N: X bản tin, Y cảnh báo, trễ Zs</code></td></tr>
+  <tr><td>MongoDB</td><td><code>mongo.aiswatch.lab</code></td><td>Database <code>aiswatch_live</code>: 4 collection</td></tr>
+  <tr><td>Hiển thị</td><td><code>monitor.aiswatch.lab</code></td><td>Ô Cảnh báo trực tiếp</td></tr>
+  <tr><td>Số liệu</td><td><code>grafana.aiswatch.lab</code>, <code>prometheus.aiswatch.lab</code></td><td>Dashboard Streaming; thử truy vấn <code>aiswatch_stream_input_rate</code></td></tr>
+</table>
+
+<h3>Đếm nhanh bằng lệnh</h3>
+<pre><code><span class="c"># Tổng số bản tin trong topic = cộng offset cuối của mọi partition</span>
+kubectl -n aiswatch exec kafka-0 -- /opt/kafka/bin/kafka-get-offsets.sh \
+    --bootstrap-server localhost:9092 \
+    --topic ais.positions \
+  | awk -F: '{s+=$3} END {print "kafka", s}'
+
+<span class="c"># Đếm 3 collection trong MongoDB</span>
+kubectl -n aiswatch exec -i deploy/toolbox -- python - &lt;&lt;'EOF'
+from aiswatch import serving as s
+d = s.db()                                              <span class="c"># kết nối MongoDB</span>
+print('positions', d.positions.count_documents({}))     <span class="c"># số vị trí</span>
+print('alerts', d.alerts.count_documents({}))           <span class="c"># số cảnh báo</span>
+print('watchlist', d.watchlist.count_documents({}))     <span class="c"># số dòng watchlist</span>
+EOF</code></pre>
+
+<!-- ================================================================ -->
+<h2 id="ton-dong"><span class="n">11</span>Đã xử lý (17/12/2026)</h2>
+<ol>
+  <li><b>Một bộ dữ liệu</b>: ConfigMap đã trỏ sang <code>aiswatch-live</code> / <code>aiswatch_live</code>. Demo phát lại ngày 30/03/2026 bằng <code>deploy/phat-lai-demo.sh</code>.</li>
+  <li><b>Trang web đọc MongoDB</b>: top 30 lấy từ <code>/api/watchlist</code>, vị trí trực tiếp lấy từ <code>/api/live</code> (<code>vessel_state</code>).</li>
+  <li><b>Bỏ trang Data Docs</b>: kết quả Great Expectations xem qua metric trên Grafana.</li>
+</ol>
+<p>Bộ demo <code>aiswatch</code> (~92 MB S3 + db <code>aiswatch</code>) vẫn còn để quay lui; xoá khi chắc chắn không cần.</p>
+
+</main>
+
+<footer>aiswatch · tài liệu đường đi của dữ liệu · số liệu kiểm tra trên cụm ngày 16/12/2026</footer>
+</body>
+</html>
