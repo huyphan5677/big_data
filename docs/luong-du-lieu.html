@@ -440,7 +440,8 @@ value: {<span class="k">"vessel_id"</span>: <span class="s">"IMO9378163"</span>,
 
 <table>
   <tr><th>Phần trên trang</th><th>Đọc từ</th></tr>
-  <tr><td>Bản đồ + nút ▶ Phát</td><td>File <code>data/day/D.json</code> (<code>tracks</code>, <code>events</code>) — trình duyệt tự cho tàu chạy lại, <b>không</b> dính Kafka/Spark</td></tr>
+  <tr><td>Nút <b>● Phát trực tiếp</b></td><td>Gọi <code>/api/replay</code>: Spark tự đặt lại (xoá kết quả cũ của ngày đó, dùng checkpoint mới), rồi pod <code>viz</code> chạy producer gửi vào Kafka. Mỗi lúc chỉ một lượt. Trong lúc phát, bản đồ chỉ vẽ vị trí từ MongoDB</td></tr>
+  <tr><td>Bản đồ + nút ▶ Xem lại</td><td>File <code>data/day/D.json</code> (<code>tracks</code>, <code>events</code>) — trình duyệt tự cho tàu chạy lại, <b>không</b> dính Kafka/Spark</td></tr>
   <tr><td>Bảng top 30</td><td><b>MongoDB <code>watchlist</code></b> qua <code>/api/watchlist</code> (dòng đầu bảng ghi "nguồn: MongoDB"); nếu API lỗi thì dùng tạm <code>watch</code> trong file D.json</td></tr>
   <tr><td>Tên tàu, lịch sử điểm</td><td>File <code>data/meta.json</code>, <code>data/history.json</code></td></tr>
   <tr><td><b>Ô "Cảnh báo trực tiếp (Kafka → Spark → MongoDB)"</b></td><td><b>MongoDB <code>alerts</code></b> qua <code>/api/alerts</code>, hỏi lại mỗi 3 giây </td></tr>
@@ -449,7 +450,7 @@ value: {<span class="k">"vessel_id"</span>: <span class="s">"IMO9378163"</span>,
 
 <div class="note warn">
   <b>Khi demo</b>
-  Bước "phát lại ×50, cảnh báo hiện dần" phải nhìn vào <b>ô Cảnh báo trực tiếp</b>, không phải bản đồ. Muốn thấy hai phần tách nhau: chạy bước 9 của C để xoá alerts (ô cảnh báo trống, bản đồ vẫn đầy đủ), rồi chạy producer (ô cảnh báo đầy dần).
+  Bước "phát lại ×50, cảnh báo hiện dần" phải nhìn vào <b>ô Cảnh báo trực tiếp</b>, không phải bản đồ. Bấm <b>● Phát trực tiếp</b> là đủ: hệ thống tự xoá cảnh báo cũ rồi ô này đầy dần.
 </div>
 
 <p>Trang <code>results.aiswatch.lab</code> kéo <code>data/app/</code> và <code>predict_all.parquet</code> từ S3 lúc khởi động.</p>
@@ -523,7 +524,7 @@ EOF</code></pre>
 <!-- ================================================================ -->
 <h2 id="ton-dong"><span class="n">11</span>Đã xử lý (17/12/2026)</h2>
 <ol>
-  <li><b>Một bộ dữ liệu</b>: ConfigMap đã trỏ sang <code>aiswatch-live</code> / <code>aiswatch_live</code>. Demo phát lại ngày 30/03/2026 bằng <code>deploy/phat-lai-demo.sh</code>.</li>
+  <li><b>Một bộ dữ liệu</b>: ConfigMap đã trỏ sang <code>aiswatch-live</code> / <code>aiswatch_live</code>. Demo phát lại ngày 30/03/2026 bằng nút <b>● Phát trực tiếp</b> trên trang monitor, hoặc <code>deploy/phat-lai-demo.sh</code>.</li>
   <li><b>Trang web đọc MongoDB</b>: top 30 lấy từ <code>/api/watchlist</code>, vị trí trực tiếp lấy từ <code>/api/live</code> (<code>vessel_state</code>).</li>
   <li><b>Bỏ trang Data Docs</b>: kết quả Great Expectations xem qua metric trên Grafana.</li>
 </ol>
