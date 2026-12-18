@@ -1,14 +1,17 @@
 """Pipeline batch hằng ngày: mỗi task là một pod chạy image aiswatch."""
 from datetime import timedelta
 import pendulum
-from airflow.sdk import DAG
+from airflow.sdk import DAG, Param
 from airflow.providers.cncf.kubernetes.operators.pod import KubernetesPodOperator
 from kubernetes.client import models as k8s
 
 IMAGE = '10.10.0.10:30500/aiswatch:0.2.0'
-DAY = '{{ macros.ds_add(ds, -1) }}'           # file ngày D có trên kho vào hôm sau
+# Ngày dữ liệu D cần xử lý: lấy từ tham số "day" khi trigger tay; bỏ trống thì lấy ngày trước logical date
+# (file ngày D có trên kho vào hôm sau). Airflow 3 cho trigger không có logical date: khi đó dùng run_after.
+DAY = '{{ params.day or macros.ds_add((logical_date or dag_run.run_after) | ds, -1) }}'
 START = pendulum.datetime(2026, 2, 26, tz='UTC')
-END = pendulum.datetime(2026, 4, 1, 12, tz='UTC')  # lần chạy cuối 01/04 06:00 xử lý ngày 31/03; đặt None khi chạy thật hằng ngày
+# Chỉ chạy khi trigger tay (chọn ngày trong form). Muốn chạy tự động mỗi sáng thì đổi thành '0 6 * * *'.
+SCHEDULE = None
 ENV = [k8s.V1EnvFromSource(config_map_ref=k8s.V1ConfigMapEnvSource(name='aiswatch-config')),
        k8s.V1EnvFromSource(secret_ref=k8s.V1SecretEnvSource(name='aiswatch-secrets'))]
 # ConfigMap đã trỏ sang bộ live; ghi rõ ở đây để DAG không bao giờ ghi nhầm vào bucket/db demo cũ (giữ lại để quay lui).
@@ -28,7 +31,10 @@ def pod(task_id, module, name, cpu='1', mem='2Gi', **kw):
                                  on_finish_action='delete_pod', node_selector={'aiswatch/role': 'compute'}, startup_timeout_seconds=600, skip_on_exit_code=99, **kw)
 
 
-with DAG('aiswatch_daily', schedule='0 6 * * *', start_date=START, end_date=END, catchup=True, max_active_runs=1,
+with DAG('aiswatch_daily', schedule=SCHEDULE, start_date=START, catchup=False, max_active_runs=1,
+         params={'day': Param(None, type=['null', 'string'], format='date', title='Ngày dữ liệu cần xử lý',
+                              description='Ngày AIS (UTC) cần tải và chấm điểm. Bỏ trống = ngày trước logical date. '
+                                          'Cần đủ 30 ngày trước đó đã xử lý thì mới chấm điểm được.')},
          default_args=dict(retries=1, retry_delay=timedelta(minutes=5)), tags=['aiswatch', 'batch']) as dag:
     labels = pod('refresh_labels', 'step', 'labels', mem='1Gi')
     download = pod('download', 'step', 'download', mem='1Gi', retries=3, retry_delay=timedelta(minutes=30))

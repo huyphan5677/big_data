@@ -4,7 +4,7 @@ nodeSelector:
 images:
   airflow:
     repository: 10.10.0.10:30500/aiswatch-airflow
-    tag: "0.1.0"
+    tag: "0.1.2"
     pullPolicy: IfNotPresent
 postgresql:
   enabled: false
