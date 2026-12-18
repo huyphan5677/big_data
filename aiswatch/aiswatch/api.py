@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 from .config import DATA
 from . import serving
+from .replay import Replay, ReplayError
 
 LIVE_WINDOW_S = 3600   # /api/live: bỏ tàu im lặng quá 1 giờ (giờ của bản tin)
 
@@ -34,7 +35,27 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(list(self.server.db.alerts.find({'date': day}, {'_id': 0}).sort('t', -1).limit(200)))
         if u.path == '/api/live':
             return self.send_json(live_positions(self.server.db))
+        if u.path == '/api/replay':
+            return self.send_json(self.server.replay.status())
         return super().do_GET()
+
+    def do_POST(self):
+        if urlparse(self.path).path != '/api/replay': return self.send_json(dict(error='không có API này'), 404)
+        # Bắt buộc JSON: trang web lạ không thể lén gửi yêu cầu này bằng phiên đăng nhập của người dùng (CSRF)
+        if self.headers.get_content_type() != 'application/json': return self.send_json(dict(error='cần Content-Type: application/json'), 415)
+        try:
+            n = int(self.headers.get('Content-Length', 0))
+            if not 0 < n <= 1000: raise ValueError
+            x = json.loads(self.rfile.read(n))
+            action = x['action']
+        except (ValueError, KeyError, TypeError):
+            return self.send_json(dict(error='yêu cầu không hợp lệ'), 400)
+        try:
+            if action == 'start': return self.send_json(self.server.replay.start(x.get('day'), x.get('speed')))
+            if action == 'stop': return self.send_json(self.server.replay.stop())
+        except ReplayError as exc:
+            return self.send_json(dict(error=str(exc)), 409)
+        return self.send_json(dict(error='action phải là start hoặc stop'), 400)
 
 
 def live_positions(d, window_s=LIVE_WINDOW_S):
@@ -53,6 +74,7 @@ def main():
     host, port = os.environ.get('BIND', '0.0.0.0'), int(os.environ.get('PORT_VIZ', '8501'))
     srv = ThreadingHTTPServer((host, port), partial(Handler, directory=str(DATA/'web')))
     srv.db = serving.db()
+    srv.replay = Replay(srv.db)
     print('phục vụ', host, port, flush=True)
     srv.serve_forever()
 
