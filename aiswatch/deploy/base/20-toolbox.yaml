@@ -15,7 +15,7 @@ spec:
         aiswatch/role: compute
       containers:
         - name: toolbox
-          image: 10.10.0.10:30500/aiswatch:0.4.1
+          image: 10.10.0.10:30500/aiswatch:0.5.1
           command: ["sleep", "infinity"]
           envFrom:
             - configMapRef: {name: aiswatch-config}

@@ -7,3 +7,7 @@ research/data/
 research/logs/
 research/.deps*/
 research/catboost_info/
+
+# Tài liệu ôn tập và hướng dẫn nội bộ của nhóm: không đưa lên repo public
+docs/on-tap/
+docs/xay-dung/
